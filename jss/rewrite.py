@@ -72,14 +72,16 @@ def build_system_prompt(
     mode: dict[str, Any],
     terms: Sequence[Term],
     settings: Settings,
+    language: str = "ja",
 ) -> str:
     prompt = mode.get("prompt", {})
     budget = settings.max_chars_line * settings.max_lines
     parts: list[str] = []
     parts.append(prompt.get("role", "You are a senior Japanese-to-English subtitler."))
+    lang_name = {"ja": "Japanese", "zh": "Chinese"}.get(language, "Japanese")
     parts.append(
-        "You are localising Japanese sports commentary into English broadcast "
-        "subtitles, working from the Japanese transcript (the source of truth) "
+        f"You are localising {lang_name} sports commentary into English broadcast "
+        f"subtitles, working from the {lang_name} transcript (the source of truth) "
         "and a raw machine translation (a draft you may ignore when it is wrong)."
     )
     if mode.get("context"):
@@ -91,7 +93,7 @@ def build_system_prompt(
             [
                 "Return exactly one entry per input line, keyed by its line number. Never merge, split, drop or reorder lines.",
                 f"Keep each line short enough for a two-line subtitle: aim for under {budget} characters. Do not add line breaks; wrapping is done later.",
-                "The Japanese decides the meaning. If the draft English contradicts it, throw the draft away and write the correct line.",
+                f"The {lang_name} decides the meaning. If the draft English contradicts it, throw the draft away and write the correct line.",
                 "Use the glossary spellings verbatim whenever the Japanese term appears. The glossary beats your own preference.",
                 "Never invent a name, score, count, inning or outcome that is not in the Japanese or the glossary.",
                 "Write spoken broadcast English: present tense for live action, short clauses, no literary flourishes.",
@@ -210,6 +212,7 @@ class Rewriter:
         mode: dict[str, Any],
         terms: Sequence[Term],
         log: LogBus,
+        language: str = "ja",
     ) -> None:
         from .config import key_required
 
@@ -230,7 +233,7 @@ class Rewriter:
             api_key=cfg["api_key"],
             on_retry=lambda msg: log.warn(msg),
         )
-        self.system_prompt = build_system_prompt(mode, self.terms, settings)
+        self.system_prompt = build_system_prompt(mode, self.terms, settings, language)
         self.usage = {"prompt_tokens": 0, "completion_tokens": 0, "calls": 0}
 
     # -- one chunk ---------------------------------------------------------
@@ -420,8 +423,9 @@ def rewrite_cues(
     log: LogBus,
     cancel=None,
     progress=None,
+    language: str = "ja",
 ) -> tuple[list[Cue], list[Ambiguity], dict]:
-    rewriter = Rewriter(settings, mode, terms, log)
+    rewriter = Rewriter(settings, mode, terms, log, language)
     return rewriter.run(jp_cues, raw_cues, cancel=cancel, progress=progress)
 
 

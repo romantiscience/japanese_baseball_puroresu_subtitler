@@ -295,6 +295,7 @@ def modes_payload() -> list[dict]:
             {
                 "id": entry["id"],
                 "label": entry["label"],
+                "language": entry.get("language", "ja"),
                 "blurb": entry["blurb"],
                 "glossary": entry["glossary"],
                 "timing": entry.get("timing", {}),

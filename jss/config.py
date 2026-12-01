@@ -95,6 +95,7 @@ def list_modes() -> list[dict[str, Any]]:
             {
                 "id": data.get("id", path.stem),
                 "label": data.get("label", path.stem),
+                "language": data.get("language", "ja"),
                 "blurb": data.get("blurb", ""),
                 "glossary": data.get("glossary", []),
                 "timing": data.get("timing", {}),
@@ -128,7 +129,7 @@ class Settings:
 
     # --- input / output -----------------------------------------------------
     source: str = ""                 # video or audio file
-    mode: str = "baseball"           # baseball | pro_wrestling | generic
+    mode: str = "baseball"           # see jss/modes/*.json
     out_dir: str = ""                # empty -> next to the source
     work_dir: str = ""               # empty -> work/<source-stem>
     output_stem: str = ""            # empty -> <source-stem>
@@ -138,6 +139,7 @@ class Settings:
     asr_engine: str = "faster-whisper"  # faster-whisper | crispasr | existing-srt
     asr_model: str = "kotoba-tech/kotoba-whisper-v2.0-faster"
     asr_backend: str = "whisper"     # crispasr --backend value
+    asr_language: str = ""           # empty -> the sport mode's language (ja / zh)
     asr_extra_args: str = ""         # raw passthrough
     hotwords: str = ""               # comma separated names/terms
     diarize: bool = False            # tag anonymous speaker turns
@@ -166,8 +168,10 @@ class Settings:
     min_gap_ms: int = 40
     extend_factor: float = 1.15
     min_cue_chars: int = 8           # shorter cues get merged with a neighbour
-    bilingual: bool = False          # stack JP above EN
-    bilingual_order: str = "en_top"  # en_top | jp_top
+    cleanup_pass: bool = False       # make the source-language transcript readable first
+    deliver_source: bool = True      # export the cleaned original-language subtitles too
+    bilingual: bool = False          # stack source language above English
+    bilingual_order: str = "en_top"  # en_top | src_top
     snap_frame: float = 0.0          # e.g. 23.976; 0 = off
 
     # --- run control --------------------------------------------------------
@@ -302,6 +306,20 @@ WORKFLOWS: dict[str, dict[str, Any]] = {
         },
         "steps": ["audio", "asr", "mt", "postedit", "qc", "export"],
     },
+    "cleanup_only": {
+        "label": "Clean the original transcript only (no English)",
+        "summary": "Transcribe, then rewrite the Japanese/Chinese into readable subtitles "
+                   "in its own language. No translation step.",
+        "why": "Useful when the audience reads the source language, when you want a clean "
+               "bilingual base, or when you are preparing a translation later.",
+        "drawbacks": [
+            "No English output at all.",
+            "Burns LLM tokens on a pass you may not need if you are translating anyway.",
+        ],
+        "requires": ["faster-whisper installed", "a language model for cleanup"],
+        "settings": {"cleanup_pass": True, "mt_provider": "none", "llm_provider": "deepseek"},
+        "steps": ["audio", "asr", "cleanup", "postedit", "qc", "export"],
+    },
     "kotoba_ollama": {
         "label": "Kotoba-Whisper + local model (no cloud)",
         "summary": "Speech recognition and translation both run on this machine via "
@@ -366,7 +384,7 @@ def resolve_workflow(settings: "Settings") -> dict[str, Any]:
 
 
 def apply_workflow(settings: "Settings", workflow_id: str) -> "Settings":
-    """Return a copy of settings configured for one of the supported workflows."""
+    """Return settings configured for one workflow, adjusted for the chosen sport mode."""
     if workflow_id not in WORKFLOWS:
         raise KeyError(f"Unknown workflow {workflow_id!r}")
     wf = WORKFLOWS[workflow_id]
@@ -375,6 +393,21 @@ def apply_workflow(settings: "Settings", workflow_id: str) -> "Settings":
     for key, value in wf.get("settings", {}).items():
         setattr(out, key, value)
     out.steps = list(wf.get("steps", []))
+
+    # Chinese modes must not keep Japanese-only weights or Japanese backends.
+    mode_language = "ja"
+    try:
+        mode_language = str(load_mode(out.mode).get("language", "ja")).lower()
+    except (OSError, ValueError):
+        mode_language = "ja"
+    if mode_language == "zh":
+        if "kotoba" in (out.asr_model or "").lower() or out.asr_backend in ("haas", "reazonspeech"):
+            out.asr_engine = "faster-whisper"
+            out.asr_backend = "whisper"
+            out.asr_model = "large-v3"
+        out.max_chars_line = min(out.max_chars_line, 18)
+        out.min_cue_chars = min(out.min_cue_chars, 4)
+        out.max_cps = min(out.max_cps, 9.5)
     return out
 
 

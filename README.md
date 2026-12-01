@@ -1,8 +1,8 @@
 # Japan Sports Subtitler
 
-A tool that turns a Japanese sports recording into English subtitles with correct
-timing. It has two sport modes — **baseball** and **pro wrestling** — so the
-vocabulary is right instead of generic.
+A tool that turns a Japanese **or Chinese** sports recording into English subtitles with
+correct timing. Sport modes are **baseball** and **pro wrestling** (Japanese), and
+**football** and **basketball** (Chinese), so the vocabulary is right instead of generic.
 
 This page explains what it does, what you need to install, and how to start it.
 You do the installing; nothing is installed for you.
@@ -13,33 +13,41 @@ You do the installing; nothing is installed for you.
 
 1. **Gets the audio.** FFmpeg takes the sound out of your video and converts it to a
    small mono WAV file.
-2. **Writes down the Japanese.** A Japanese speech model (Kotoba-Whisper by default)
-   runs on your own PC and produces a Japanese transcript with timestamps.
-3. **Translates it.** The transcript text is sent to a translation provider you choose
+2. **Writes down the commentary.** A speech model runs on your own PC and produces a
+   Japanese or Chinese transcript with timestamps. Japanese defaults to Kotoba-Whisper;
+   Chinese defaults to Whisper large-v3 (Kotoba only speaks Japanese).
+3. **(Optional) makes the source readable.** A cleanup pass rewrites the Japanese/Chinese
+   into proper subtitles in its own language first — merged fragments, added punctuation,
+   corrected mis-heard names — and keeps the untouched transcript. Translating from that
+   cleaned text measurably improves English, and the cleaned file can be delivered on its own
+   or as a bilingual track.
+4. **Translates it.** The transcript text is sent to a translation provider you choose
    (DeepSeek by default). It produces English that reads like sports commentary —
    it fills in the subjects Japanese leaves out and keeps the energy.
-4. **Uses the sport's vocabulary.** Each mode has its own style guide and a CSV
+5. **Uses the sport's vocabulary.** Each mode has its own style guide and a CSV
    dictionary, so 送りバント becomes *sacrifice bunt* rather than a literal guess.
-5. **Makes it readable.** Lines are wrapped to two rows, reading speed is capped,
+6. **Makes it readable.** Lines are wrapped to two rows, reading speed is capped,
    overlaps are removed, and tiny fragments are merged.
-6. **Checks itself.** A quality report lists leftover Japanese, overlapping cues,
+7. **Checks itself.** A quality report lists leftover Japanese, overlapping cues,
    lines that are too fast to read, and repeated text, with a 0–100 score.
-7. **Optionally looks at the video.** If a line depends on what physically happened,
+8. **Optionally looks at the video.** If a line depends on what physically happened,
    it can grab a still frame and let a vision model decide. Off unless you turn it on.
-8. **Exports.** `.en.srt`, `.en.vtt`, `.en.ass`, plus the Japanese transcript and the
-   reports.
+9. **Exports.** `.en.srt`, `.en.vtt`, `.en.ass`, the source-language `.ja.srt` / `.zh.srt`
+   plus its `.raw.srt`, an optional bilingual `.bilingual.srt`, and the reports.
 
 ```mermaid
 flowchart TD
-    A[Your video or audio] --> B[FFmpeg → WAV]
-    B --> C[Kotoba-Whisper: Japanese transcript]
-    S[Or an existing Japanese SRT] --> D[Timed Japanese lines]
+    A["Video or audio"] --> B["FFmpeg: audio to WAV"]
+    B --> C["Speech model: Japanese or Chinese transcript"]
+    S["Or an existing subtitle file"] --> D["Timed source-language lines"]
     C --> D
-    G[Sport mode + your CSV dictionary] --> D
-    D --> E[Translation + rewriting<br/>DeepSeek, DeepL, or a local model]
-    E --> F[Timing, line wrapping, quality report]
-    E -. only flagged lines .-> V[Optional still-frame check]
-    F --> X[SRT / VTT / ASS + reports]
+    G["Sport mode and CSV dictionary"] --> D
+    D -. optional .-> K["Cleanup pass: readable source text"]
+    K --> E["Translation and rewriting"]
+    D --> E
+    E --> F["Timing, line wrapping, quality report"]
+    E -. flagged lines only .-> V["Optional still-frame check"]
+    F --> X["SRT, VTT, ASS and reports"]
     V --> X
 ```
 
@@ -54,7 +62,7 @@ Do these in a terminal. The folder in the commands is this project folder.
 | **Python 3.10+** | running everything | [python.org](https://www.python.org/downloads/windows/) — tick *Add python.exe to PATH*, then `python --version` |
 | **requests** | talking to the translation APIs | `.venv\Scripts\python.exe -m pip install requests`<br>(slow/blocked network: add `-i https://pypi.tuna.tsinghua.edu.cn/simple`) |
 | **FFmpeg** | any video or audio input | `winget install --id Gyan.FFmpeg -e`, then `ffmpeg -version` in a new window |
-| **faster-whisper** | the Japanese speech model | `.venv\Scripts\python.exe -m pip install -r requirements-asr.txt` |
+| **faster-whisper** | speech recognition (Japanese and Chinese) | `.venv\Scripts\python.exe -m pip install -r requirements-asr.txt` |
 | **Kotoba-Whisper weights** | speech recognition | nothing to do — downloads (~750 MB) on first use |
 | **A translation key** | English subtitles | [DeepSeek](https://platform.deepseek.com/api_keys) is the default; put it in `.env` |
 
@@ -107,6 +115,13 @@ directly they explain that the server must run first, and try to find it.
 | CrispASR Haas-ja + DeepSeek | CrispASR binary, DeepSeek key | Different recogniser; good on clean speech; hotword support | Manual install; strengths unproven on noisy arena audio |
 | Custom | your choice | Try anything | No compatibility checks |
 
+Every workflow can additionally be run with the **cleanup pass** switched on. It is a
+separate, optional step: the source-language transcript is rewritten into readable
+subtitles (fragments merged, punctuation restored, mis-heard names corrected) while the raw
+transcript is preserved. English is then translated from the cleaned text. Switch the
+translation steps off to get cleaned subtitles in the original language only; leave
+**Bilingual file** on to get source and English stacked in one file.
+
 The GUI also lets you swap the translation provider independently:
 
 | Provider | Key variable | Notes |
@@ -119,6 +134,18 @@ The GUI also lets you swap the translation provider independently:
 | Ollama / LM Studio | none | local servers on `localhost` |
 | Custom | `CUSTOM_API_KEY` | any OpenAI-compatible URL; the key is never borrowed from another provider |
 
+### Chinese audio: which model?
+
+Kotoba-Whisper is Japanese-only, so Chinese modes default to **Whisper large-v3** through
+faster-whisper: free, robust, but weak on punctuation — which is exactly why the cleanup
+pass exists. If you want a Mandarin specialist, install the CrispASR binary and pick
+**Dolphin** (dialects and Mandarin code-switching) or **Paraformer** (very fast, clean
+broadcast audio). Compare them on one 3-minute clip; Mandarin commentary mixes in English
+loanwords, and models differ a lot there.
+
+The GUI refuses to run a Chinese mode with a Japanese-only model; if you force it, the
+pre-flight check flags the mismatch.
+
 ### Which speech model?
 
 Kotoba-Whisper v2.0 is the default because it is tuned for Japanese TV audio,
@@ -129,6 +156,95 @@ poor, try Haas-ja through CrispASR on the same 3-minute clip and compare by ear.
 Cross-vendor benchmark numbers are not comparable, so test on your own show.
 
 ---
+
+
+## Previewing subtitles over the video (offset problems)
+
+The fastest way to catch bad lines and bad timing is to watch the recording with your
+exported subtitle file laid on top, then nudge the timing.
+
+| Tool | What it gives you |
+|---|---|
+| [VLC](https://www.videolan.org/vlc/) | drag the `.srt`/`.vtt` onto the video; `J`/`K` shift the subtitle delay while playing |
+| [Subtitle Edit](https://www.nikse.dk/subtitleedit) | video panel, waveform, **Tools → Shift** for a constant offset, point-and-click sync for drift |
+| [Globoplay](https://globoplay.io) | streams a video with an external subtitle track and lets you offset it in the browser |
+| [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve) | put the SRT on the timeline and judge reading speed against the picture |
+
+If every cue is the same amount early/late, that is a constant offset, not a translation
+problem: shift the whole file once rather than re-running the pipeline.
+
+## Subtitle hub
+
+[docs/subtitle-hub.html](docs/subtitle-hub.html) lists the leagues and promotions this project
+tracks (NPB, CSL, CBA, NJPW and others) with their typical seasons, whether a dictionary and
+subtitle set exist yet, and a place to link the external host that holds the file. It is a plain
+static page: open it directly, or link it from your own site. To contribute, add one row and one
+link in a pull request — and only link files you have the right to share.
+
+## Dictionaries
+
+Four sport lists ship with the project, plus a shared list per language:
+
+| File | Covers |
+|---|---|
+| `dictionaries/shared_glossary.csv` | Japanese broadcast and commentary words |
+| `dictionaries/baseball_glossary.csv` | pitches, plays, positions, call-ups |
+| `dictionaries/wrestling_glossary.csv` | moves, match state, roles |
+| `dictionaries/shared_zh_en.csv` | Chinese broadcast and commentary words |
+| `dictionaries/football_zh_en.csv` | CSL/AFC football terms |
+| `dictionaries/basketball_zh_en.csv` | CBA/NBA terms |
+
+Format, one row per term:
+
+```csv
+source,target,notes,priority
+大谷翔平,Shohei Ohtani,official spelling,200
+```
+
+Your own files go in `dictionaries/private/` (git-ignored) or anywhere outside the repo,
+and are added in the GUI under **Glossary → Custom CSV paths** (semicolon separated) or
+as `glossary_files` in `config.json`.
+
+Rules that save you time:
+
+- **One sport per file.** Baseball and wrestling share words like 役割 with different meanings.
+- **Names come from the club or league**, not from a generic vocabulary list.
+- **Priority 200** for verified entries beats the starter lists (100). Unverified candidates
+  belong at 50.
+- **Specific beats short:** 空振り三振 → *strikeout swinging* is useful; 三振 alone is not enough.
+- **Chinese lines are narrower:** the Chinese modes use 18-character lines, because CJK
+  glyphs are wide and the reading-speed limit is in characters, not words.
+
+The dictionary is used three ways: to bias the recogniser, to pin the translator's terms,
+and as instruction for the rewriting pass. A tried-and-true term stops being a per-show
+expense. Approve corrections into a file with:
+
+```bat
+.venv\Scripts\python.exe -m jss glossary add dictionaries/my_terms.csv 切り返し "reversal"
+```
+
+## Previewing subtitles over the video (offset problems)
+
+The fastest way to catch bad lines and bad timing is to watch the recording with your
+exported subtitle file laid on top, then nudge the timing.
+
+| Tool | What it gives you |
+|---|---|
+| [VLC](https://www.videolan.org/vlc/) | drag the `.srt`/`.vtt` onto the video; `J`/`K` shift the subtitle delay while playing |
+| [Subtitle Edit](https://www.nikse.dk/subtitleedit) | video panel, waveform, **Tools → Shift** for a constant offset, point-and-click sync for drift |
+| [Globoplay](https://globoplay.io) | streams a video with an external subtitle track and lets you offset it in the browser |
+| [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve) | put the SRT on the timeline and judge reading speed against the picture |
+
+If every cue is the same amount early/late, that is a constant offset, not a translation
+problem: shift the whole file once rather than re-running the pipeline.
+
+## Subtitle hub
+
+[docs/subtitle-hub.html](docs/subtitle-hub.html) lists the leagues and promotions this project
+tracks (NPB, CSL, CBA, NJPW and others) with their typical seasons, whether a dictionary and
+subtitle set exist yet, and a place to link the external host that holds the file. It is a plain
+static page: open it directly, or link it from your own site. To contribute, add one row and one
+link in a pull request — and only link files you have the right to share.
 
 ## Dictionaries
 
@@ -163,26 +279,64 @@ corrections can be appended with:
 .venv\Scripts\python.exe -m jss glossary add dictionaries/my_terms.csv 切り返し "reversal"
 ```
 
-### Building a first dictionary — sources
+### How these dictionaries were built
 
-| Source | What it gives you |
+Every list in `dictionaries/` follows the same process: harvest candidates from
+published bilingual sources, then keep only entries a human verified against a second
+source and the way the term is actually used in broadcast.
+
+| Step | What happens |
 |---|---|
-| [Mazii — Japanese baseball vocabulary](https://mazii.net/en-US/blog/vocab-japanese-baseball-vocabulary) | 200+ baseball terms with kana, kanji and English |
-| [William W. Kelly, *A Japanese-English glossary of baseball terms*](http://professional.wwkelly.net/ht/glossary/) | the academic reference, including usage that machine translation flattens |
-| NPB / club official English pages | official romanisation of players, teams, stadiums |
-| Pro-wrestling: official promotion English sites, bilingual event programmes, puroresu glossaries, print move encyclopaedias | move names, ring names, title and faction terms |
+| 1. Collect | read the published glossary or book, write candidates as `source,target` |
+| 2. Verify | check a second independent source, or listen for the term in a real broadcast |
+| 3. Normalise | choose one English spelling per concept; put the alternatives in `notes` |
+| 4. Rank | `priority 200` for verified names/terms you will defend, `50` for unverified candidates |
+| 5. Review | open a pull request that names the source in the `notes` column |
 
-Verify every entry against a second source before committing it. Fan wikis are useful
-for finding candidates and unreliable as authority.
+That is why the baseball list contains 150+ entries rather than every word in a dictionary:
+each row had to survive verification. It is deliberately conservative — a short correct
+dictionary beats a long wrong one, because the translator is instructed to obey it.
 
-**Books:** looking for a definitive puroresu lexicon is often disappointing — there is
-no widely agreed standard in English, and print glossaries are rarely digitised. If
-you find one worth trusting, transcribe it and share it; that is a real contribution.
+### Sources used, by sport
 
-**Contributing:** add a CSV under `dictionaries/` with a `notes` column naming the
-source you checked, mark unverified rows `priority 50`, and open a pull request.
+**Baseball (Japanese → English)**
 
----
+| Source | Status |
+|---|---|
+| [Mazii — Japanese baseball vocabulary](https://mazii.net/en-US/blog/vocab-japanese-baseball-vocabulary) | candidate harvesting |
+| [William W. Kelly, *A Japanese-English glossary of baseball terms*](http://professional.wwkelly.net/ht/glossary/) | cross-checking terminology and usage |
+| NPB and club official English pages | official romanisation of players, teams, ballparks |
+
+**Football and basketball (Chinese → English)**
+
+| Source | Status |
+|---|---|
+| Official CSL / CBA / AFC English-language pages | team, competition and role names |
+| Bilingual league media guides and tournament programmes | terminology candidates |
+| Broadcast audio itself | final check for what commentators actually say |
+
+Chinese sources for puroresu-style fan glossaries are thinner than Japanese ones; contributions
+are explicitly wanted. Add a CSV plus the URL you checked.
+
+### Pro wrestling (Japanese → English) — actively wanted
+
+Puroresu terminology is the weakest part of public reference material: move names are
+inconsistent across promotions and fan wikis, and English-language coverage contradicts
+itself. The project is explicitly looking for copies of these references to build the
+wrestling dictionary properly:
+
+| Reference | Why it matters |
+|---|---|
+| 『新日本プロレス英語入門』 (NJPW official English primer) | the promotions' own English terminology — the authority for move and role names |
+| [プロレス用語一覧 (Japanese Wikipedia)](https://ja.wikipedia.org/wiki/%E3%83%97%E3%83%AD%E3%83%AC%E3%82%B9%E7%94%A8%E8%AA%9E%E4%B8%80%E8%A6%A7) | breadth: every named hold, strike and match type |
+| [プロレス用語の解説 — PW Movement](https://pwmovement.web.fc2.com/vocabulary/vocabulary_top.html) | explanations of what each term means in the ring, not just a translation |
+| [Puroresu Project](https://www.puroresuproject.com/) | English-language fan terminology as it is actually used |
+| Print move encyclopaedias and bilingual event programmes | the entries no website lists |
+
+Covers of these are collected in [pics/](pics/) so contributors can identify which books are
+being sought. **If you own one, transcribing even a single chapter into
+`dictionaries/wrestling_glossary.csv` is a real contribution** — cite the book and page in
+`notes` and mark verified rows `priority 200`.
 
 ## Human review
 

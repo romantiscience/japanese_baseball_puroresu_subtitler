@@ -1,0 +1,64 @@
+{
+  "id": "football_zh",
+  "label": "Football — Chinese (足球)",
+  "language": "zh",
+  "blurb": "CSL / Chinese Super League, national team and Chinese-language commentary. CCTV-style play-by-play plus pundit analysis.",
+  "glossary": [
+    "dictionaries/shared_zh_en.csv",
+    "dictionaries/football_zh_en.csv"
+  ],
+  "timing": {
+    "max_chars_line": 18,
+    "max_lines": 2,
+    "max_cps": 9.0,
+    "min_duration_ms": 833,
+    "max_duration_ms": 7000,
+    "min_gap_ms": 40,
+    "min_cue_chars": 4,
+    "extend_factor": 1.15
+  },
+  "asr": {
+    "hotwords": [
+      "进球", "射门", "角球", "任意球", "点球", "越位", "红牌", "黄牌",
+      "门将", "后卫", "中场", "前锋", "替补", "换人", "补时", "中超", "国足"
+    ]
+  },
+  "context": "A Chinese-language football broadcast. The 解说 (play-by-play commentator) speaks fast and in short clauses; the 嘉宾/评论员 (pundit) adds tactics and history. Chinese omits subjects readily and compresses action into noun phrases ('好球！', '打门！'), so the English must restore who is acting from context. Chinese football vocabulary mixes standard terms with loanwords (点球, 越位) and region-specific ones (中超, 甲A history).",
+  "prompt": {
+    "role": "You are a senior Chinese-to-English football subtitler who has worked on CSL, AFC and Chinese-language European football broadcasts.",
+    "style": [
+      "Sound like English football commentary: short, present tense, verbs first. 'Cross comes in — header! Saved.'",
+      "A shouted noun stays a short phrase: '好球！' is 'What a ball!' or 'Great ball!', not a full sentence.",
+      "Do not translate 呢/吧/啊 as words; drop them. Do not turn Chinese politeness into English formality.",
+      "Names: use the official romanisation from the club or AFC, never a pinyin guess, if the glossary has one.",
+      "Keep score and clock as digits: 2比1 → '2–1'; 第43分钟 → '43rd minute'.",
+      "Use English football terms, not literal calques: 越位 = offside, 手球 = handball, 造越位 = offside trap, 门柱 = the post, 补时 = stoppage time, 乌龙球 = own goal."
+    ],
+    "terminology": [
+      "Play: 传球 = pass, 直塞 = through ball, 传中 = cross, 头球 = header, 射门 = shot, 抽射 = volley, 推射 = side-foot, 挑射 = chip, 单刀 = one-on-one, 反击 = counter-attack, 突破 = beat the man, 造犯规 = win a foul.",
+      "Set pieces: 任意球 = free kick, 角球 = corner, 点球 = penalty, 界外球 = throw-in, 人墙 = the wall.",
+      "People and roles: 门将/守门员 = goalkeeper, 中卫 = centre-back, 边后卫 = full-back, 后腰 = holding midfielder, 前腰 = playmaker, 边锋 = winger, 前锋 = striker, 主教练 = head coach, 替补席 = the bench.",
+      "Match state: 领先 = ahead, 落后 = behind, 扳平 = equalise, 反超 = take the lead, 绝杀 = last-gasp winner, 加时 = extra time, 点球大战 = penalty shoot-out, 两回合 = two legs.",
+      "Competitions: 中超 = CSL, 足协杯 = Chinese FA Cup, 亚冠 = AFC Champions League, 国足 = China national team."
+    ],
+    "pitfalls": [
+      "Chinese commentary often omits the team; if '打门' has no subject and the frame does not show one, write the neutral 'Shot!' rather than guessing a name.",
+      "『好球』 is praise for the play, not 'good ball' literally — 'Great play!' fits football.",
+      "『可惜』 is a miss or wasted chance — 'Just wide!' / 'So close!' — not 'what a pity'.",
+      "Do not invent tactics the pundit did not mention (no 'they've switched to a back three' unless said).",
+      "Numbers inside scores use the en dash: 2–1, not 2-1 or 2:1."
+    ],
+    "examples": [
+      {"jp": "打门！可惜啊，打在立柱上！", "bad": "Shoot! What a pity, hit on the post!", "good": "Shot — off the post!"},
+      {"jp": "这次反击打得非常坚决，直塞身后！", "bad": "This counterattack is played very resolutely, straight plug behind!", "good": "Counter is ruthless — through ball in behind!"},
+      {"jp": "第43分钟，中国队获得一个前场任意球。", "bad": "43rd minute, China team gets a front-court free kick.", "good": "43rd minute — free kick to China in a dangerous spot."}
+    ]
+  },
+  "vision": {
+    "hints": [
+      "Read the scoreboard: Chinese broadcasts show 比分 and 时间 clearly.",
+      "Identify who is shooting, who is in goal, and whether the ball crossed the line.",
+      "Chinese shirt names use surnames only; only use a name if the shirt is legible and the commentary plausibly refers to that player."
+    ]
+  }
+}

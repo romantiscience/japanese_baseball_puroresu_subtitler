@@ -178,6 +178,14 @@ function selectMode(mode) {
 }
 
 /* --------------------------------------------------------------- engines */
+function modeLanguage() {
+  const mode = (state.modes || []).find((m) => m.id === state.settings.mode);
+  return (mode && mode.language) || 'ja';
+}
+
+function warnModelLanguage() { /* language only changes the hotword list, not the model */
+}
+
 function renderAsrPreset() {
   const sel = $('#asr-preset');
   sel.innerHTML = '';
@@ -192,6 +200,11 @@ function renderAsrPreset() {
   ) || state.presets.asr[0];
   if (current) {
     sel.value = current.id;
+    const lang = modeLanguage();
+    const model = (current.model || '').toLowerCase();
+    const japaneseOnly = model.includes('kotoba') || current.backend === 'haas' || current.backend === 'reazonspeech';
+    $('#asr-note').textContent = `${current.quality} · ${current.speed} — ${current.notes}` +
+      (lang === 'zh' && japaneseOnly ? ' ⚠ This model is Japanese-only; choose a Chinese-capable model below.' : '');
     state.settings.asr_engine = current.engine;
     state.settings.asr_backend = current.backend;
     if (current.model) state.settings.asr_model = current.model;
@@ -534,7 +547,7 @@ async function boot() {
     ]);
     state.presets = presets;
     state.workflows = workflows.workflows || [];
-    state.modes = modes.filter(m => ['baseball','pro_wrestling'].includes(m.id));
+    state.modes = modes;
     renderSteps();
     applySettings(settings);
     await loadStatus();

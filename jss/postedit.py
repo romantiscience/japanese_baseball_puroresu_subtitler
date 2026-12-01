@@ -253,14 +253,18 @@ def layout(
             max_lines=settings.max_lines,
         )
         if settings.bilingual:
-            jp_text = flatten(cue.meta.get("jp", "") or jp_map.get(cue.index, ""))
+            jp_text = flatten(
+                cue.meta.get("jp", "")
+                or cue.meta.get("raw", "")
+                or jp_map.get(cue.index, "")
+            )
             if jp_text:
                 jp_lines = wrap_lines(
                     jp_text,
                     max_chars=settings.max_chars_line,
                     max_lines=1,
                 )
-                if settings.bilingual_order == "jp_top":
+                if settings.bilingual_order in ("src_top", "jp_top"):
                     lines = jp_lines + lines
                 else:
                     lines = lines + jp_lines

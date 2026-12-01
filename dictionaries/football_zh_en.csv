@@ -1,0 +1,127 @@
+source,target,notes,priority
+门将,goalkeeper,,110
+守门员,goalkeeper,,110
+中卫,centre-back,,110
+边后卫,full-back,,110
+后腰,holding midfielder,,110
+前腰,playmaker,,110
+中场,midfielder,,110
+边锋,winger,,110
+前锋,striker,,110
+中锋,centre-forward,,110
+后卫,defender,,110
+前锋线,the front line,,110
+越位,offside,,110
+造越位,offside trap,,110
+手球,handball,,110
+点球,penalty,,110
+点球大战,penalty shoot-out,,110
+任意球,freekick,,110
+直接任意球,direct free kick,,110
+间接任意球,indirect free kick,,110
+角球,corner,,110
+角球区,the corner flag,,110
+界外球,throw-in,,110
+人墙,the wall,,110
+球门,the goal,,110
+门柱,the post,,110
+横梁,the crossbar,,110
+门线,the goal line,,110
+禁区,the box,,110
+禁区外,outside the box,,110
+小禁区,the six-yard box,,110
+中圈,the centre circle,,110
+球门球,goal kick,,110
+开球,kick-off,,110
+射门,shot,,110
+抽射,volley,,110
+推射,side-footed shot,,110
+挑射,chip,,110
+头球,header,,110
+鱼跃冲顶,diving header,,110
+倒钩,bicycle kick,,110
+凌空,on the volley,,110
+远射,long-range effort,,110
+单刀,one-on-one,,110
+打门,shot,,110
+打高,over the bar,,110
+打偏,wide,,110
+扑救,save,,110
+神扑,stunning save,,110
+脱手,spill,,110
+传球,pass,,110
+直塞,through ball,,110
+长传,long ball,,110
+短传,short pass,,110
+传中,cross,,110
+倒三角,cut-back,,110
+回传,back-pass,,110
+横传,square ball,,110
+做球,lay-off,,110
+二过一,one-two,,110
+控球,possession,,110
+带球,dribble,,110
+突破,beat the man,,110
+过人,take on,,110
+护球,shield the ball,,110
+抢断,tackle,,110
+铲球,sliding tackle,,110
+拦截,interception,,110
+解围,clearance,,110
+封堵,block,,110
+逼抢,press,,110
+高位逼抢,high press,,110
+反抢,counter-press,,110
+回防,track back,,110
+反击,counter-attack,,110
+快攻,fast break,,110
+推进,carry it forward,,110
+转移,switch play,,110
+肋部,the channel,,110
+身后,behind the defence,,110
+空当,space,,110
+越位陷阱,offside trap,,110
+手抛球,throw,,110
+争顶,aerial duel,,110
+第二落点,the second ball,,110
+进球,goal,,110
+破门,break the deadlock,,110
+扳平,equalise,,110
+反超,take the lead,,110
+扩大比分,extend the lead,,110
+锁定胜局,seal the win,,110
+乌龙球,own goal,,110
+点球命中,converted penalty,,110
+点球罚失,penalty missed,,110
+越位在先,flagged offside,,110
+进球无效,goal ruled out,,110
+视频助理裁判,VAR,,110
+主裁判,referee,,110
+边裁,assistant referee,,110
+第四官员,fourth official,,110
+补时,stoppage time,,110
+伤停补时,injury time,,110
+加时赛,extra time,,110
+两回合,two legs,,110
+主场,home,,110
+客场,away,,110
+主场优势,home advantage,,110
+德比,derby,,110
+中超,Chinese Super League,CSL,110
+中甲,China League One,,110
+足协杯,Chinese FA Cup,,110
+亚冠,AFC Champions League,,110
+国家队,national team,,110
+国足,China national team,,110
+国奥,China Olympic team,,110
+世预赛,World Cup qualifier,,110
+联赛,league,,110
+积分榜,the table,,110
+净胜球,goal difference,,110
+保级战,relegation battle,,110
+争冠战,title race,,110
+转会窗,transfer window,,110
+外援,import player,,110
+本土球员,domestic player,,110
+青训,the academy,,110
+梯队,the youth setup,,110

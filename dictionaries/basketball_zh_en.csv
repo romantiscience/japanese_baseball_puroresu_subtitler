@@ -1,0 +1,108 @@
+source,target,notes,priority
+三分球,three-pointer,,110
+三分,three,,110
+中投,mid-range jumper,,110
+上篮,layup,,110
+扣篮,dunk,,110
+扣将,dunker,,110
+空接,alley-oop,,110
+打板,bank shot,,110
+撤步,step-back,,110
+后仰,fadeaway,,110
+勾手,hook shot,,110
+抛投,floater,,110
+罚球,free throw,,110
+加罚,free throw after the foul,,110
+2+1,three-point play,2+1 = basket plus free throw,110
+篮板球,rebound,,110
+前场篮板,offensive rebound,,110
+后场篮板,defensive rebound,,110
+助攻,assist,,110
+抢断,steal,,110
+盖帽,block,,110
+失误,turnover,,110
+走步,travel,,110
+运球,dribble,,110
+传球,pass,,110
+击地传球,bounce pass,,110
+空中接力,alley-oop,,110
+挡拆,pick-and-roll,,110
+挡拆配合,pick-and-roll,,110
+掩护,screen,,110
+换防,switch,,110
+联防,zone defence,,110
+人盯人,man-to-man,,110
+紧逼,full-court press,,110
+犯规,foul,,110
+进攻犯规,offensive foul,,110
+防守犯规,defensive foul,,110
+技术犯规,technical foul,,110
+恶意犯规,flagrant foul,,110
+违例,violation,,110
+24秒,shot clock,,110
+三秒区,the paint,,110
+禁区,the paint,,110
+篮下,under the basket,,110
+篮筐,the rim,,110
+打铁,off the rim,missed shot,110
+篮外空心,airball,,110
+快攻,fast break,,110
+反击,counter-attack,,110
+节奏,pace,,110
+半场进攻,half-court offence,,110
+阵地战,set offence,,110
+挡拆顺下,roll to the rim,,110
+空切,cut,,110
+无球跑动,off-ball movement,,110
+外线,the perimeter,,110
+内线,the post,,110
+低位,the low post,,110
+高位,the high post,,110
+底角,the corner,,110
+弧顶,the top of the key,,110
+分卫,shooting guard,,110
+控卫,point guard,,110
+后卫,guard,,110
+前锋,forward,,110
+中锋,centre,,110
+主教练,head coach,,110
+助教,assistant coach,,110
+外援,import player,,110
+本土球员,domestic player,,110
+首发,starter,,110
+替补,bench,,110
+第六人,sixth man,,110
+轮换,the rotation,,110
+暂停,timeout,,110
+暂停布置,the timeout play,,110
+加时,overtime,,110
+绝杀,buzzer-beater,,110
+准绝杀,go-ahead shot,,110
+第一节,the first quarter,,110
+第二节,the second quarter,,110
+半场,the half,,110
+第四节,the fourth quarter,,110
+末节,crunch time,,110
+垃圾时间,garbage time,,110
+比分,the score,,110
+领先,take the lead,,110
+落后,trail,,110
+扳平,tie it up,,110
+反超,take the lead back,,110
+连胜,winning run,,110
+连败,losing run,,110
+主场,home,,110
+客场,away,,110
+CBA,CBA,Chinese Basketball Association,110
+季后赛,playoffs,,110
+总决赛,finals,,110
+全明星,All-Star,,110
+常规赛,regular season,,110
+夺冠,win the title,,110
+MVP,MVP,,110
+数据,numbers,,110
+命中率,shooting percentage,,110
+两双,doubule-double,,110
+三双,triple-double,,110
+犯规次数,fouls,,110
+犯规满离场,fouled out,,110

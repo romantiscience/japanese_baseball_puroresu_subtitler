@@ -27,3 +27,11 @@ dictionaries/private/
 *.ambiguous_terms.json
 *.vision_report.json
 !examples/*.srt
+
+# throwaway pip artefacts left by interrupted installs
+pip-build-tracker-*/
+pip-ephem-wheel-cache-*/
+pip-install-*/
+pip-unpack-*/
+# original prototype scripts (not part of the tool)
+subtitle_env/

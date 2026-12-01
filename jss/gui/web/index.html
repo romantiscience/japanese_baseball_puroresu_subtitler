@@ -112,6 +112,31 @@
       <div class="row wrap">
         <label class="check"><input type="checkbox" data-field="diarize" /> Anonymous speaker-turn labels</label>
       </div>
+      <div class="grid2">
+        <label class="field">
+          <span>Source language</span>
+          <select data-field="asr_language">
+            <option value="">Follow the sport mode (Japanese / Chinese)</option>
+            <option value="ja">Japanese</option>
+            <option value="zh">Chinese</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Bilingual stacking</span>
+          <select data-field="bilingual_order">
+            <option value="en_top">English on top</option>
+            <option value="src_top">Source language on top</option>
+          </select>
+        </label>
+      </div>
+      <div class="row wrap">
+        <label class="check"><input type="checkbox" data-field="cleanup_pass" /> <b>Cleanup pass</b>: make the Japanese/Chinese readable first, then translate (raw transcript kept)</label>
+      </div>
+      <p class="hint">The cleanup pass merges fragments, restores punctuation and fixes mis-heard names in the original language. English is then translated from that cleaned text; the untouched transcript is still exported. Leave the translation steps off to get cleaned subtitles in the original language only.</p>
+      <div class="row wrap">
+        <label class="check"><input type="checkbox" data-field="bilingual" /> Bilingual file (source + English)</label>
+        <label class="check"><input type="checkbox" data-field="deliver_source" /> Export the original-language subtitles too</label>
+      </div>
     </div>
 
     <div class="card" id="card-preflight">

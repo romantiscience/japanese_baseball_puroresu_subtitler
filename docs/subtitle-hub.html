@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Subtitle hub — Japan Sports Subtitler</title>
+<style>
+  :root { --bg:#0b0f14; --card:#141c27; --line:#24313f; --text:#e8eef6; --muted:#8fa3b8;
+          --ok:#35d0a5; --warn:#ffb454; --err:#ff6b6b; }
+  body { margin:0; background:radial-gradient(1200px 600px at 15% -10%, #16283a, var(--bg) 60%) fixed, var(--bg);
+         color:var(--text); font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; padding:24px; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  .lede { color:var(--muted); max-width:820px; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; margin:18px 0 22px; font-size:12.5px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px;
+          background:var(--card); border:1px solid var(--line); color:var(--muted); }
+  .chip::before { content:""; width:8px; height:8px; border-radius:50%; background:#4b5a6b; }
+  .chip.ok::before { background:var(--ok); } .chip.part::before { background:var(--warn); }
+  .chip.none::before { background:var(--err); }
+  h2 { font-size:16px; margin:26px 0 8px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; background:var(--card);
+          border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  th { text-align:left; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);
+       padding:10px 12px; border-bottom:1px solid var(--line); background:#16202e; }
+  td { padding:10px 12px; border-bottom:1px solid #1a2532; vertical-align:top; }
+  td.league { font-weight:600; }
+  td.when { font-family:ui-monospace,Consolas,monospace; font-size:12.5px; color:#cfe0ee; }
+  .status { font-size:12px; }
+  .status.ok { color:var(--ok); } .status.part { color:var(--warn); } .status.none { color:var(--err); }
+  .cta { display:inline-block; font-size:12px; padding:5px 10px; border-radius:7px;
+         background:#1d2a3a; border:1px solid #2b3f55; color:var(--text); text-decoration:none; }
+  .cta:hover { border-color:#3a587a; }
+  .note { color:var(--muted); font-size:12px; margin-top:10px; }
+  code { background:#0c131c; padding:1px 5px; border-radius:5px; font-family:ui-monospace,Consolas,monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Subtitle hub</h1>
+  <p class="lede">One table per sport: which leagues we know about, when their season runs,
+     whether a subtitle set exists for this pipeline, and where to get it. This file ships in the
+     repository (no server needed) so it can be updated as a plain pull request.</p>
+
+  <div class="legend">
+    <span class="chip ok">available</span>
+    <span class="chip part">partial / in progress</span>
+    <span class="chip none">not yet</span>
+  </div>
+
+  <h2>Baseball (Japanese)</h2>
+  <table>
+    <tr><th>League</th><th>Season</th><th>Dictionary</th><th>Subtitles</th><th>Where</th></tr>
+    <tr><td class="league">NPB — Central League</td><td class="when">Mar–Oct</td><td class="status ok">available</td>
+        <td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+    <tr><td class="league">NPB — Pacific League</td><td class="when">Mar–Oct</td><td class="status ok">available</td>
+        <td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+    <tr><td class="league">Koshien (high school)</td><td class="when">Aug</td><td class="status part">partly</td>
+        <td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+    <tr><td class="league">Samurai Japan / WBC</td><td class="when">Mar (WBC years)</td><td class="status ok">available</td>
+        <td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+  </table>
+
+  <h2>Football (Chinese)</h2>
+  <table>
+    <tr><th>League</th><th>Season</th><th>Dictionary</th><th>Subtitles</th><th>Where</th></tr>
+    <tr><td class="league">CSL — Chinese Super League</td><td class="when">Mar–Nov</td><td class="status part">starter</td>
+        <td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+    <tr><td class="league">China League One</td><td class="when">Mar–Nov</td><td class="status part">starter</td>
+        <td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+    <tr><td class="league">Chinese FA Cup</td><td class="when">May–Dec</td><td class="status part">starter</td>
+        <td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+    <tr><td class="league">AFC Champions League (Chinese broadcast)</td><td class="when">Sep–May</td>
+        <td class="status part">starter</td><td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+    <tr><td class="league">China national team</td><td class="when">friendly windows</td><td class="status part">starter</td>
+        <td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+  </table>
+
+  <h2>Basketball (Chinese)</h2>
+  <table>
+    <tr><th>League</th><th>Season</th><th>Dictionary</th><th>Subtitles</th><th>Where</th></tr>
+    <tr><td class="league">CBA</td><td class="when">Oct–Apr</td><td class="status part">starter</td>
+        <td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+    <tr><td class="league">CBA playoffs</td><td class="when">Apr–May</td><td class="status part">starter</td>
+        <td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+    <tr><td class="league">National team (Asia Cup / World Cup)</td><td class="when">Jun–Sep</td>
+        <td class="status part">starter</td><td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+  </table>
+
+  <h2>Pro wrestling (Japanese)</h2>
+  <table>
+    <tr><th>Promotion</th><th>Typical calendar</th><th>Dictionary</th><th>Subtitles</th><th>Where</th></tr>
+    <tr><td class="league">NJPW</td><td class="when">Jan–Dec</td><td class="status part">starter</td>
+        <td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+    <tr><td class="league">AJPW</td><td class="when">Jan–Dec</td><td class="status part">starter</td>
+        <td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+    <tr><td class="league">NOAH</td><td class="when">Jan–Dec</td><td class="status part">starter</td>
+        <td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+    <tr><td class="league">Stardom</td><td class="when">Jan–Dec</td><td class="status part">starter</td>
+        <td class="status none">not yet</td><td><span class="cta">Add a link</span></td></tr>
+  </table>
+
+  <p class="note">Links must point at the source that actually hosts the file, and must not
+     redistribute copyrighted video. Seasons are typical; verify against the official calendar.
+     To add a row, edit this file in a pull request — one row, one link, and the status it deserves.</p>
+</div>
+</body>
+</html>

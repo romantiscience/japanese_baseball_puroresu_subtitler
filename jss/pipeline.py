@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Callable, Sequence
 
 from . import asr as asr_mod
-from . import postedit, qc, rewrite, translate, vision
+from . import cleanup, postedit, qc, rewrite, translate, vision
 from .config import (
     DICTIONARIES_DIR,
     REPO_ROOT,
@@ -40,6 +40,7 @@ class StepInfo:
 STEPS: list[StepInfo] = [
     StepInfo("audio", "Extract audio", "ffmpeg → 16 kHz mono WAV, timing locked to the video"),
     StepInfo("asr", "Transcribe Japanese", "CrispASR ReazonSpeech/Haas-ja, or your own .srt"),
+    StepInfo("cleanup", "Clean source text", "Optional: make the Japanese/Chinese transcript readable, keeping the raw text"),
     StepInfo("mt", "Machine translate", "DeepL or LLM draft pass with your glossary"),
     StepInfo("rewrite", "Localise & flag", "Bilingual LLM rewrite + ambiguity log"),
     StepInfo("postedit", "Time & wrap", "CPS-aware timing, line balancing, gap repair"),
@@ -49,6 +50,8 @@ STEPS: list[StepInfo] = [
 ]
 
 STEP_IDS = [s.id for s in STEPS]
+#: Order the steps run in; cleanup sits before translation but may be switched on alone.
+SOURCE_LANG_LABEL = {"ja": "Japanese", "zh": "Chinese"}
 
 
 # ---------------------------------------------------------------------------
@@ -231,7 +234,16 @@ class Pipeline:
             self.out_dir.mkdir(parents=True, exist_ok=True)
 
             enabled = set(self.settings.steps or STEP_IDS)
+            # The cleanup pass is opt-in: only run it when asked, even though it is a step.
+            if not self.settings.cleanup_pass:
+                enabled.discard("cleanup")
             self.terms = self._load_terms()
+            self.language = asr_mod.resolve_language(self.settings, self.mode)
+            self.state.stats["language"] = self.language
+            self.log.info(
+                f"Mode: {self.mode.get('label', self.settings.mode)} · "
+                f"source language: {SOURCE_LANG_LABEL.get(self.language, self.language)}"
+            )
 
             enabled &= set(STEP_IDS)
             is_subtitle_source = self.source.suffix.lower() in {".srt", ".vtt", ".ass", ".ssa"}
@@ -269,6 +281,15 @@ class Pipeline:
                 jp_cues = self._step_asr(audio_path if "audio" in enabled else None)
                 status["asr"] = "done"
 
+            # ---- optional cleanup of the source-language transcript ------
+            raw_source: list[Cue] = list(jp_cues)
+            if "cleanup" in enabled and jp_cues:
+                self._tick("cleanup")
+                jp_cues = self._step_cleanup(jp_cues)
+                status["cleanup"] = "done"
+            elif "cleanup" in enabled:
+                status["cleanup"] = "skipped"
+
             # ---- MT -----------------------------------------------------
             raw_cues: list[Cue] = []
             if "mt" in enabled:
@@ -297,7 +318,8 @@ class Pipeline:
                 status["vision"] = "skipped"
                 self.log.info("Vision pass disabled — skipping.")
 
-            japanese_only = enabled <= {"audio", "asr", "export"}
+            # Source-language only: transcribed (and optionally cleaned) but never translated.
+            japanese_only = bool(enabled & {"audio", "asr", "export"}) and not enabled & {"mt", "rewrite"}
             if not japanese_only and enabled & {"export", "postedit", "qc"}:
                 missing = [i for i, (jp, en) in enumerate(zip(jp_cues, final), 1)
                            if translate.is_translatable(jp.text) and not en.text.strip()]
@@ -318,10 +340,16 @@ class Pipeline:
             if "export" in enabled and final:
                 self._tick("export")
                 if japanese_only:
-                    path = write_srt(jp_cues, self.out_dir / f"{self.stem}.ja.srt")
-                    self.state.outputs = {"japanese_srt": str(path)}
+                    lang = getattr(self, "language", "ja")
+                    self.state.outputs = {}
+                    if True:
+                        path = write_srt(raw_source, self.out_dir / f"{self.stem}.{lang}.raw.srt")
+                        self.state.outputs["source_raw_srt"] = str(path)
+                        path = write_srt(jp_cues, self.out_dir / f"{self.stem}.{lang}.srt")
+                        self.state.outputs["source_srt"] = str(path)
+                    self.log.ok(f"Source-language subtitles written ({len(jp_cues)} cues)")
                 else:
-                    self._step_export(final, jp_cues, ambiguities)
+                    self._step_export(final, jp_cues, ambiguities, raw_source=raw_source)
                 status["export"] = "done"
 
             for entry in self.state.steps:
@@ -404,6 +432,7 @@ class Pipeline:
             self.log.info(f"ASR bias terms: {len(hotwords)}")
         fp = fingerprint(
             "asr",
+            self.language,
             preset.engine,
             preset.backend,
             self.settings.asr_model,
@@ -427,6 +456,7 @@ class Pipeline:
                 hotwords,
                 self.log,
                 self.cancel,
+                self.mode,
             )
             self._record("asr", fp, {"jp_srt": raw})
         self.state.stats["jp_cues"] = len(cues)
@@ -437,11 +467,53 @@ class Pipeline:
             )
         return cues
 
+    def _step_cleanup(self, cues: Sequence[Cue]) -> list[Cue]:
+        self.log.step(
+            f"Cleanup pass — making the {SOURCE_LANG_LABEL.get(self.language, self.language)} "
+            "transcript readable (raw text is kept)"
+        )
+        fp = fingerprint(
+            "cleanup",
+            self.language,
+            self.settings.llm_provider,
+            self.settings.llm_model or "default",
+            hash_glossary(self.terms),
+            len(cues),
+        )
+        out_file = self.work / f"src_clean.{self.language}.srt"
+        raw_file = self.work / f"src_raw.{self.language}.srt"
+        if not raw_file.exists():
+            write_srt(cues, raw_file)
+        if self._skip("cleanup", fp, [out_file.name]):
+            self.log.info("Reusing cleaned source text.")
+            cleaned = load_subtitles(out_file)
+            if len(cleaned) == len(cues):
+                self._record("cleanup", fp, {"clean_source": out_file, "raw_source": raw_file})
+                return cleaned
+
+        cleaned, stats = cleanup.clean_cues(
+            cues,
+            self.settings,
+            self.mode,
+            self.terms,
+            self.log,
+            self.language,
+            cancel=self.cancel,
+            progress=lambda done, total: self._percent(100 * done / max(1, total)),
+        )
+        self.state.stats["cleanup"] = {
+            k: v for k, v in stats.items() if k != "usage"
+        }
+        write_srt(cleaned, out_file)
+        self._record("cleanup", fp, {"clean_source": out_file, "raw_source": raw_file})
+        return cleaned
+
     def _step_mt(self, jp_cues: Sequence[Cue]) -> list[Cue]:
         provider = (self.settings.mt_provider or "none").lower()
         self.log.step(f"Machine translation ({provider})")
         fp = fingerprint(
             "mt",
+            self.language,
             provider,
             self._source_key(), self.settings.llm_provider, self.settings.llm_model, self.settings.llm_base_url,
             hash_glossary(self.terms),
@@ -475,6 +547,7 @@ class Pipeline:
         self.log.step("Localising with the bilingual LLM pass")
         fp = fingerprint(
             "rewrite",
+            self.language,
             self.settings.llm_provider,
             self.settings.llm_model or "default",
             self.settings.llm_temperature,
@@ -504,6 +577,7 @@ class Pipeline:
             self.log,
             cancel=self.cancel,
             progress=lambda done, total: self._percent(100 * done / max(1, total)),
+            language=getattr(self, "language", "ja"),
         )
         self.state.stats["rewrite"] = stats
         write_srt(cues, cached)
@@ -528,6 +602,7 @@ class Pipeline:
             self.settings.min_gap_ms,
             self.settings.extend_factor,
             self.settings.bilingual,
+            self.settings.bilingual_order,
             self.settings.bilingual_order,
             len(polished),
         )
@@ -600,33 +675,32 @@ class Pipeline:
         return report
 
     def _step_export(
-        self, cues: Sequence[Cue], jp_cues: Sequence[Cue], ambiguities: list[dict]
+        self,
+        cues: Sequence[Cue],
+        jp_cues: Sequence[Cue],
+        ambiguities: list[dict],
+        raw_source: Sequence[Cue] | None = None,
     ) -> None:
         self.log.step("Exporting subtitles")
         base = self.out_dir / self.stem
+        lang = getattr(self, "language", "ja")
         outputs: dict[str, Path] = {}
 
-        srt = write_srt(cues, base.with_suffix(".en.srt"))
-        outputs["english_srt"] = srt
+        outputs["english_srt"] = write_srt(cues, base.with_suffix(".en.srt"))
         outputs["english_vtt"] = write_vtt(cues, base.with_suffix(".en.vtt"))
         outputs["english_ass"] = write_ass(cues, base.with_suffix(".en.ass"))
+
+        # Source-language deliverables: cleaned subtitles plus the untouched transcript.
         if jp_cues:
-            outputs["japanese_srt"] = write_srt(jp_cues, base.with_suffix(".ja.srt"))
+            outputs[f"{lang}_srt"] = write_srt(jp_cues, base.with_suffix(f".{lang}.srt"))
+        if raw_source and (self.settings.deliver_source or self.settings.cleanup_pass):
+            outputs[f"{lang}_raw_srt"] = write_srt(
+                raw_source, base.with_suffix(f".{lang}.raw.srt")
+            )
 
         if self.settings.bilingual:
-            bilingual = [
-                Cue(
-                    c.start,
-                    c.end,
-                    c.text,
-                    source=c.source,
-                    meta=dict(c.meta),
-                )
-                for c in cues
-            ]
-            outputs["bilingual_srt"] = write_srt(bilingual, base.with_suffix(".bilingual.srt"))
+            outputs["bilingual_srt"] = write_srt(cues, base.with_suffix(".bilingual.srt"))
 
-        # Copy the review artefacts next to the video so they are easy to find.
         for name, src in (
             ("quality_report", self.work / "qc_report.md"),
             ("ambiguities", self.work / "ambiguous_terms.json"),

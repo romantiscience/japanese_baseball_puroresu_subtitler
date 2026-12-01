@@ -110,6 +110,45 @@ ASR_PRESETS: list[EnginePreset] = [
         notes="Useful for comparison, or for mixed-language audio that is not only Japanese.",
     ),
     EnginePreset(
+        id="whisper-large-v3-zh",
+        engine="faster-whisper",
+        backend="whisper",
+        model="large-v3",
+        label="Whisper large-v3 (Chinese, no pip extras)",
+        quality="Solid Mandarin; mixed with English loans, no native punctuation",
+        speed="~1.5 GB; slower than Kotoba",
+        notes=(
+            "The simplest free option for Chinese. Use it when Kotoba-Whisper (Japanese "
+            "only) is not applicable. Punctuation is weak, so run the cleanup pass."
+        ),
+    ),
+    EnginePreset(
+        id="crispasr-dolphin-zh",
+        engine="crispasr",
+        backend="dolphin",
+        model="auto",
+        label="CrispASR Dolphin (Mandarin + dialects, punctuation)",
+        quality="Mandarin/dialect specialist with punctuation",
+        speed="Fast on GPU",
+        notes=(
+            "Alibaba-style Mandarin model via CrispASR; handles dialect and Mandarin "
+            "code-switching better than Whisper. Needs the CrispASR binary on PATH."
+        ),
+    ),
+    EnginePreset(
+        id="crispasr-paraformer-zh",
+        engine="crispasr",
+        backend="paraformer",
+        model="auto",
+        label="CrispASR Paraformer (Mandarin, fast)",
+        quality="Fast Mandarin recogniser, good on clean broadcast audio",
+        speed="Very fast on GPU",
+        notes=(
+            "FunASR-family Paraformer. Compare with Whisper large-v3 on one clip: "
+            "Paraformer tends to be quicker, Whisper more robust to noise."
+        ),
+    ),
+    EnginePreset(
         id="existing-srt",
         engine="existing-srt",
         backend="",
@@ -120,6 +159,19 @@ ASR_PRESETS: list[EnginePreset] = [
         notes="Point 'Source' at a .srt/.vtt/.ass file and skip recognition.",
     ),
 ]
+
+
+LANGUAGE_LABELS = {"ja": "Japanese", "zh": "Chinese"}
+
+
+def resolve_language(settings, mode: dict | None = None) -> str:
+    """Explicit setting wins; otherwise the sport mode decides (ja default)."""
+    lang = (getattr(settings, "asr_language", "") or "").strip().lower()
+    if lang in ("ja", "zh"):
+        return lang
+    if mode:
+        return str(mode.get("language", "ja") or "ja").lower()
+    return "ja"
 
 
 def preset_by_id(preset_id: str) -> EnginePreset:
@@ -231,12 +283,13 @@ def _build_crispasr_cmd(
     out_base: Path,
     hotwords: Sequence[str],
     settings: Settings,
+    language: str = "ja",
 ) -> list[str]:
     cmd = [exe]
     if preset.backend:
         cmd += ["--backend", preset.backend]
     cmd += ["-m", preset.model or "auto", "-f", str(audio)]
-    cmd += ["-l", "ja", "-osrt", "-of", str(out_base)]
+    cmd += ["-l", language, "-osrt", "-of", str(out_base)]
     # Keep raw segments long; the post-edit step owns line breaks and timing.
     cmd += ["-ml", "0"]
     if preset.backend == "haas":
@@ -265,6 +318,7 @@ def _run_crispasr(
     hotwords: Sequence[str],
     log: LogBus,
     cancel,
+    mode: dict | None = None,
 ) -> Path:
     exe = find_crispasr()
     if not exe:
@@ -273,7 +327,8 @@ def _run_crispasr(
     expected = out_base.with_suffix(".srt")
     if expected.exists():
         expected.unlink()
-    cmd = _build_crispasr_cmd(exe, preset, audio, out_base, hotwords, settings)
+    language = "ja" if preset.backend == "haas" else resolve_language(settings, mode)
+    cmd = _build_crispasr_cmd(exe, preset, audio, out_base, hotwords, settings, language)
     log.info(f"Engine: CrispASR / {preset.backend} / {preset.model}")
     run(cmd, log, cancel=cancel, timeout=6 * 3600, check=False)
 
@@ -303,6 +358,7 @@ def _run_faster_whisper(
     hotwords: Sequence[str],
     log: LogBus,
     cancel,
+    mode: dict | None = None,
 ) -> Path:
     try:
         from faster_whisper import WhisperModel  # type: ignore
@@ -327,12 +383,20 @@ def _run_faster_whisper(
         )
 
     model = WhisperModel(model_name, device=device, compute_type=compute_type)
-    prompt = "以下は日本語のスポーツ実況です。" + (
-        " " + "、".join(hotwords[:60]) if hotwords else ""
-    )
+    language = resolve_language(settings, None)
+    # Kotoba-Whisper only knows Japanese; other models follow the mode's language.
+    if "kotoba" not in model_name.lower():
+        language = resolve_language(settings, mode)
+    else:
+        language = "ja"
+    seed = {
+        "ja": "以下は日本語のスポーツ実況です。",
+        "zh": "以下是中国体育比赛解说。",
+    }.get(language, "")
+    prompt = seed + (" " + "、".join(hotwords[:60]) if hotwords else "")
     segments, info = model.transcribe(
         str(audio),
-        language="ja",
+        language=language,
         beam_size=5,
         vad_filter=True,
         vad_parameters={"min_silence_duration_ms": 300},
@@ -380,6 +444,7 @@ def transcribe(
     hotwords: Sequence[str],
     log: LogBus,
     cancel=None,
+    mode: dict | None = None,
 ) -> tuple[list[Cue], Path]:
     """Run the configured ASR engine and return cleaned cues plus the raw SRT."""
     preset = resolve_preset(settings)
@@ -394,9 +459,9 @@ def transcribe(
         return cues, raw  # Imported boundaries and authored line breaks are authoritative.
 
     if preset.engine == "faster-whisper":
-        raw = _run_faster_whisper(settings, preset, audio, out_dir, hotwords, log, cancel)
+        raw = _run_faster_whisper(settings, preset, audio, out_dir, hotwords, log, cancel, mode)
     else:
-        raw = _run_crispasr(settings, preset, audio, out_dir, hotwords, log, cancel)
+        raw = _run_crispasr(settings, preset, audio, out_dir, hotwords, log, cancel, mode)
 
     cues = load_subtitles(raw)
     log.ok(f"Recognised {len(cues)} Japanese cues")

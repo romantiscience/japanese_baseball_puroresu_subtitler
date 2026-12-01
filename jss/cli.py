@@ -57,7 +57,25 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--llm-model", help="LLM model id")
     run.add_argument("--vision", choices=["ollama", "openai", "off"], help="vision provider")
     run.add_argument("--vision-model", help="vision model id, e.g. qwen2.5vl:7b")
-    run.add_argument("--bilingual", type=_bool, nargs="?", const=True, help="stack Japanese over English")
+    run.add_argument(
+        "--language",
+        choices=["ja", "zh"],
+        help="source language; default follows the sport mode",
+    )
+    run.add_argument(
+        "--cleanup",
+        type=_bool,
+        nargs="?",
+        const=True,
+        help="clean the source transcript before translating (keeps the raw text)",
+    )
+    run.add_argument(
+        "--bilingual",
+        type=_bool,
+        nargs="?",
+        const=True,
+        help="stack the source language over English in one file",
+    )
     run.add_argument("--steps", help="comma separated step ids to run (default: all)")
     run.add_argument("--force", action="store_true", help="ignore cached artefacts")
     run.add_argument("--max-chars", type=int, help="max characters per subtitle line")
@@ -120,6 +138,10 @@ def cmd_run(args: argparse.Namespace) -> int:
         settings.vision_model = args.vision_model
     if args.bilingual is not None:
         settings.bilingual = args.bilingual
+    if args.language:
+        settings.asr_language = args.language
+    if args.cleanup is not None:
+        settings.cleanup_pass = args.cleanup
     if args.max_chars:
         settings.max_chars_line = args.max_chars
     if args.cps:

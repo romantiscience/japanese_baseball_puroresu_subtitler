@@ -28,6 +28,9 @@ def checklist(s, *, require_source=True, media=True):
         check('Source file',src and src.is_file(),'Browse to an existing Japanese recording or subtitle file.')
     media = src.suffix.lower() not in SUB_EXTS if src else media
     steps=set(s.steps or ('audio','asr','mt','rewrite','postedit','vision','qc','export'))
+    # Chinese needs a Mandarin-capable model; Kotoba-Whisper is Japanese only.
+    if media and 'asr' in steps and s.mode.endswith('_zh') and 'kotoba' in (s.asr_model or '').lower():
+        check('Chinese-capable speech model', False, 'Pick “Whisper large-v3 (Chinese)” or a CrispASR Mandarin model for Chinese modes.')
     if media:
         ff=bool(find_tool('ffmpeg') and find_tool('ffprobe'))
         check('FFmpeg + ffprobe',ff,'Install FFmpeg, add its bin folder to PATH, and reopen Start.cmd.')
@@ -37,7 +40,8 @@ def checklist(s, *, require_source=True, media=True):
             check('Readable audio stream',has_audio,'Choose a recording with a playable Japanese audio track.')
         if 'asr' in steps:
             fw=s.asr_engine=='faster-whisper'
-            check('Japanese speech recogniser',bool(importlib.util.find_spec('faster_whisper')) if fw else s.asr_engine=='crispasr' and find_crispasr(),'Install the selected recogniser or import a Japanese SRT instead.')
+            label = 'Chinese speech recogniser' if s.mode.endswith('_zh') else 'Japanese speech recogniser'
+            check(label,bool(importlib.util.find_spec('faster_whisper')) if fw else s.asr_engine=='crispasr' and find_crispasr(),'Install the selected recogniser, or import a subtitle file instead.')
     if 'mt' in steps and s.mt_provider=='deepl': check('DeepL key (present)',os.getenv(KEYS['deepl']),'Add a DeepL API key in Start Here or skip the optional draft.')
     need_llm='rewrite' in steps or ('mt' in steps and s.mt_provider=='llm')
     if need_llm and s.llm_provider not in ('ollama','lmstudio'):

@@ -1,0 +1,62 @@
+{
+  "id": "basketball_zh",
+  "label": "Basketball — Chinese (篮球)",
+  "language": "zh",
+  "blurb": "CBA, national team and Chinese-language NBA commentary. Fast play-by-play with heavy tactical and statistical chatter.",
+  "glossary": [
+    "dictionaries/shared_zh_en.csv",
+    "dictionaries/basketball_zh_en.csv"
+  ],
+  "timing": {
+    "max_chars_line": 18,
+    "max_lines": 2,
+    "max_cps": 9.5,
+    "min_duration_ms": 800,
+    "max_duration_ms": 6500,
+    "min_gap_ms": 40,
+    "min_cue_chars": 4,
+    "extend_factor": 1.15
+  },
+  "asr": {
+    "hotwords": [
+      "三分", "两分", "罚球", "篮板", "助攻", "抢断", "盖帽", "犯规",
+      "进攻", "防守", "快攻", "挡拆", "篮筐", "加时", "绝杀", "CBA", "外援"
+    ]
+  },
+  "context": "A Chinese-language basketball broadcast. Chinese basketball commentary is dense: play-by-play, statistics and tactical explanation overlap, and numbers (score, clock, shot clock, fouls) are stated constantly. Chinese counts in 分 for points, which must not be confused with 分钟 (minutes).",
+  "prompt": {
+    "role": "You are a senior Chinese-to-English basketball subtitler for CBA and Chinese-language NBA broadcasts.",
+    "style": [
+      "English basketball register: present tense, concrete verbs. 'Drives — kicks out — corner three!'",
+      "Keep it tight: one action per line where possible; basketball commentary does not use subordinate clauses.",
+      "A single exclamation ('进了！') stays short: 'It's in!' or 'Splash!' — never a full sentence with a subject invented.",
+      "Keep digits: 24秒 = 'shot clock', 3分 = 'three', 83比79 = '83–79'.",
+      "Do not translate 好的/漂亮 as literal adjectives when they are exclamations — '漂亮的' is 'Beautiful!' or 'What a move!'."
+    ],
+    "terminology": [
+      "Scoring: 三分球 = three-pointer, 中投 = mid-range jumper, 上篮 = layup, 扣篮 = dunk, 罚球 = free throw, 打板 = bank shot, 空接 = alley-oop, 撤步 = step-back.",
+      "Actions: 传球 = pass, 助攻 = assist, 突破 = drive, 挡拆 = pick-and-roll, 掩护 = screen, 快攻 = fast break, 抢断 = steal, 盖帽 = block, 篮板 = rebound.",
+      "Rules and state: 犯规 = foul, 进攻犯规 = offensive foul, 技术犯规 = technical foul, 违例 = violation, 24秒 = shot clock, 加时 = overtime, 暂停 = timeout, 绝杀 = buzzer-beater.",
+      "Roles and people: 后卫 = guard, 前锋 = forward, 中锋 = centre, 主教练 = head coach, 外援 = import player, 替补 = bench.",
+      "Competitions: CBA = Chinese Basketball Association, 全明星 = All-Star, 季后赛 = playoffs."
+    ],
+    "pitfalls": [
+      "分 is used for both points and (with 钟) minutes — never render 得分 as 'minutes'.",
+      "Chinese commentary often names the play, not the player; do not add a name that is only in the scoreboard.",
+      "『打铁』 describes a missed shot — 'off the rim' / 'brick' — not 'hitting iron'.",
+      "『拼抢』 is hustle for a loose ball — 'scraps for it' — not 'fight'.",
+      "Do not invent possession or the score; if unclear, write the action only."
+    ],
+    "examples": [
+      {"jp": "外线出手，三分命中！", "bad": "Outside line shot, three points hit!", "good": "From deep — it's good!"},
+      {"jp": "这个挡拆做得非常漂亮。", "bad": "This pick-and-roll is made very beautiful.", "good": "Beautifully worked pick-and-roll."},
+      {"jp": "还剩下24秒，最后一次进攻。", "bad": "24 seconds remain, last one attack.", "good": "Shot clock off — last possession."}
+    ]
+  },
+  "vision": {
+    "hints": [
+      "Read the on-screen scoreboard and shot clock; they disambiguate 'last possession' lines.",
+      "Identify whether the shot went in, who fouled whom, and whether it was a three or a two (feet behind the arc)."
+    ]
+  }
+}

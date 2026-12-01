@@ -207,6 +207,33 @@ ffmpeg -version</div>
     not by double-clicking the file — otherwise there is no server to check your machine.</p>
   </div>
 
+
+  <div class="step">
+    <h2>4b · Watch it with your own subtitles (offset problems solved)</h2>
+    <p class="why">The cleanest check is to watch the broadcast in a player that loads your
+      subtitle file on top of the video and lets you nudge the timing. These web players do
+      exactly that — no desktop software, no upload of your file to a stranger's server in most
+      cases (the file stays in your browser).</p>
+    <table class="tbl">
+      <tr><th>Service</th><th>What it does</th><th>Why use it</th></tr>
+      <tr><td><a href="https://globoplay.io" target="_blank" rel="noopener">Globoplay</a></td>
+        <td>Streams a video with an external subtitle track loaded above it, and shifts the track</td>
+        <td>Good for checking an online broadcast whose subtitles you exported separately</td></tr>
+      <tr><td><a href="https://www.videolan.org/vlc/" target="_blank" rel="noopener">VLC media player</a></td>
+        <td>Opens local or streamed video, drag-and-drop an .srt/.vtt, adjust sync live (J/K keys adjust subtitle delay)</td>
+        <td>The reliable local option; no upload, works offline</td></tr>
+      <tr><td><a href="https://www.nikse.dk/subtitleedit" target="_blank" rel="noopener">Subtitle Edit</a></td>
+        <td>Built-in video player, wave-form view, <b>Tools → Shift</b> for constant offsets, "sync by point" for drift</td>
+        <td>The professional option and still free — use it for every review pass</td></tr>
+      <tr><td><a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener">DaVinci Resolve</a></td>
+        <td>Import SRT onto the timeline and watch it burned in over the picture</td>
+        <td>Best for judging reading speed against the action</td></tr>
+    </table>
+    <p class="note">If your subtitles are consistently early or late by a fixed amount, the fix is a
+      constant offset — in Subtitle Edit use <b>Tools → Shift</b>, or convert with
+      the <b>Tools → Shift</b> command in Subtitle Edit, which moves every cue by a constant amount.</p>
+  </div>
+
   <div class="step">
     <h2>5 · Check this machine before you run anything</h2>
     <p class="why">This inspects Python, FFmpeg, the recogniser, the selected keys and any local models. Errors name exactly what is missing and how to fix it.</p>

@@ -239,7 +239,9 @@ class TestModes(unittest.TestCase):
             self.assertIn("prompt", mode)
             self.assertIn("role", mode["prompt"])
             self.assertIn("timing", mode)
-            self.assertGreater(mode["timing"]["max_chars_line"], 20)
+            # Chinese subtitles need tighter lines than Japanese/Latin text.
+            limit = 12 if mode.get("language") == "zh" else 20
+            self.assertGreater(mode["timing"]["max_chars_line"], limit)
 
 
 if __name__ == "__main__":
