@@ -21,25 +21,25 @@ if not defined PY (
 )
 
 if not exist ".venv\Scripts\python.exe" (
-  echo  Creating private Python environment .venv ...
+  echo  Setting up this app's own Python folder (.venv). One-time, takes a few seconds.
   %PY% -m venv .venv || goto fail
 )
 
-echo  Ensuring the local requests library is installed ...
+echo  Checking the one Python library this app needs (requests); installing it locally if missing.
 ".venv\Scripts\python.exe" -c "import requests" >nul 2>nul || ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements.txt || goto fail
 
 if not exist ".env" (
   copy /y ".env.example" ".env" >nul
-  echo  Created .env - add your API keys there, or type them on the Start Here page.
+  echo  Created the settings file .env (safe to leave empty - you can type keys on the Start Here page).
 )
 
 echo.
-echo  Opening the guided setup page. The console window must stay open.
+echo  Opening the guided setup page in your browser. Keep this window open while you use the app.
 echo  Close this window when you are finished.
 echo.
 ".venv\Scripts\python.exe" -m jss gui --port 7860
 echo.
-echo  Server stopped.
+echo  The local server has stopped. Nothing is running any more.
 pause
 exit /b 0
 
