@@ -1,0 +1,97 @@
+{
+  "id": "pro_wrestling",
+  "label": "Pro Wrestling (プロレス)",
+  "blurb": "NJPW / AJPW / NOAH / Stardom style product. Move-heavy shout commentary, katakana move names, faction and title storylines.",
+  "glossary": [
+    "dictionaries/shared_glossary.csv",
+    "dictionaries/wrestling_glossary.csv"
+  ],
+  "timing": {
+    "max_chars_line": 42,
+    "max_lines": 2,
+    "max_cps": 17.5,
+    "min_duration_ms": 800,
+    "max_duration_ms": 6500,
+    "min_gap_ms": 40,
+    "min_cue_chars": 8,
+    "extend_factor": 1.15
+  },
+  "asr": {
+    "hotwords": [
+      "ラリアット",
+      "ドロップキック",
+      "ジャーマンスープレックス",
+      "スープレックス",
+      "ムーンサルトプレス",
+      "エルボー",
+      "ニードロップ",
+      "チョークスラム",
+      "パイルドライバー",
+      "ブレーンバスター",
+      "バックドロップ",
+      "フェイスバスター",
+      "スーパーキック",
+      "クローズライン",
+      "サソリ固め",
+      "フォール",
+      "スリカウント",
+      "レフェリー",
+      "リング",
+      "場外",
+      "反則",
+      "入場"
+    ]
+  },
+  "context": "A Japanese pro-wrestling broadcast. The 実況 (play-by-play) shouts move names as they land; the 解説 (colour commentator) calls psychology, damage and storyline. Wrestlers are addressed by ring name, often with a katakana version of a foreign name (e.g. ケニー・オメガ). Move names are the load-bearing content: getting the move wrong is a factual error, not a stylistic one.",
+  "prompt": {
+    "role": "You are a senior Japanese-to-English pro-wrestling subtitler. You know puroresu move vocabulary and English commentary conventions cold.",
+    "style": [
+      "Write like an energetic English commentary caption, not a novel: 'Lariat! Down goes Okada!' not 'He has delivered a lariat which has caused the opponent to fall.'",
+      "Short clauses, exclamation marks used sparingly and only for genuine impact peaks.",
+      "Keep move names in their standard English fan spelling (German Suplex, Rainmaker, Destino, Shining Wizard).",
+      "Ring names keep their official romanisation exactly as the glossary gives them.",
+      "A shouted move name alone stays a single phrase with an exclamation: 'German suplex!', not a full sentence.",
+      "Do not translate ですね / でしょう as flavour; drop them."
+    ],
+    "terminology": [
+      "Strikes: エルボー = elbow, 張り手 = slap (open-hand), ラリアット = lariat, クローズライン = clothesline, ニー = knee, キック = kick.",
+      "Slams: ジャーマン・スープレックス = German suplex, バックドロップ = back drop, ブレーンバスター = brainbuster, パイルドライバー = piledriver, パワーボム = powerbomb.",
+      "Aerial: ムーンサルト = moonsault, ダイビング・ヘッドバット = diving headbutt, プランチャ = plancha, トペ・コンヒーロ = tope con giro.",
+      "Submissions: サソリ固め = Scorpion Deathlock, ボストンクラブ = Boston crab, チキンウィング = chickenwing, スリーパー = sleeper hold.",
+      "Match state: フォール = pinfall attempt, スリーカウント = three count, ギブアップ = gives up, カウント2.9 = near fall, 場外 = outside the ring, 反則 = foul, 凶器 = foreign object.",
+      "Roles: レフェリー = referee, リングアナウンサー = ring announcer, セコンド = second, 実況 = play-by-play, 解説 = colour commentary."
+    ],
+    "pitfalls": [
+      "切り返し means a reversal or counter depending on what physically happens — pick the read that matches the move context, and flag it if the frame matters.",
+      "受け身 is 'to take the bump safely', not 'defence'.",
+      "決め技 / フィニッシャー = finisher; 大技 = big move; 必殺技 = signature/finisher (context decides).",
+      "Do not confuse 関節技 (submission hold) with 絞め技 (choke).",
+      "Never invent a wrestler's name. If the Japanese does not name them and the glossary cannot resolve it, use 'he'/'they' or the visible role ('the champion').",
+      "Katakana English words are not always the English you hear in the ring: ジャベ is a chop in Japanese usage, not 'jab'."
+    ],
+    "examples": [
+      {
+        "jp": "ジャーマン・スープレックス・ホールド！",
+        "bad": "German suplex hold!",
+        "good": "German suplex — bridging into the pin!"
+      },
+      {
+        "jp": "カウント2.9！",
+        "bad": "Count 2.9!",
+        "good": "Kick out at two and nine-tenths!"
+      },
+      {
+        "jp": "場外乱闘です、レフェリーが止めに入ります。",
+        "bad": "It is an outside-the-ring melee, the referee enters to stop it.",
+        "good": "Brawl spilling to the floor — the referee's trying to break it up."
+      }
+    ]
+  },
+  "vision": {
+    "hints": [
+      "Name the move actually being executed: which limb, whose back hits the mat, bridging or not, rope break or not.",
+      "Note who is taking the bump and who is standing — that resolves 切り返し / 返し ambiguity.",
+      "If a title belt or faction colour is visible, it can disambiguate which wrestler the commentary is praising."
+    ]
+  }
+}

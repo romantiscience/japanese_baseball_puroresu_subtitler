@@ -1,0 +1,169 @@
+source,target,notes,priority
+レスラー,wrestler,,110
+選手,wrestler,,110
+王者,champion,,110
+挑戦者,challenger,,110
+王座,the title,,110
+タイトルマッチ,title match,,110
+防衛,title defence,,110
+戴冠,winning the title,,110
+返上,vacating the title,,110
+シングルマッチ,singles match,,110
+タッグマッチ,tag match,,110
+六人タッグ,six-man tag,,110
+デスマッチ,deathmatch,,110
+金網,steel cage,,110
+有刺鉄線,barbed wire,,110
+バトルロイヤル,battle royale,,110
+ランバージャック,lumberjack,,110
+メインイベント,main event,,110
+セミファイナル,semifinal,,110
+前座,opening match,,110
+入場,entrance,,110
+退場,leaving the ring,,110
+セコンド,second,,110
+乱入,run-in,,110
+マイク,microphone,promo segment,110
+挑発,taunt,,110
+握手,handshake,,110
+リングアウト,ring out,,110
+リングイン,ring in,,110
+場外,outside the ring,,110
+場外乱闘,brawl outside the ring,,110
+エプロン,the apron,,110
+ロープ,the ropes,,110
+コーナー,the corner,,110
+ターンバックル,turnbuckle,,110
+マット,the mat,,110
+鉄柵,the guardrail,,110
+椅子,a chair,,110
+机,a table,,110
+凶器,foreign object,,110
+凶器攻撃,foreign object attack,,110
+反則,foul,,110
+反則裁定,disqualification,,110
+場外カウント,count-out,,110
+金的攻撃,low blow,,110
+金的,low blow,,110
+サミング,eye rake,,110
+噛みつき,biting,,110
+レフェリー,referee,,110
+レフェリーストップ,referee stoppage,,110
+フォール,pinfall,,110
+スリーカウント,three count,,110
+3カウント,three count,,110
+ツーカウント,count of two,,110
+ギブアップ,gives up,,110
+タップ,taps out,,110
+ロープエスケープ,rope break,,110
+ロープワーク,rope running,,110
+アイリッシュウィップ,Irish whip,,110
+タッチ,the tag,,110
+カウンター,counter,,110
+切り返し,reversal,,110
+逆転,comeback,,110
+返し,the counter,,110
+連発,in quick succession,,110
+大技,big move,,110
+決め技,finisher,,110
+必殺技,finisher,,110
+フィニッシャー,finisher,,110
+関節技,submission hold,,110
+絞め技,choke hold,,110
+寝技,ground work,,110
+グラウンド,the mat,,110
+打撃,strike,,110
+張り手,open-hand slap,,110
+ビンタ,slap,,110
+エルボー,elbow,,110
+エルボードロップ,elbow drop,,110
+ニー・ドロップ,knee drop,,110
+ドロップキック,dropkick,,110
+ミサイルキック,missile dropkick,,110
+スーパーキック,superkick,,110
+ハイキック,high kick,,110
+ジャンピングニー,jumping knee,,110
+ニークリフト,knee lift,,110
+ヘッドバット,headbutt,,110
+ラリアット,lariat,,110
+クローズライン,clothesline,,110
+スピアー,spear,,110
+ショルダー・タックル,shoulder tackle,,110
+フライング・クロス・チョップ,flying cross chop,,110
+フライング・ボディ・アタック,flying body attack,,110
+アックスボンバー,axe bomber,,110
+ヨーロピアン・アッパーカット,European uppercut,,110
+アームドラッグ,arm drag,,110
+アームブリーカー,arm breaker,,110
+スープレックス,suplex,,110
+ジャーマンスープレックス,German suplex,,110
+タイガースープレックス,Tiger suplex,,110
+ドラゴンスープレックス,Dragon suplex,,110
+ハーフネルソン・スープレックス,half nelson suplex,,110
+フルネルソン・スープレックス,full nelson suplex,,110
+ダブルアーム・スープレックス,double arm suplex,,110
+ベリー・トゥ・バック・スープレックス,belly-to-back suplex,,110
+ベリー・トゥ・ベリー・スープレックス,belly-to-belly suplex,,110
+フロント・スープレックス,front suplex,,110
+バックドロップ,backdrop,,110
+バックボディ・ドロップ,back body drop,,110
+ブレーンバスター,brainbuster,,110
+垂直落下式ブレーンバスター,sheer-drop brainbuster,,110
+雪崩式ブレーンバスター,avalanche brainbuster,,110
+パイルドライバー,piledriver,,110
+ツームストーン・パイルドライバー,Tombstone piledriver,,110
+パワーボム,powerbomb,,110
+デスバレーボム,Death Valley Bomb,,110
+タイガードライバー,Tiger Driver,,110
+みちのくドライバー,Michinoku Driver,,110
+エメラルドフロウジョン,Emerald Flowsion,,110
+DDT,DDT,,110
+垂直落下式DDT,sheer-drop DDT,,110
+スタナー,stunner,,110
+ダイヤモンドカッター,Diamond Cutter,,110
+不知火,Shiranui,,110
+デスティーノ,Destino,,110
+レインメーカー,Rainmaker,,110
+ムーンサルトプレス,moonsault,,110
+450スプラッシュ,450 splash,,110
+シューティングスタープレス,shooting star press,,110
+フェニックススプラッシュ,Phoenix splash,,110
+フロッグスプラッシュ,frog splash,,110
+スワントーンボム,Swanton Bomb,,110
+セントーン,senton,,110
+ダイビング・ヘッドバット,diving headbutt,,110
+ダイビング・フットスタンプ,diving foot stomp,,110
+ダイビング・ボディプレス,diving body press,,110
+スワンダイブ,swan dive,,110
+プランチャ,plancha,,110
+トペ・コンヒーロ,tope con giro,,110
+トペ・スイシーダ,tope suicida,,110
+ウラカン・ラナ,hurricanrana,,110
+フランケンシュタイナー,frankensteiner,,110
+サソリ固め,Scorpion Deathlock,,110
+ボストンクラブ,Boston crab,,110
+逆エビ固め,Boston crab,,110
+四の字固め,figure-four leglock,,110
+コブラツイスト,abdominal stretch,,110
+スリーパーホールド,sleeper hold,,110
+チキンウィング・アームロック,chickenwing arm lock,,110
+フジワラアームバー,Fujiwara armbar,,110
+腕ひしぎ十字固め,cross armbreaker,,110
+膝十字固め,kneebar,,110
+卍固め,Octopus hold,,110
+フェイスロック,facelock,,110
+ドロップ・トー・ホールド,drop toe hold,,110
+ベアハッグ,bearhug,,110
+チョークスラム,chokeslam,,110
+ネックブリーカー,neckbreaker,,110
+フェイスバスター,facebuster,,110
+ヒール,heel,,110
+ベビーフェイス,babyface,,110
+フェイス,face,,110
+ユニット,faction,,110
+タッグ,the tag team,,110
+名勝負,classic,,110
+好勝負,great match,,110
+死闘,epic battle,,110
+激闘,hard-fought battle,,110
+一騎打ち,one-on-one showdown,,110

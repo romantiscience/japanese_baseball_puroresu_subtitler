@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Japan Sports Subtitler</title>
+<link rel="stylesheet" href="/static/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">字幕</span>
+    <div>
+      <h1>Japan Sports Subtitler</h1>
+      <p>Japanese sports video → timed, broadcast-ready English subtitles</p>
+    </div>
+  </div>
+  <div class="pills" id="status-pills">
+    <a class="pill" href="/starthere.html" style="text-decoration:none">Setup guide</a>
+    <span class="pill" data-pill="ffmpeg">ffmpeg</span>
+    <span class="pill" data-pill="asr">ASR</span>
+    <span class="pill" data-pill="llm">LLM key</span>
+    <span class="pill" data-pill="ollama">Ollama</span>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ================= LEFT: CONFIG ================= -->
+  <section class="config" id="config">
+
+    <div class="card" id="card-source">
+      <h2><span class="num">1</span> Source</h2>
+      <label class="field">
+        <span>Video or audio file</span>
+        <div class="row">
+          <input type="text" data-field="source" id="source-path" placeholder="C:\Videos\NJPW_Dominion.mp4" />
+          <button class="btn" id="btn-browse">Browse…</button>
+          <button class="btn ghost" id="btn-open-src" title="Reveal in Explorer">↗</button>
+        </div>
+      </label>
+      <div class="media-meta" id="media-meta"></div>
+      <p class="hint">A Japanese <code>.srt</code>/<code>.vtt</code> works too — it skips straight to translation.</p>
+    </div>
+
+    <div class="card" id="card-mode">
+      <h2><span class="num">2</span> Sport mode</h2>
+      <div class="modes" id="modes"></div>
+      <p class="hint" id="mode-hint"></p>
+    </div>
+
+    <div class="card" id="card-engines">
+      <h2><span class="num">3</span> Workflow</h2>
+      <label class="field">
+        <span>How should this job be translated?</span>
+        <select data-field="workflow" id="workflow-select"></select>
+      </label>
+      <div class="workflow-note" id="workflow-note"></div>
+
+      <label class="field">
+        <span>Speech recognition</span>
+        <select data-field="asr_preset" id="asr-preset"></select>
+      </label>
+      <p class="hint" id="asr-note"></p>
+
+      <div class="grid2">
+        <label class="field">
+          <span>Machine translation</span>
+          <select data-field="mt_provider">
+            <option value="deepl">DeepL (glossary-aware)</option>
+            <option value="llm">LLM only (no DeepL)</option>
+            <option value="none">Skip — translate with the LLM</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Vision check</span>
+          <select data-field="vision_provider">
+            <option value="ollama">Ollama (local, free)</option>
+            <option value="openai">OpenAI-compatible API</option>
+            <option value="off">Off</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid2">
+        <label class="field">
+          <span>LLM provider</span>
+          <select data-field="llm_provider" id="llm-provider"></select>
+        </label>
+        <label class="field">
+          <span>LLM model</span>
+          <input type="text" data-field="llm_model" placeholder="(provider default)" />
+        </label>
+      </div>
+      <label class="field">
+        <span>Custom provider URL <em id="llm-url-hint"></em></span>
+        <input type="text" data-field="llm_base_url" placeholder="https://api.deepseek.com/v1" />
+      </label>
+
+      <div class="grid2">
+        <label class="field">
+          <span>Vision model</span>
+          <input type="text" data-field="vision_model" placeholder="qwen2.5vl:7b" />
+        </label>
+        <label class="field">
+          <span>Free text ASR bias (names, teams)</span>
+          <input type="text" data-field="hotwords" placeholder="大谷翔平, 内藤哲也" />
+        </label>
+      </div>
+      <div class="row wrap">
+        <label class="check"><input type="checkbox" data-field="diarize" /> Tag speaker turns (commentator vs announcer)</label>
+      </div>
+    </div>
+
+    <div class="card" id="card-preflight">
+      <h2><span class="num">·</span> Pre-flight</h2>
+      <p class="hint">Checked automatically when you press Start. Nothing runs until the required items pass.</p>
+      <div class="checks" id="preflight"></div>
+    </div>
+
+    <div class="card" id="card-style">
+      <h2><span class="num">4</span> Subtitles</h2>
+      <div class="grid2">
+        <label class="field slider">
+          <span>Max characters per line <b id="v-max_chars_line"></b></span>
+          <input type="range" data-field="max_chars_line" min="28" max="60" step="1" />
+        </label>
+        <label class="field slider">
+          <span>Max reading speed (CPS) <b id="v-max_cps"></b></span>
+          <input type="range" data-field="max_cps" min="10" max="25" step="0.5" />
+        </label>
+        <label class="field slider">
+          <span>Min duration (s) <b id="v-min_duration_ms"></b></span>
+          <input type="range" data-field="min_duration_ms" min="500" max="2000" step="50" />
+        </label>
+        <label class="field slider">
+          <span>Max duration (s) <b id="v-max_duration_ms"></b></span>
+          <input type="range" data-field="max_duration_ms" min="3000" max="12000" step="500" />
+        </label>
+      </div>
+      <div class="grid2">
+        <label class="field">
+          <span>Max lines per cue</span>
+          <select data-field="max_lines">
+            <option value="1">1</option>
+            <option value="2">2 (standard)</option>
+            <option value="3">3</option>
+          </select>
+        </label>
+        <label class="field slider">
+          <span>Min gap (ms) <b id="v-min_gap_ms"></b></span>
+          <input type="range" data-field="min_gap_ms" min="0" max="200" step="10" />
+        </label>
+      </div>
+      <div class="row wrap">
+        <label class="check"><input type="checkbox" data-field="bilingual" /> Bilingual (stack Japanese)</label>
+        <select data-field="bilingual_order" class="inline">
+          <option value="en_top">EN on top</option>
+          <option value="jp_top">JP on top</option>
+        </select>
+      </div>
+      <button class="btn ghost small" id="btn-reset-timing">Reset to mode defaults</button>
+    </div>
+
+    <div class="card" id="card-glossary">
+      <h2><span class="num">5</span> Glossary</h2>
+      <p class="hint">The mode loads its dictionary automatically. Add your own terms below — they bias the ASR, the translator and the LLM.</p>
+      <div class="row">
+        <label class="field"><span>Custom CSV paths (separate with semicolons)</span><input data-field="glossary_files" type="text" /></label><select id="glossary-file">
+          <option value="">Merged dictionary for this mode</option>
+        </select>
+        <button class="btn ghost" id="btn-glossary-lint">Lint</button>
+      </div>
+      <div class="row">
+        <input type="text" id="gloss-source" placeholder="切り返し" />
+        <input type="text" id="gloss-target" placeholder="Reversal" />
+        <button class="btn" id="btn-gloss-add">Add</button>
+      </div>
+      <div class="gloss-issues" id="gloss-issues"></div>
+      <div class="gloss-table-wrap">
+        <table class="gloss-table">
+          <thead><tr><th>Japanese</th><th>English</th><th>Notes</th></tr></thead>
+          <tbody id="gloss-body"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="gloss-count"></p>
+    </div>
+
+    <div class="card" id="card-advanced">
+      <h2><span class="num">6</span> Advanced</h2>
+      <div class="grid2">
+        <label class="field">
+          <span>Output folder</span>
+          <div class="row">
+            <input type="text" data-field="out_dir" placeholder="(next to the source)" />
+            <button class="btn ghost" id="btn-browse-out">…</button>
+          </div>
+        </label>
+        <label class="field">
+          <span>Work folder</span>
+          <input type="text" data-field="work_dir" placeholder="work/&lt;name&gt;" />
+        </label>
+      </div>
+      <label class="field">
+        <span>Steps to run</span>
+        <div class="steps-pick" id="steps-pick"></div>
+      </label>
+      <div class="row wrap">
+        <label class="check"><input type="checkbox" data-field="force" /> Ignore cache (redo everything)</label>
+        <label class="field inline">
+          <span>LLM chunk size</span>
+          <input type="number" data-field="llm_chunk_lines" min="5" max="80" step="5" class="narrow" />
+        </label>
+        <label class="field inline">
+          <span>Parallel calls</span>
+          <input type="number" data-field="llm_workers" min="1" max="6" step="1" class="narrow" />
+        </label>
+        <label class="field inline">
+          <span>Vision checks</span>
+          <input type="number" data-field="vision_max_checks" min="0" max="200" step="4" class="narrow" />
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RIGHT: RUN ================= -->
+  <section class="run" id="run">
+    <div class="runbar card">
+      <button class="btn primary big" id="btn-run">▶ Start</button>
+      <button class="btn danger big" id="btn-cancel" disabled>■ Cancel</button>
+      <div class="progress-wrap">
+        <div class="progress"><div class="bar" id="progress-bar"></div></div>
+        <div class="run-status" id="run-status">Ready.</div>
+      </div>
+    </div>
+
+    <div class="card steps-card">
+      <h2>Pipeline</h2>
+      <ol class="steps-list" id="steps-list"></ol>
+    </div>
+
+    <div class="card log-card">
+      <div class="card-head">
+        <h2>Log</h2>
+        <button class="btn ghost small" id="btn-clear-log">Clear</button>
+      </div>
+      <pre class="log" id="log"></pre>
+    </div>
+
+    <div class="card results-card" id="results-card">
+      <h2>Results</h2>
+      <div class="qc" id="qc"></div>
+      <div class="outputs" id="outputs"></div>
+      <div class="preview" id="preview">
+        <div class="preview-head">
+          <h3>Preview</h3>
+          <select id="preview-track"></select>
+        </div>
+        <video id="preview-video" controls preload="metadata" crossorigin="anonymous">
+          <track id="preview-subs" kind="subtitles" srclang="en" label="Subtitles" default />
+        </video>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

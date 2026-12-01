@@ -1,0 +1,157 @@
+source,target,notes,priority
+投手,pitcher,,110
+ピッチャー,pitcher,,110
+打者,batter,,110
+バッター,batter,,110
+捕手,catcher,,110
+内野手,infielder,,110
+外野手,outfielder,,110
+野手,position player,,110
+先発,starter,,110
+先発投手,starting pitcher,,110
+中継ぎ,middle reliever,,110
+抑え,closer,,110
+リリーフ,relief pitcher,,110
+守護神,closer,,110
+投手陣,pitching staff,,110
+打線,lineup,,110
+監督,manager,,110
+球団,club,,110
+本拠地,home stadium,,110
+球場,ballpark,,110
+甲子園,Koshien,,110
+高校野球,high school baseball,,110
+侍ジャパン,Samurai Japan,,110
+代表,national team,,110
+交流戦,interleague play,,110
+クライマックスシリーズ,Climax Series,NPB postseason,110
+日本シリーズ,Japan Series,,110
+日本一,Japanese championship,,110
+首位,first place,,110
+最下位,last place,,110
+ゲーム差,games behind,,110
+優勝争い,pennant race,,110
+マジック,magic number,,110
+マウンド,the mound,,110
+打席,at-bat,,110
+打順,batting order,,110
+本塁,home plate,,110
+一塁,first base,,110
+二塁,second base,,110
+三塁,third base,,110
+内野,the infield,,110
+外野,the outfield,,110
+左中間,the left-centre gap,,110
+右中間,the right-centre gap,,110
+スタンド,stands,,110
+ブルペン,bullpen,,110
+回,inning,,110
+表,top,表 = top of the inning,110
+裏,bottom,裏 = bottom of the inning,110
+初回,the first inning,,110
+終盤,the late innings,,110
+チェンジ,side retired,,110
+無死,nobody out,,110
+一死,one out,,110
+二死,two outs,,110
+フルカウント,full count,,110
+初球,first pitch,,110
+決め球,put-away pitch,,110
+球数,pitch count,,110
+球種,pitch type,,110
+直球,fastball,,110
+ストレート,fastball,,110
+シュート,shuuto,running fastball,110
+カットボール,cutter,,110
+スライダー,slider,,110
+カーブ,curveball,,110
+フォーク,forkball,,110
+チェンジアップ,changeup,,110
+シンカー,sinker,,110
+スプリット,splitter,,110
+ナックル,knuckleball,,110
+制球,control,,110
+球威,power,,110
+投球,pitch,,110
+空振り,swing and miss,,110
+見逃し,takes it,looking at a called strike,110
+見送り,takes the pitch,,110
+ファウル,foul,,110
+ファウルチップ,foul tip,,110
+内野安打,infield single,,110
+ポテンヒット,bloop single,,110
+単打,single,,110
+二塁打,double,,110
+三塁打,triple,,110
+本塁打,home run,,110
+ソロ本塁打,solo home run,,110
+ツーラン本塁打,two-run homer,,110
+満塁本塁打,grand slam,,110
+ランニングホームラン,inside-the-park home run,,110
+サイクルヒット,cycle,,110
+適時打,RBI hit,,110
+タイムリー,RBI hit,,110
+犠牲フライ,sacrifice fly,,110
+送りバント,sacrifice bunt,,110
+スクイズ,squeeze play,,110
+セーフティバント,bunt for a hit,,110
+打点,RBI,,110
+打率,batting average,,110
+出塁率,on-base percentage,,110
+防御率,ERA,,110
+三振,strikeout,,110
+空振り三振,strikeout swinging,,110
+見逃し三振,strikeout looking,,110
+四球,walk,,110
+死球,hit by pitch,,110
+敬遠,intentional walk,,110
+押し出し,bases-loaded walk,,110
+満塁,bases loaded,,110
+走者,runner,,110
+一塁走者,runner on first,,110
+二塁走者,runner on second,,110
+三塁走者,runner on third,,110
+得点圏,scoring position,,110
+盗塁,stolen base,,110
+盗塁死,caught stealing,,110
+牽制,pickoff attempt,,110
+牽制死,picked off,,110
+ボーク,balk,,110
+暴投,wild pitch,,110
+パスボール,passed ball,,110
+失策,error,,110
+好守,great defensive play,,110
+併殺,double play,,110
+ゲッツー,double play,,110
+ダブルプレー,double play,,110
+併殺崩し,breaks up the double play,,110
+ホームイン,comes home,,110
+生還,comes home to score,,110
+好機,big opportunity,,110
+好打,big hit,,110
+好投,strong outing,,110
+力投,gutsy pitching,,110
+投げ合い,pitchers' duel,,110
+打ち合い,slugfest,,110
+完投,complete game,,110
+完封,shutout,,110
+無安打無得点,no-hitter,,110
+セーブ,save,,110
+ホールド,hold,,110
+勝利投手,winning pitcher,,110
+敗戦投手,losing pitcher,,110
+代打,pinch hitter,,110
+代走,pinch runner,,110
+守備固め,defensive replacement,,110
+守備交代,defensive substitution,,110
+退場,ejection,,110
+抗議,argument,,110
+判定,the call,,110
+ハーフスイング,checked swing,,110
+延長戦,extra innings,,110
+サヨナラ,walk-off,,110
+サヨナラ勝ち,walk-off win,,110
+サヨナラ本塁打,walk-off home run,,110
+胴上げ,title celebration,,110
+首位打者,batting champion,,110
+本塁打王,home run champion,,110

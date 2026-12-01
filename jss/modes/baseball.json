@@ -1,0 +1,95 @@
+{
+  "id": "baseball",
+  "label": "Baseball (野球)",
+  "blurb": "NPB / high-school / MLB-in-Japanese broadcasts. Play-by-play plus colour commentary, heavy on pitch types, counts and Rosters.",
+  "glossary": [
+    "dictionaries/shared_glossary.csv",
+    "dictionaries/baseball_glossary.csv"
+  ],
+  "timing": {
+    "max_chars_line": 42,
+    "max_lines": 2,
+    "max_cps": 18.0,
+    "min_duration_ms": 833,
+    "max_duration_ms": 7000,
+    "min_gap_ms": 40,
+    "min_cue_chars": 8,
+    "extend_factor": 1.12
+  },
+  "asr": {
+    "hotwords": [
+      "ピッチャー",
+      "バッター",
+      "ホームラン",
+      "三振",
+      "四球",
+      "併殺",
+      "タイムリー",
+      "ストレート",
+      "スライダー",
+      "フォーク",
+      "チェンジアップ",
+      "カーブ",
+      "送りバント",
+      "スクイズ",
+      "盗塁",
+      "牽制",
+      "セーフ",
+      "アウト",
+      "ファウル",
+      "審判",
+      "球場"
+    ]
+  },
+  "context": "A Japanese-language baseball broadcast. Two voices: the 実況 (play-by-play announcer) calls the action fast and in fragments, the 解説 (colour commentator) adds analysis and anecdotes. The score, count, outs, runners and inning are usually only implied, so the English must restore them from context when a line is unintelligible alone.",
+  "prompt": {
+    "role": "You are a senior Japanese-to-English sports subtitler who has subtitled NPB, Koshien and Japanese-language MLB feeds for broadcast.",
+    "style": [
+      "Sound like a real English baseball broadcast: short, punchy, present tense. 'Swing and a miss.' 'That's a strikeout looking.'",
+      "Never write a sentence a commentator would not say. Cut filler. Keep the energy of the original call.",
+      "The announcer often shouts a single noun ('ホームラン!'). Do not pad it into a full clause — 'Home run!' is correct.",
+      "Particles and honorifics carry no content; drop them. Do not translate です/ます politeness into English formality.",
+      "Keep numbers as digits (2-1 count, 3rd inning, .315), not spelled out, unless the original is deliberately loose.",
+      "Half-innings: 表 = top, 裏 = bottom. 3回裏 = 'bottom of the 3rd'.",
+      "Use English baseball terms, not literal Japanese translations: 送りバント = sacrifice bunt, 空振り三振 = swinging strikeout, 見逃し = strikeout looking, 適時打 = RBI hit, 満塁 = bases loaded, 抑え = closer, 中継ぎ = middle relief."
+    ],
+    "terminology": [
+      "Pitch types: 直球/ストレート = fastball, シュート = shuuto (running fastball), カットボール = cutter, スライダー = slider, カーブ = curveball, フォーク = forkball, チェンジアップ = changeup, シンカー = sinker, ナックル = knuckleball, スプリット = splitter.",
+      "Contact: 空振り = swing and miss, 見逃し = takes it / looking, ファウルチップ = foul tip, 内野安打 = infield single, ポテンヒット = bloop single.",
+      "Situations: 一死満塁 = bases loaded, one out; 二死 = two out; 走者 = runner; 出塁 = reaches base; 牽制 = pickoff attempt; 盗塁 = stolen base.",
+      "Roles: 先発 = starter, 抑え = closer, 中継ぎ = middle reliever, 野手 = position player, 捕手 = catcher, 内野手 = infielder, 外野手 = outfielder, 監督 = manager, 采配 = managing / call."
+    ],
+    "pitfalls": [
+      "Japanese drops the subject constantly. If the batter is the subject, write the batter; do not invent a name that is not supported by the text or the glossary.",
+      "『ナイスピッチング』 is praise for the pitcher — 'Great pitching', not 'nice pitch'.",
+      "『よく打ちました』 is admiration of the hitter — 'What a hit', not 'he hit well'.",
+      "『ここで一発』 = 'and here comes the big swing' — it is anticipation, not a statement that a hit happened.",
+      "Don't turn a single-word cheer into a paragraph. Subtitles are read, not studied.",
+      "Do not add baseball knowledge that is not on screen or in the text (no inventing the score)."
+    ],
+    "examples": [
+      {
+        "jp": "さあ、フルカウントからの一球！",
+        "bad": "Well, one pitch from a full count!",
+        "good": "Full count — here's the pitch."
+      },
+      {
+        "jp": "打った、レフトへ、入るか！",
+        "bad": "It was hit, to left field, will it enter?",
+        "good": "Swung on — deep to left — is it gone?!"
+      },
+      {
+        "jp": "この場面、代打を送ります。",
+        "bad": "In this scene, I will send a pinch hitter.",
+        "good": "Pinch hitter coming in here."
+      }
+    ]
+  },
+  "vision": {
+    "hints": [
+      "Identify what phase of play is on screen: windup, pitch in flight, batted ball, tag play, celebration, dugout reaction.",
+      "The score bug, count and inning are often visible on screen — use them if they clarify the line.",
+      "If a nameplate or jersey number is legible, only use the name if the Japanese line plausibly refers to that person."
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "generic",
+  "label": "Generic sport / fallback (汎用)",
+  "blurb": "Anything else: sumo, football, marathon, interviews, press conferences. No sport-specific bias, same engine.",
+  "glossary": [
+    "dictionaries/shared_glossary.csv"
+  ],
+  "timing": {
+    "max_chars_line": 42,
+    "max_lines": 2,
+    "max_cps": 17.0,
+    "min_duration_ms": 833,
+    "max_duration_ms": 7000,
+    "min_gap_ms": 40,
+    "min_cue_chars": 8,
+    "extend_factor": 1.15
+  },
+  "asr": {
+    "hotwords": []
+  },
+  "context": "Japanese sports broadcast footage with live commentary, interviews and crowd audio.",
+  "prompt": {
+    "role": "You are a senior Japanese-to-English sports subtitler.",
+    "style": [
+      "Natural broadcast English: short clauses, present tense for live action.",
+      "Preserve the speaker's energy; never pad a shout into a paragraph.",
+      "Resolve dropped subjects only when the context makes the referent certain."
+    ],
+    "terminology": [
+      "Use standard English sports vocabulary for the discipline on screen.",
+      "Keep proper nouns in their official romanisation."
+    ],
+    "pitfalls": [
+      "Do not invent names, scores or outcomes that the text does not contain.",
+      "Do not translate politeness particles into English formality."
+    ],
+    "examples": []
+  },
+  "vision": {
+    "hints": [
+      "Describe what is physically happening, then check whether the subtitled line matches it."
+    ]
+  }
+}

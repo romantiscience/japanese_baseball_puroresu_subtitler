@@ -1,79 +1,174 @@
 # Japan Sports Subtitler
 
-Make timed Japanese and English subtitles from a Japanese game or match recording. **Baseball** handles innings, counts, pitches and player names; **Pro Wrestling** handles ring names, move calls, near falls and reversals. The sport selects vocabulary and localisation instructions, not a different acoustic model. Runs on your computer in a browser; no web hosting or Node.js required.
+Turn a Japanese sports recording into timed English subtitles. Two modes know the
+vocabulary: **Baseball** (counts, pitch types, innings, roles) and **Pro Wrestling**
+(ring names, move calls, near falls, reversals). Everything runs on your own machine.
 
-## First run on Windows
+**New here?** Open the guided setup page first: run `Start.cmd`, then go to
+**http://127.0.0.1:7860/starthere.html**. It walks through each install step, takes
+your API key, and checks this machine before you start. The working GUI is at
+**/webgui.html** and tells you what is missing instead of failing mid-run.
 
-1. Install [64-bit Python](https://www.python.org/downloads/windows/) (3.10 or later; 3.12 is a straightforward choice). Enable **Add python.exe to PATH**. Extract the project ZIP to a normal writable folder before running anything.
-2. For English subtitles, open [DeepSeek API keys](https://platform.deepseek.com/api_keys), create a key with API access/credit, then open PowerShell **in the project folder** and run `Copy-Item .env.example .env` (skip if `.env` exists), then `notepad .env`. Put the value after `DEEPSEEK_API_KEY=` and save. No other key is needed for the default workflow. Never put your key in code or the template.
-3. Double-click **[Start.cmd](Start.cmd)**. On first launch it creates `.venv`, installs the Python dependency from [requirements.txt](requirements.txt), and opens the local GUI. Leave the console open. If the browser doesn't open, copy the `http://127.0.0.1:...` address from the console. Do **not** open the HTML directly.
-4. **Test translation before installing speech tools:** browse to [examples/baseball.srt](examples/baseball.srt), select **Baseball**, choose **Skip — translate with the LLM** for machine translation, **DeepSeek** for LLM and **Off** for vision. Leave pipeline steps selected and click **Start**. This sample uses two timed Japanese lines and sends text to your provider; it is not an ASR test. Look for `baseball.en.srt` in Results.
-5. **For your own audio or video**, add FFmpeg and CrispASR (table below), reopen the launcher, and select a short Japanese MP4, MKV, WAV or MP3. Choose the correct sport and **ReazonSpeech NeMo v2**. The first model download needs internet. Start with a short clip containing a name and a play or move you can check.
+---
 
-## Downloads and credentials
+## How it works, in plain language
 
-| Tool | When you need it | Get it / verify it |
-|---|---|---|
-| Python, pip, venv, modern browser | Always | `python --version`; use Edge, Firefox or Chrome. GUI uses Python's built-in HTTP server and local static assets. |
-| Requests | Always | Launcher installs it into the private environment; pip resolves certifi, charset-normalizer, idna and urllib3. |
-| [FFmpeg + ffprobe](https://ffmpeg.org/download.html) | Audio/video input; not needed to import subtitles | Windows: `winget install --id Gyan.FFmpeg -e`. Open a new terminal, run `ffmpeg -version` and `ffprobe -version`. |
-| [CrispASR releases](https://github.com/CrispStrobe/CrispASR/releases/latest) | Default local Japanese speech recognition | Download the Windows x86-64 CPU ZIP (or matching NVIDIA CUDA build). Unzip the **whole** package. Add its executable folder to PATH or put `CRISPASR_EXE=C:\Tools\CrispASR\crispasr.exe` in `.env`. Test the binary with `--version`. Do not pip-install an unrelated package with the same name. |
-| [ReazonSpeech NeMo v2](https://huggingface.co/reazon-research/reazonspeech-nemo-v2) | Default model for Japanese recordings | CrispASR resolves the model on first use. It is designed for long-form Japanese, not proven best on your broadcasts. Compare a clip against [Haas-ja](https://github.com/CrispStrobe/CrispASR/blob/main/docs/haas-ja.md) if names or cue boundaries are poor. |
-| [DeepSeek](https://api-docs.deepseek.com/) | Default English translation | `DEEPSEEK_API_KEY` in `.env`; the app sends caption text and glossary/context, **not** source media in this mode. The GUI model field can override the provider default. |
-| [DeepL API](https://www.deepl.com/pro-api) | Optional draft translation before the bilingual rewrite | Set `DEEPL_API_KEY` and select DeepL. An API account is required, not merely the website translator. This sends text and can upload glossary entries. |
-| [Ollama](https://ollama.com/download) | Optional local rewrite or local frame review | Install Ollama and run `ollama pull qwen3:8b` for local text or `ollama pull qwen2.5vl:7b` for vision. Select Ollama in the matching GUI field. No cloud key. Check `ollama list`. Model downloads, disk and memory requirements are separate from the launcher. |
-| [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Optional alternative to CrispASR | In the project folder: `.\.venv\Scripts\python.exe -m pip install faster-whisper`; choose its multilingual large-v3 preset. Follow upstream GPU library requirements if using CUDA. Do not install both engines just to start. |
-| Other hosted LLMs | Only if selected instead of DeepSeek | [OpenAI](https://platform.openai.com/api-keys): `OPENAI_API_KEY`; [OpenRouter](https://openrouter.ai/keys): `OPENROUTER_API_KEY`; [Gemini](https://aistudio.google.com/apikey): `GEMINI_API_KEY`. For a custom trusted compatible server use its own `CUSTOM_API_KEY`. |
-| [Subtitle Edit](https://www.nikse.dk/subtitleedit), Git | Optional | Subtitle Edit is useful for frame-by-frame review. Git is only needed to develop or publish the repository. |
-
-## Model diagram
+1. **Listen (optional if you already have a Japanese subtitle file).** FFmpeg pulls a
+   clean 16 kHz mono audio track out of your video. A Japanese speech model —
+   **Kotoba-Whisper v2.0** by default — listens and writes down the Japanese with
+   timestamps. This runs locally; no audio leaves your computer.
+2. **Translate.** Your chosen workflow turns Japanese lines into English. The
+   recommended one sends the text to **DeepSeek**, which translates and rewrites at
+   the same time: it restores the subjects Japanese drops, fixes machine-flat phrasing,
+   and keeps the commentary energy. DeepL can be used as a literal draft first.
+3. **Know the sport.** Each mode carries a style guide (register, terminology,
+   pitfalls, examples) plus a CSV dictionary of sport vocabulary. Both are injected
+   into the prompt, so "送りバント" becomes *sacrifice bunt* and "切り返し" becomes
+   *reversal*, not a guess.
+4. **Make it readable.** A timing engine enforces two-line cues, a character and
+   reading-speed limit, minimum duration, gaps, and no overlaps. Long lines are split
+   at clause boundaries; tiny fragments are merged.
+5. **Check.** A quality pass flags overlaps, unreadable CPS, leftover Japanese,
+   repeated hallucination loops, and lines that were never translated, then gives a
+   0–100 health score and a Markdown report.
+6. **Optionally look at the video.** When a line genuinely depends on what happened
+   (which move landed, whether the ball left the park), frames are grabbed at that
+   timestamp and a vision model decides. Off by default; entirely optional.
+7. **Export.** `.en.srt`, `.en.vtt`, `.en.ass`, an optional Japanese `.ja.srt`, the
+   quality report and the ambiguity log. A preview player is built into the GUI.
 
 ```mermaid
 flowchart TD
-    M[Japanese video or audio] --> F[FFmpeg: 16 kHz mono audio]
-    F --> A[Local Japanese ASR: ReazonSpeech by default]
-    A --> J[Timed Japanese cues]
-    I[Existing Japanese SRT / VTT / ASS] --> J
-    D[Sport profile + user CSV] --> A
-    D --> L
-    J --> L[Bilingual localisation: DeepSeek or local Ollama]
-    J -. optional .-> T[DeepL draft]
-    T --> L
-    L --> R[Timing, line breaks and quality checks]
-    L -. flagged cues .-> V[Optional frame review: Ollama + original video]
-    R --> E[SRT / WebVTT / ASS and review files]
-    E --> H[Human review with original recording]
-    V --> H
-    H -. approved names and terms .-> D
+    A[Japanese video / audio] --> B[FFmpeg: 16 kHz mono WAV]
+    B --> C[Local Japanese ASR<br/>Kotoba-Whisper v2.0]
+    S[Japanese SRT / VTT / ASS] --> D[Timed Japanese cues]
+    C --> D
+    M[Sport mode + your CSV dictionary] --> D
+    D --> E[Translation + localisation<br/>DeepSeek, optionally after a DeepL draft]
+    E --> F[Timing, line breaks, gap repair]
+    E -. flagged lines only .-> G[Optional frame check<br/>Ollama + video]
+    F --> H[Quality report]
+    G --> H
+    H --> I[SRT / VTT / ASS / review files]
+    I --> J[Human review against the recording]
+    J -. approved terms .-> M
 ```
 
-## Your custom dictionaries
+---
 
-Store private CSV files outside the checkout or under `dictionaries/private/` (ignored by Git). Enter their full paths under **Glossary → Custom CSV paths**. Save as UTF-8 CSV; `Source,Target` also works. The bundled lists are starter vocabulary, not verified rosters. Give your own entries a higher priority than the starter files (e.g. 200).
+## Choose a workflow (pick one — the GUI and Start Here page give the same options)
+
+| Workflow | Needs | Why choose it | Honest drawback |
+|---|---|---|---|
+| **Kotoba-Whisper + DeepSeek** *(recommended)* | faster-whisper, `DEEPSEEK_API_KEY` | One model translates and styles in a single pass, so register and dropped subjects get fixed. One key, one failure point. | The LLM can smooth over a literal detail; every line costs LLM tokens. |
+| **Kotoba-Whisper + DeepL draft + DeepSeek edit** *(highest accuracy)* | + `DEEPL_API_KEY` | DeepL pins meaning and glossary terms first; DeepSeek repairs flow against the Japanese. Best when names must be exact. | Two paid services, roughly double cost, and line-by-line DeepL drafts are stilted by nature. |
+| **Kotoba-Whisper + DeepL only** *(cheapest)* | faster-whisper, `DEEPL_API_KEY` | Fast, cheap, literal. Fine for dense play-by-play where wording matters more than flow. | No rewrite pass: flat machine phrasing, no ambiguity flags, no vision checks. |
+| **Local only (Ollama)** | Ollama + `qwen3:8b` | No keys, no cost, nothing leaves the machine. Good for sensitive or offline work. | Local 8B quality on Japanese jargon is well below DeepSeek; slow on CPU. |
+| **CrispASR Haas-ja + DeepSeek** *(alternative ASR)* | CrispASR binary, DeepSeek key | Different recogniser with hotword biasing for names; strongest reported CER on clean Japanese benchmarks. | Needs a manual binary on PATH, and its benchmark lead is unproven under crowd noise. |
+| **Custom** | whatever you choose | Compare models, try new providers, reproduce a setup. | Nothing is checked for you. |
+
+Speech-recognition choices, with what they are actually good at:
+
+| Recogniser | Where it wins | Where it loses |
+|---|---|---|
+| **Kotoba-Whisper v2.0** *(default)* | Japanese TV-style audio (ReazonSpeech CER 11.6 vs 14.9 for large-v3), 6.3× faster than large-v3, installs with one pip command. | Slightly behind large-v3 on clean read speech (JSUT 8.4 vs 7.1). |
+| CrispASR ReazonSpeech NeMo v2 | TV-trained, different error profile — worth A/B testing one clip. | Extra binary to install. |
+| CrispASR Haas-ja v1.0 | Clean-speech accuracy, hotword biasing. | Unproven on noisy arena audio. |
+| faster-whisper large-v3 | Baseline for mixed-language audio. | Weaker on Japanese broadcast speech. |
+
+> Benchmarks across model cards use different test sets, so do not compare
+> Kotoba-Whisper's numbers with Haas-ja's directly. Decide on a 3-minute clip of
+> your own show.
+
+---
+
+## What you must install, what is optional, what is recommended
+
+| Item | Status | Notes |
+|---|---|---|
+| Python 3.10+, this repo, `Start.cmd` | **Required** | Creates a private `.venv` and starts the local server. |
+| `requests` (from `requirements.txt`) | **Required** | Installed by the launcher. |
+| [FFmpeg + ffprobe](https://ffmpeg.org/download.html) | **Required for video/audio** | `winget install --id Gyan.FFmpeg -e`; not needed if you only import a subtitle file. |
+| [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (`requirements-asr.txt`) | **Recommended** | Runs Kotoba-Whisper locally. `pip install -r requirements-asr.txt`. |
+| [Kotoba-Whisper v2.0 faster weights](https://huggingface.co/kotoba-tech/kotoba-whisper-v2.0-faster) | **Recommended** | Downloads automatically on first recognition (~750 MB). |
+| [DeepSeek API key](https://platform.deepseek.com/api_keys) | **Recommended** | Default translation; text only, never your media. |
+| [DeepL API](https://www.deepl.com/pro-api) | Optional | Only for the draft-then-edit and cheap workflows. A paid API account, not the website translator. |
+| [CrispASR](https://github.com/CrispStrobe/CrispASR/releases/latest) | Optional | Alternative recognisers (ReazonSpeech, Haas-ja, large-v3). Put `crispasr` on PATH or set `CRISPASR_EXE` in `.env`. |
+| [Ollama](https://ollama.com/download) + `qwen3:8b` / `qwen2.5vl:7b` | Optional | Local translation, and local frame review. |
+| OpenAI / OpenRouter / Gemini / custom endpoint | Optional | Only if you switch the provider; each key has its own variable. |
+| [Subtitle Edit](https://www.nikse.dk/subtitleedit) | Optional | Best way to review cue by cue against the video. |
+
+Full install detail lives in the Start Here page and in `.env.example`.
+
+---
+
+## First run, step by step (Windows)
+
+1. Install **Python 3.10+** with "Add python.exe to PATH" ticked. Extract this folder
+   somewhere writable. Double-click **`Start.cmd`**; leave the console open.
+2. In the browser, open **`/starthere.html`**: paste your DeepSeek key, run the setup
+   check, then open **`/webgui.html`**.
+3. Prove the translation path with the bundled sample — Browse → `examples/baseball.srt`,
+   mode **Baseball**, workflow **Kotoba-Whisper + DeepSeek**, **Start**. You should get
+   `baseball.en.srt` in Results without installing FFmpeg or any speech model.
+4. For your own recording, add FFmpeg and `faster-whisper`, reopen `Start.cmd`, then
+   choose a **short** Japanese clip (2–3 minutes) with a name and a play you can verify.
+5. Only then process a full show. Review the exported files against the recording,
+   skip the lines the quality report flags, and add confirmed terms to your dictionary.
+
+Command line equivalents:
+
+```powershell
+.\.venv\Scripts\python.exe -m jss doctor          # environment report
+.\.venv\Scripts\python.exe -m jss run examples/baseball.srt --mode baseball --workflow kotoba_deepseek --out output
+.\.venv\Scripts\python.exe -m jss run "D:\Recordings\match.mp4" --mode pro_wrestling --out output
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+On macOS/Linux: `python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`,
+then `python -m jss gui`. Install FFmpeg and the ASR engine separately.
+
+---
+
+## Your dictionaries
+
+The bundled CSVs are starter vocabulary, **not verified rosters**. Private files
+belong outside the repo or in `dictionaries/private/` (git-ignored). Give your own
+entries priority 200 so they beat the starter terms:
 
 ```csv
 source,target,notes,priority
 大谷翔平,Shohei Ohtani,Official spelling,200
 ```
 
-Keep baseball and wrestling rosters separate. Use names and specific phrases rather than isolated common characters. Check a shout, a quiet stretch, a change of speaker and a name against the recording before processing the full show. A readable subtitle can still say the wrong thing.
+Add paths under **Glossary → Custom CSV paths** in the GUI (semicolon-separated)
+or `glossary_files` in `config.json`. Keep baseball and wrestling files separate,
+and prefer full names and specific phrases over isolated common characters.
 
-## Outputs, troubleshooting and command line
+The glossary feeds back into three places: ASR hotword biasing, the translator, and
+the LLM prompt. Approved vision corrections can be appended with
+`python -m jss glossary add <csv> <jp> <en>`.
 
-- By default, exports go beside the source. Choose **Output folder** for a separate destination. SRT works with most players; VTT is useful for the browser; ASS carries display styling. Keep your originals and use a separate output folder for each experiment.
-- The `work` folder holds intermediate transcription, translation and review data. Treat it as private. If you change a key, restart the launcher. If an old result reappears, use a fresh work folder.
-- If `python`, `ffmpeg` or `crispasr` is not recognised, reopen the console after updating PATH. If a GPU build fails, try the CPU build; speed depends on hardware. For a silent track, verify the source actually contains Japanese commentary.
-- An HTTP 401/403 usually means the selected provider's key or API access is wrong. A quota error is not an ASR failure. Disable optional services you do not have. For a local-only translation choose Ollama, skip the DeepL draft and leave cloud vision off.
-- To run without the launcher on macOS/Linux: `python3 -m venv .venv`, then `source .venv/bin/activate`, `python -m pip install -r requirements.txt`, `cp .env.example .env` (first time only), edit it, then `python -m jss gui`. For media, install FFmpeg and a matching CrispASR binary on PATH.
+---
+
+## Limits worth knowing
+
+- Machine translation of fast, overlapping commentary will always contain errors.
+  The tool reduces them; it does not replace a human pass.
+- Speaker turns (and diarization) are anonymous labels, not identities.
+- Vision checks only see still frames at flagged moments, and only when enabled.
+- Cached intermediates in `work/` mean editing a line there can desync later steps —
+  use a fresh work folder when experimenting.
+- The local server binds to 127.0.0.1 and refuses other hosts. It can read files on
+  this machine by design; do not expose the port.
+
+## Publishing
+
+From this folder, after reviewing `git ls-files` for anything private:
 
 ```powershell
-# Windows, from the project folder after first launch:
-.\.venv\Scripts\python.exe -m jss doctor
-.\.venv\Scripts\python.exe -m jss run examples/baseball.srt --mode baseball --mt none --vision off --out output
-.\.venv\Scripts\python.exe -m jss run "D:\Recordings\match.mp4" --mode pro_wrestling --mt none --vision off --out output
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+git remote add origin YOUR_REPOSITORY_URL
+git push -u origin main
 ```
 
-## Publishing to GitHub
-
-Create an empty repository under your own GitHub account, choose its visibility, and copy its HTTPS or SSH URL. From this project folder run `git remote add origin YOUR_REPOSITORY_URL`, then `git push -u origin main`. The old `subtitle_env` prototype, virtual environments, private dictionaries, local configuration, media and work products are not part of the intended release. Before pushing, review `git ls-files` for anything private.
+Do not commit `.env`, private dictionaries, recordings, or work products.

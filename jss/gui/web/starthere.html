@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Start Here — Japan Sports Subtitler</title>
+<link rel="stylesheet" href="/static/style.css" />
+<style>
+  body { max-width: 1060px; margin: 0 auto; }
+  .hero { padding: 34px 22px 10px; }
+  .hero h1 { font-size: 26px; }
+  .hero p { color: var(--muted); max-width: 760px; }
+  .flow { display: grid; gap: 8px; margin: 18px 0; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .step h2 { font-size: 15px; margin-bottom: 8px; }
+  .step .why { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+  .code { background: #070c12; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px;
+          font-family: var(--mono); font-size: 12.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .code .copy { float: right; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  .tbl th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em;
+            border-bottom: 1px solid var(--line); padding: 7px 10px; }
+  .tbl td { border-bottom: 1px solid #1a2532; padding: 8px 10px; vertical-align: top; }
+  .tag { font-size: 10.5px; padding: 2px 7px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .tag.req { color: #ffd0d0; border-color: #63302f; }
+  .tag.rec { color: #b9f5e2; border-color: #2c6656; }
+  .tag.opt { color: #ffe3bb; border-color: #63502f; }
+  .checks { display: grid; gap: 6px; margin-top: 10px; }
+  .checkrow { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start;
+              background: #101a26; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
+  .checkrow .mark { font-family: var(--mono); }
+  .checkrow.bad { border-color: #5a2a2f; background: #1b1214; }
+  .checkrow .fix { color: #ffd0a8; font-size: 11.5px; }
+  .keyrow { display: grid; grid-template-columns: 170px 1fr auto; gap: 8px; margin-top: 8px; align-items: center; }
+  .note { font-size: 11.5px; color: var(--muted); }
+  .wf { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: #101a26; margin-top: 8px; }
+  .wf .row1 { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .wf .bad { color: #ffbf9e; font-size: 12px; }
+  .nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">字幕</span>
+    <div><h1>Start Here</h1><p>From nothing to your first subtitle file</p></div>
+  </div>
+  <a class="btn ghost" href="/webgui.html">Open the subtitle workspace →</a>
+</header>
+
+<section class="hero">
+  <h1>What this tool does, in plain language</h1>
+  <p>
+    You give it a Japanese sports recording (or a Japanese subtitle file). It listens to the
+    commentary, writes down the Japanese with timestamps, then translates it into English that
+    sounds like a sports broadcast, re-times it so people can actually read it, checks it for
+    obvious errors, and exports <code>.srt</code>, <code>.vtt</code> and <code>.ass</code> files.
+    Baseball and Pro Wrestling each get their own vocabulary and style instructions.
+  </p>
+</section>
+
+<main class="flow">
+
+  <div class="step">
+    <h2>0 · Pick your path (30 seconds)</h2>
+    <p class="why">Only the path you pick needs those downloads. Nothing else is required.</p>
+    <table class="tbl">
+      <tr><th>Path</th><th>You install</th><th>You pay for</th><th>Result</th></tr>
+      <tr>
+        <td><b>Subtitles only</b><br><span class="note">Try it right now</span></td>
+        <td>Python + this repo</td><td>DeepSeek key</td>
+        <td>Translate an existing Japanese <code>.srt</code> into broadcast English.</td>
+      </tr>
+      <tr>
+        <td><b>Full pipeline</b> <span class="tag rec">recommended</span></td>
+        <td>Python, FFmpeg, <code>faster-whisper</code></td><td>DeepSeek key</td>
+        <td>Video or audio → Japanese transcript → English subtitles.</td>
+      </tr>
+      <tr>
+        <td><b>Offline</b></td>
+        <td>Python, FFmpeg, faster-whisper, Ollama + a model</td><td>Nothing</td>
+        <td>Everything runs on this machine; slower and less fluent.</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="step">
+    <h2>1 · Python and the launcher</h2>
+    <p class="why">Python runs the pipeline and serves this local page. No web hosting, no Node.js.</p>
+    <p>Install <a href="https://www.python.org/downloads/windows/">Python 3.10+</a> and tick <b>Add python.exe to PATH</b>. Then extract this folder somewhere writable (not <code>Program Files</code>) and double-click <code>Start.cmd</code>.</p>
+    <div class="code">python --version
+# then, from the project folder:
+Start.cmd</div>
+    <p class="note">The console window must stay open — it is the local server. Do not open the HTML files by double-clicking them.</p>
+  </div>
+
+  <div class="step">
+    <h2>2 · Install the media and speech tools</h2>
+    <p class="why">FFmpeg turns video into clean audio; faster-whisper runs the Japanese recogniser locally. Skip this only for the "subtitles only" path.</p>
+    <div class="code">winget install --id Gyan.FFmpeg -e
+# close and reopen the terminal, then:
+ffmpeg -version</div>
+    <div class="code">.\.venv\Scripts\python.exe -m pip install -r requirements-asr.txt</div>
+    <p class="note">That installs <code>faster-whisper</code>, which runs <b>Kotoba-Whisper v2.0</b> — a Japanese-distilled Whisper that beats large-v3 on Japanese TV-style audio and is about 6x faster. Weights download on first use. Prefer the CrispASR binary instead? That is the alternative in the workspace units, not required here.</p>
+  </div>
+
+  <div class="step">
+    <h2>3 · API keys</h2>
+    <p class="why">The default workflow sends transcript <b>text</b> (not your video) to DeepSeek. Keys typed here live in this session only; save them in <code>.env</code> to keep them.</p>
+    <p>Get a key: <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">DeepSeek</a> · optional second translator: <a href="https://www.deepl.com/pro-api" target="_blank" rel="noopener">DeepL</a>.</p>
+    <div class="keyrow">
+      <span class="note">DeepSeek</span>
+      <input type="password" id="key-deepseek" placeholder="sk-…" autocomplete="off" />
+      <button class="btn" data-key="deepseek">Save</button>
+    </div>
+    <div class="keyrow">
+      <span class="note">DeepL (optional)</span>
+      <input type="password" id="key-deepl" placeholder="…:fx" autocomplete="off" />
+      <button class="btn" data-key="deepl">Save</button>
+    </div>
+    <p class="note">To keep the key: copy <code>.env.example</code> to <code>.env</code> and add <code>DEEPSEEK_API_KEY=…</code>. Never commit <code>.env</code>.</p>
+  </div>
+
+  <div class="step">
+    <h2>4 · Choose a workflow (and its trade-offs)</h2>
+    <p class="why">These are the same choices the workspace offers. Pick one now — you can change it later.</p>
+    <div id="workflows" class="note">Loading…</div>
+  </div>
+
+  <div class="step">
+    <h2>5 · Check this machine before you run anything</h2>
+    <p class="why">This inspects Python, FFmpeg, the recogniser, the selected keys and any local models. Errors name exactly what is missing and how to fix it.</p>
+    <div class="row">
+      <button class="btn primary" id="btn-check">Run the setup check</button>
+      <button class="btn ghost" id="btn-check-media">Also require a video/audio file</button>
+    </div>
+    <div class="checks" id="checks"></div>
+  </div>
+
+  <div class="step">
+    <h2>6 · First run: prove translation works</h2>
+    <p class="why">Two Japanese lines, no speech recognition needed. If this produces English, the expensive, fiddly parts are already wired correctly.</p>
+    <div class="code"># in the workspace: Browse → examples/baseball.srt
+# Sport: Baseball · Workflow: Kotoba-Whisper + DeepSeek · press Start</div>
+    <p>Then try a <b>short</b> real clip (2–3 minutes) that contains a name and a play or move you can check by ear. Only after that run a full show.</p>
+    <div class="nav">
+      <a class="btn primary" href="/webgui.html">Open the subtitle workspace</a>
+      <a class="btn ghost" href="/README.md">Read the full documentation</a>
+    </div>
+  </div>
+
+  <div class="step">
+    <h2>7 · When something goes wrong</h2>
+    <table class="tbl">
+      <tr><th>Symptom</th><th>Cause and fix</th></tr>
+      <tr><td><code>python</code> not recognised</td><td>PATH was not updated. Reinstall Python and tick the PATH box, or reopen the terminal.</td></tr>
+      <tr><td><code>ffmpeg</code> not recognised</td><td>Install it, then close and reopen the terminal (and <code>Start.cmd</code>).</td></tr>
+      <tr><td>"No Japanese speech was recognised"</td><td>The track may be music, another language, or silent. Listen to the file first.</td></tr>
+      <tr><td>HTTP 401 / 403</td><td>The key is wrong, expired, or has no API access. Re-check it on the provider's site.</td></tr>
+      <tr><td>HTTP 402 / quota</td><td>The provider account has no credit. Top up or switch workflows.</td></tr>
+      <tr><td>Subtitles look generic</td><td>Add names and terms to your CSV dictionary and re-run with a fresh work folder.</td></tr>
+      <tr><td>Too slow</td><td>CPU-only recognition is the bottleneck. Use a shorter clip, or a GPU build.</td></tr>
+    </table>
+  </div>
+</main>
+
+<script>
+const state = { settings: null, checks: null };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function api(path, opts) {
+  const res = await fetch(path, opts);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || res.status + ' ' + res.statusText);
+  return data;
+}
+const post = (p, b) => api(p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) });
+
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 4200);
+}
+
+async function loadWorkflows() {
+  try {
+    const data = await api('/api/workflows');
+    const host = $('#workflows');
+    host.innerHTML = '';
+    data.workflows.forEach((wf) => {
+      const el = document.createElement('div');
+      el.className = 'wf';
+      el.innerHTML = `
+        <div class="row1"><b>${esc(wf.label)}</b><span class="tag ${wf.id === data.current ? 'rec' : ''}">${wf.id === data.current ? 'current' : ''}</span></div>
+        <div class="note">${esc(wf.summary)}</div>
+        <div style="margin-top:6px"><b>Why:</b> <span class="note">${esc(wf.why)}</span></div>
+        <div class="bad" style="margin-top:6px"><b>Drawbacks:</b><ul style="margin:4px 0 0 18px">${(wf.drawbacks || []).map(d => '<li>' + esc(d) + '</li>').join('')}</ul></div>
+        <div class="note" style="margin-top:6px"><b>Needs:</b> ${esc((wf.requires || []).join(' · ') || 'nothing extra')}</div>`;
+      host.appendChild(el);
+    });
+  } catch (err) { $('#workflows').textContent = 'Could not load workflows: ' + err.message; }
+}
+
+async function runCheck(skipSource) {
+  const host = $('#checks');
+  host.innerHTML = '<div class="note">Checking…</div>';
+  try {
+    const body = { ...(state.settings || {}), skip_source: skipSource };
+    const res = await post('/api/preflight', body);
+    state.checks = res;
+    host.innerHTML = '';
+    res.checks.forEach((c) => {
+      const row = document.createElement('div');
+      row.className = 'checkrow' + (c.ok ? '' : ' bad');
+      row.innerHTML = `<span class="mark">${c.ok ? 'ok' : '✗'}</span><div><b>${esc(c.label)}</b>${c.ok ? '' : `<div class="fix">${esc(c.detail)}</div>`}</div>`;
+      host.appendChild(row);
+    });
+    const head = document.createElement('div');
+    head.className = 'note';
+    head.textContent = res.ok ? 'All checked items passed. You can run a real file now.'
+                              : 'Fix the red items above, then run the check again.';
+    host.prepend(head);
+  } catch (err) {
+    host.innerHTML = `<div class="checkrow bad"><span class="mark">✗</span><div>${esc(err.message)}</div></div>`;
+  }
+}
+
+async function saveKey(provider) {
+  const input = document.querySelector('#key-' + provider);
+  const key = input.value.trim();
+  if (!key) { toast('Type the key first.'); return; }
+  try {
+    await post('/api/setup/key', { provider, key });
+    input.value = '';
+    toast(provider + ' key accepted for this session.');
+    runCheck(true);
+  } catch (err) { toast(err.message); }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  loadWorkflows();
+  try { state.settings = await api('/api/settings'); } catch { /* defaults are fine */ }
+  document.querySelectorAll('[data-key]').forEach((b) => {
+    b.onclick = () => saveKey(b.dataset.key);
+  });
+  $('#btn-check').onclick = () => runCheck(true);
+  $('#btn-check-media').onclick = () => runCheck(false);
+  runCheck(true);
+});
+</script>
+<div class="toast" id="toast"></div>
+</body>
+</html>
