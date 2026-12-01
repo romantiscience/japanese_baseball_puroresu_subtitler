@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Japan Sports Subtitler — launcher</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+         background: #0b0f14; color: #e8eef6;
+         font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; }
+  .box { max-width: 640px; background: #141c27; border: 1px solid #24313f; border-radius: 14px; padding: 26px 28px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  p  { color: #a9bccd; margin: 10px 0; }
+  code { background: #0c131c; padding: 2px 6px; border-radius: 5px; font-family: ui-monospace, Consolas, monospace; }
+  .btn { display: inline-block; margin-top: 14px; padding: 11px 18px; border-radius: 9px;
+         background: linear-gradient(180deg,#2fbf95,#1e9c78); color: #05231b; font-weight: 700;
+         text-decoration: none; border: 1px solid #2fbd93; }
+  .warn { border-left: 3px solid #ffb454; padding-left: 12px; color: #ffd7a3; }
+  .status { margin-top: 14px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: #8fa3b8; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Japan Sports Subtitler</h1>
+  <p>This file is only a launcher stub. The real workspace is served by the local
+  Python server, which does the transcription, translation and checks.</p>
+
+  <p class="warn"><b>Do not double-click <code>index.html</code>.</b> It needs the server.
+  Start the server by double-clicking <code>Start.cmd</code> in this folder, then use the
+  address it prints (usually <code>http://127.0.0.1:7860/webgui.html</code>).</p>
+
+  <p>If the server is already running, this button will find it:</p>
+  <a class="btn" href="#" id="open">Open the workspace</a>
+  <span class="status" id="status"></span>
+
+  <p style="margin-top:18px;font-size:13px;color:#8fa3b8">
+    Guided setup: <code>http://127.0.0.1:7860/starthere.html</code> ·
+    Full documentation: <code>README.md</code>
+  </p>
+</div>
+
+<script>
+const status = (t) => document.getElementById('status').textContent = t;
+const ports = Array.from({ length: 20 }, (_, i) => 7860 + i);
+let found = null;
+
+async function probe() {
+  for (const port of ports) {
+    const url = `http://127.0.0.1:${port}`;
+    try {
+      const res = await fetch(url + '/api/status', { signal: AbortSignal.timeout(700) });
+      if (res.ok) {
+        const data = await res.json().catch(() => ({}));
+        found = url;
+        status(`server found on port ${port}` + (data.ready ? ' — ready' : ' — some tools missing'));
+        document.getElementById('open').href = url + '/webgui.html';
+        return;
+      }
+    } catch { /* keep trying */ }
+  }
+  status('no local server found — run Start.cmd first');
+  document.getElementById('open').href = '#';
+}
+
+document.getElementById('open').onclick = (ev) => {
+  if (!found) { ev.preventDefault(); probe(); }
+};
+probe();
+</script>
+</body>
+</html>

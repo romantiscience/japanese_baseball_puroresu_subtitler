@@ -57,65 +57,62 @@
       </label>
       <div class="workflow-note" id="workflow-note"></div>
 
-      <label class="field">
-        <span>Speech recognition</span>
-        <select data-field="asr_preset" id="asr-preset"></select>
-      </label>
-      <p class="hint" id="asr-note"></p>
-
       <div class="grid2">
         <label class="field">
-          <span>Machine translation</span>
-          <select data-field="mt_provider">
-            <option value="deepl">DeepL (glossary-aware)</option>
-            <option value="llm">LLM only (no DeepL)</option>
-            <option value="none">Skip — translate with the LLM</option>
-          </select>
+          <span>Speech recognition</span>
+          <select data-field="asr_preset" id="asr-preset"></select>
         </label>
-        <label class="field">
-          <span>Vision check</span>
-          <select data-field="vision_provider">
-            <option value="ollama">Ollama (local, free)</option>
-            <option value="openai">OpenAI-compatible API</option>
-            <option value="off">Off</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="grid2">
         <label class="field">
           <span>LLM provider</span>
           <select data-field="llm_provider" id="llm-provider"></select>
         </label>
+      </div>
+      <p class="hint" id="asr-note"></p>
+      <div class="grid2">
         <label class="field">
-          <span>LLM model</span>
+          <span>Machine-translation draft</span>
+          <select data-field="mt_provider">
+            <option value="none">None — DeepSeek translates directly</option>
+            <option value="deepl">DeepL draft, then DeepSeek edits</option>
+            <option value="llm">LLM draft (same provider)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>LLM model <em id="llm-url-hint"></em></span>
           <input type="text" data-field="llm_model" placeholder="(provider default)" />
         </label>
       </div>
       <label class="field">
-        <span>Custom provider URL <em id="llm-url-hint"></em></span>
+        <span>Custom provider URL <em>only for "Custom"</em></span>
         <input type="text" data-field="llm_base_url" placeholder="https://api.deepseek.com/v1" />
       </label>
-
       <div class="grid2">
+        <label class="field">
+          <span>Vision check</span>
+          <select data-field="vision_provider">
+            <option value="off">Off — text only (fastest)</option>
+            <option value="ollama">Ollama — check flagged lines on video</option>
+            <option value="openai">Cloud vision model</option>
+          </select>
+        </label>
         <label class="field">
           <span>Vision model</span>
           <input type="text" data-field="vision_model" placeholder="qwen2.5vl:7b" />
         </label>
-        <label class="field">
-          <span>Free text ASR bias (names, teams)</span>
-          <input type="text" data-field="hotwords" placeholder="大谷翔平, 内藤哲也" />
-        </label>
       </div>
+      <label class="field">
+        <span>Names to bias the recogniser (comma separated)</span>
+        <input type="text" data-field="hotwords" placeholder="大谷翔平, 内藤哲也" />
+      </label>
       <div class="row wrap">
-        <label class="check"><input type="checkbox" data-field="diarize" /> Tag speaker turns (commentator vs announcer)</label>
+        <label class="check"><input type="checkbox" data-field="diarize" /> Anonymous speaker-turn labels</label>
       </div>
     </div>
 
     <div class="card" id="card-preflight">
-      <h2><span class="num">·</span> Pre-flight</h2>
+      <h2><span class="num">✓</span> Pre-flight</h2>
       <p class="hint">Checked automatically when you press Start. Nothing runs until the required items pass.</p>
-      <div class="checks" id="preflight"></div>
+      <div class="checks" id="preflight"><div class="pf-row"><span class="mark">–</span><div>Press Start to run the pre-flight check.</div></div></div>
     </div>
 
     <div class="card" id="card-style">
@@ -203,7 +200,16 @@
       </div>
       <label class="field">
         <span>Steps to run</span>
-        <div class="steps-pick" id="steps-pick"></div>
+        <div class="steps-pick" id="steps-pick">
+          <div class="step-chip on" data-step="audio">Extract audio</div>
+          <div class="step-chip on" data-step="asr">Transcribe</div>
+          <div class="step-chip on" data-step="mt">Machine translate</div>
+          <div class="step-chip on" data-step="rewrite">Localise</div>
+          <div class="step-chip on" data-step="postedit">Time &amp; wrap</div>
+          <div class="step-chip on" data-step="vision">Vision check</div>
+          <div class="step-chip on" data-step="qc">Quality report</div>
+          <div class="step-chip on" data-step="export">Export</div>
+        </div>
       </label>
       <div class="row wrap">
         <label class="check"><input type="checkbox" data-field="force" /> Ignore cache (redo everything)</label>

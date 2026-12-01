@@ -566,6 +566,7 @@ async function boot() {
   $('#source-path').addEventListener('change', () => {
     state.settings.source = $('#source-path').value.trim();
     probeSource();
+    runPreflight(readForm());
   });
   $('#source-path').addEventListener('blur', probeSource);
 
@@ -616,6 +617,7 @@ async function boot() {
       toast(`${res.count} terms, ${(res.issues || []).length} issue(s).`);
     } catch (err) { toast(err.message, true); }
   };
+  renderWorkflowNote();
   $('#btn-run').onclick = startRun;
   $('#btn-cancel').onclick = cancelRun;
   $('#btn-clear-log').onclick = () => { $('#log').innerHTML = ''; };

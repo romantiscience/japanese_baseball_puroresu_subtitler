@@ -4,8 +4,10 @@ Turn a Japanese sports recording into timed English subtitles. Two modes know th
 vocabulary: **Baseball** (counts, pitch types, innings, roles) and **Pro Wrestling**
 (ring names, move calls, near falls, reversals). Everything runs on your own machine.
 
-**New here?** Open the guided setup page first: run `Start.cmd`, then go to
-**http://127.0.0.1:7860/starthere.html**. It walks through each install step, takes
+**New here?** Double-click `Start.cmd` (Python only — it installs the one Python
+dependency itself). The console prints two addresses and opens the guided setup page:
+**http://127.0.0.1:7860/starthere.html** and the workspace
+**http://127.0.0.1:7860/webgui.html**. It walks through each install step, takes
 your API key, and checks this machine before you start. The working GUI is at
 **/webgui.html** and tells you what is missing instead of failing mid-run.
 
@@ -170,5 +172,9 @@ From this folder, after reviewing `git ls-files` for anything private:
 git remote add origin YOUR_REPOSITORY_URL
 git push -u origin main
 ```
+
+The `webgui.html` and `starthere.html` files in the repository root are launchers only:
+opened directly, they look for a running local server and tell you to start `Start.cmd`.
+The real pages are served from `jss/gui/web/` at `/webgui.html` and `/starthere.html`.
 
 Do not commit `.env`, private dictionaries, recordings, or work products.

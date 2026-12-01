@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Start Here — Japan Sports Subtitler</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b0f14;
+         color: #e8eef6; font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; }
+  .box { max-width: 680px; background: #141c27; border: 1px solid #24313f; border-radius: 14px; padding: 26px 28px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  p { color: #a9bccd; margin: 10px 0; }
+  code { background: #0c131c; padding: 2px 6px; border-radius: 5px; font-family: ui-monospace, Consolas, monospace; }
+  .warn { border-left: 3px solid #ffb454; padding-left: 12px; color: #ffd7a3; }
+  .btn { display: inline-block; margin: 14px 8px 0 0; padding: 11px 18px; border-radius: 9px;
+         background: linear-gradient(180deg,#2fbf95,#1e9c78); color: #05231b; font-weight: 700;
+         text-decoration: none; border: 1px solid #2fbd93; }
+  .ghost { background: #1d2a3a; color: #e8eef6; border-color: #2b3f55; font-weight: 500; }
+  .status { margin-top: 14px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: #8fa3b8; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Start Here — guided setup</h1>
+  <p>The setup walkthrough runs inside the local app server: it can inspect this machine,
+  test your API key and list what is still missing.</p>
+
+  <p class="warn"><b>Step 1:</b> double-click <code>Start.cmd</code> in this folder and leave
+  the console window open.</p>
+  <p><b>Step 2:</b> open the address the console prints, usually
+  <code>http://127.0.0.1:7860/starthere.html</code>.</p>
+
+  <p>If the server is already running, this button will find it:</p>
+  <a class="btn" href="#" id="open">Open the setup walkthrough</a>
+  <a class="btn ghost" href="#" id="workspace">Open the workspace</a>
+  <span class="status" id="status"></span>
+</div>
+
+<script>
+const status = (t) => { document.getElementById('status').textContent = t; };
+const openBtn = document.getElementById('open');
+const workspaceBtn = document.getElementById('workspace');
+let found = null;
+
+async function probe() {
+  status('searching for the local server…');
+  for (let port = 7860; port < 7880; port++) {
+    const url = `http://127.0.0.1:${port}`;
+    try {
+      const res = await fetch(url + '/api/status', { signal: AbortSignal.timeout(700) });
+      if (!res.ok) continue;
+      const data = await res.json().catch(() => ({}));
+      found = url;
+      status(`server found on port ${port}` + (data.ready ? ' — core tools ready' : ' — some tools missing (the setup page will list them)'));
+      openBtn.href = url + '/starthere.html';
+      workspaceBtn.href = url + '/webgui.html';
+      return;
+    } catch { /* next port */ }
+  }
+  status('no local server found — run Start.cmd, then reload this page');
+  openBtn.href = '#';
+  workspaceBtn.href = '#';
+}
+
+for (const btn of [openBtn, workspaceBtn]) {
+  btn.onclick = (ev) => {
+    if (!found) { ev.preventDefault(); probe(); }
+  };
+}
+probe();
+</script>
+</body>
+</html>

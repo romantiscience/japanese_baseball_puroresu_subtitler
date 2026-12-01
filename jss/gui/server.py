@@ -662,10 +662,11 @@ def serve(port: int = 0, open_browser: bool = True, host: str = "127.0.0.1") -> 
     httpd.daemon_threads = True
     APP.server = httpd
     url = f"http://{host}:{chosen}"
-    print(f"Japan Sports Subtitler GUI → {url}")
+    print(f"Start Here  → {url}/starthere.html")
+    print(f"Workspace   → {url}/webgui.html")
     print("Press Ctrl+C to stop.")
     if open_browser:
-        threading.Timer(0.6, lambda: webbrowser.open(url)).start()
+        threading.Timer(0.6, lambda: webbrowser.open(url + "/starthere.html")).start()
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
