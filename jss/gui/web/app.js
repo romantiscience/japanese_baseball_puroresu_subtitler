@@ -142,7 +142,8 @@ function renderWorkflows() {
 }
 
 function renderWorkflowNote() {
-  const wf = (state.workflows || []).find((x) => x.id === state.settings.workflow);
+  const wf = (state.workflows || []).find((x) => x.id === state.settings.workflow)
+    || (state.workflows || [])[0];
   const host = $('#workflow-note');
   if (!wf || !host) return;
   host.innerHTML = `<p class="why">${wf.summary}</p><p><b>Why:</b> ${wf.why}</p>` +
@@ -210,6 +211,13 @@ function renderLlmProvider() {
   sel.value = state.settings.llm_provider || 'deepseek';
   const preset = state.presets.llm[sel.value] || {};
   $('#llm-url-hint').textContent = preset.model_hint ? `— ${preset.model_hint}` : '';
+  const help = $('#llm-help');
+  if (help) {
+    const needsKey = ['ollama', 'lmstudio'].includes(sel.value) ? 'No key needed (local server).'
+      : `Set ${sel.value === 'custom' ? 'CUSTOM_API_KEY' : (sel.value.toUpperCase() + '_API_KEY')} in .env.`;
+    help.textContent = (preset.model_hint || '') + ' ' + needsKey +
+      (sel.value === 'custom' ? ' Enter your server base URL below.' : '');
+  }
 }
 
 /* --------------------------------------------------------------- media */
@@ -579,13 +587,21 @@ async function boot() {
     $('#asr-note').textContent = `${p.quality} · ${p.speed} — ${p.notes}`;
   };
   $('#workflow-select').onchange = async (e) => {
+    const id = e.target.value;
+    const wf = state.workflows.find((w) => w.id === id);
+    if (!wf) return;
     try {
-      const res = await post('/api/workflow', { id: e.target.value });
+      const res = await post('/api/workflow', { id });
       state.settings = res.settings;
       applySettings(res.settings);
-      toast('Workflow: ' + (state.workflows.find((w) => w.id === e.target.value) || {}).label);
       loadStatus();
-    } catch (err) { toast(err.message, true); }
+    } catch (err) {
+      // Server unavailable or rejected: apply the preset locally so the form still reflects it.
+      state.settings = { ...state.settings, ...(wf.settings || {}), workflow: id, steps: wf.steps || [] };
+      applySettings(state.settings);
+      toast('Applied locally — could not reach the server.', true);
+    }
+    toast('Workflow: ' + wf.label);
   };
   $('#llm-provider').onchange = (e) => {
     state.settings.llm_provider = e.target.value;

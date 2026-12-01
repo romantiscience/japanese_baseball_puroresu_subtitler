@@ -3,69 +3,92 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Japan Sports Subtitler — launcher</title>
+<title>Japan Sports Subtitler — start the server</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-         background: #0b0f14; color: #e8eef6;
-         font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; }
-  .box { max-width: 640px; background: #141c27; border: 1px solid #24313f; border-radius: 14px; padding: 26px 28px; }
-  h1 { font-size: 20px; margin: 0 0 6px; }
-  p  { color: #a9bccd; margin: 10px 0; }
-  code { background: #0c131c; padding: 2px 6px; border-radius: 5px; font-family: ui-monospace, Consolas, monospace; }
-  .btn { display: inline-block; margin-top: 14px; padding: 11px 18px; border-radius: 9px;
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b0f14;
+         color: #e8eef6; font: 15px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; }
+  .box { max-width: 760px; background: #141c27; border: 1px solid #24313f; border-radius: 14px; padding: 26px 28px; }
+  h1 { font-size: 21px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 22px 0 8px; }
+  p { color: #a9bccd; margin: 8px 0; }
+  code, pre { font-family: ui-monospace, Consolas, monospace; }
+  pre { background: #070c12; border: 1px solid #24313f; border-radius: 9px; padding: 12px 14px;
+        overflow-x: auto; font-size: 12.5px; color: #d6e4f2; margin: 8px 0; }
+  .warn { border-left: 3px solid #ffb454; padding-left: 12px; color: #ffd7a3; margin: 12px 0; }
+  .btn { display: inline-block; margin: 12px 8px 0 0; padding: 10px 16px; border-radius: 9px;
          background: linear-gradient(180deg,#2fbf95,#1e9c78); color: #05231b; font-weight: 700;
          text-decoration: none; border: 1px solid #2fbd93; }
-  .warn { border-left: 3px solid #ffb454; padding-left: 12px; color: #ffd7a3; }
-  .status { margin-top: 14px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: #8fa3b8; }
+  .ghost { background: #1d2a3a; color: #e8eef6; border-color: #2b3f55; font-weight: 500; }
+  .status { display: block; margin-top: 12px; font-family: ui-monospace, Consolas, monospace;
+            font-size: 12.5px; color: #8fa3b8; }
+  ol { color: #c6d4e2; padding-left: 20px; }
+  li { margin: 6px 0; }
 </style>
 </head>
 <body>
 <div class="box">
-  <h1>Japan Sports Subtitler</h1>
-  <p>This file is only a launcher stub. The real workspace is served by the local
-  Python server, which does the transcription, translation and checks.</p>
+  <h1>The app server is not running</h1>
+  <p>This page is a written file on your disk. The real app (transcription, translation, checks,
+     preview) is a small program that must be running on this computer. Nothing was started, so
+     there is nothing to show yet.</p>
 
-  <p class="warn"><b>Do not double-click <code>index.html</code>.</b> It needs the server.
-  Start the server by double-clicking <code>Start.cmd</code> in this folder, then use the
-  address it prints (usually <code>http://127.0.0.1:7860/webgui.html</code>).</p>
+  <h2>1. Start the server</h2>
+  <p>Open <b>Command Prompt</b> or <b>PowerShell</b>, then copy and paste these two lines:</p>
+  <pre>cd /d C:\Users\Administrator\Documents\GitHub\Japan_Sports_Subtitler
+.venv\Scripts\python.exe -m jss gui --port 7860</pre>
+  <p class="warn">If you moved this folder, change the first line to your folder's path.
+     Keep the window open — closing it stops the app.</p>
 
-  <p>If the server is already running, this button will find it:</p>
-  <a class="btn" href="#" id="open">Open the workspace</a>
-  <span class="status" id="status"></span>
+  <h2>2. Open the app</h2>
+  <p>Once the window says the server is running, use these addresses:</p>
+  <pre>http://127.0.0.1:7860/webgui.html      the workspace (choose options, run jobs)
+http://127.0.0.1:7860/starthere.html   setup checklist and missing-tool list</pre>
 
-  <p style="margin-top:18px;font-size:13px;color:#8fa3b8">
-    Guided setup: <code>http://127.0.0.1:7860/starthere.html</code> ·
-    Full documentation: <code>README.md</code>
-  </p>
+  <h2>3. If the server fails to start</h2>
+  <p><b>"python was not found"</b> — Python is not installed, or PATH was not updated. Install
+     Python 3.10+ from python.org and tick "Add python.exe to PATH".<br>
+     <b>"No module named jss"</b> — the command was run from the wrong folder; run the
+     <code>cd</code> line first.<br>
+     <b>"No module named requests"</b> — install it with the command below (use the mirror if
+     downloads from pypi.org are slow or blocked):</p>
+  <pre>.venv\Scripts\python.exe -m pip install requests
+.venv\Scripts\python.exe -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple requests</pre>
+  <p>Or simply double-click <b>Start.cmd</b>, which does the same steps and opens the setup page.</p>
+
+  <a class="btn" href="#" id="open">Try again (find the server)</a>
+  <a class="btn ghost" href="#" id="setup">Setup page</a>
+  <span class="status" id="status">not checked yet</span>
 </div>
 
 <script>
-const status = (t) => document.getElementById('status').textContent = t;
-const ports = Array.from({ length: 20 }, (_, i) => 7860 + i);
-let found = null;
+const openBtn = document.getElementById('open');
+const setupBtn = document.getElementById('setup');
+const status = (t) => { document.getElementById('status').textContent = t; };
 
-async function probe() {
-  for (const port of ports) {
-    const url = `http://127.0.0.1:${port}`;
+async function findServer() {
+  status('looking for a server on ports 7860–7879 …');
+  for (let port = 7860; port < 7880; port++) {
+    const base = `http://127.0.0.1:${port}`;
     try {
-      const res = await fetch(url + '/api/status', { signal: AbortSignal.timeout(700) });
-      if (res.ok) {
-        const data = await res.json().catch(() => ({}));
-        found = url;
-        status(`server found on port ${port}` + (data.ready ? ' — ready' : ' — some tools missing'));
-        document.getElementById('open').href = url + '/webgui.html';
-        return;
-      }
-    } catch { /* keep trying */ }
+      const res = await fetch(base + '/api/status', { signal: AbortSignal.timeout(600) });
+      if (!res.ok) continue;
+      const data = await res.json().catch(() => ({}));
+      status(`found on port ${port}` + (data.ready ? ' — core tools ready' : ' — some tools still missing'));
+      openBtn.href = base + '/webgui.html';
+      setupBtn.href = base + '/starthere.html';
+      openBtn.textContent = 'Open the workspace';
+      return;
+    } catch { /* try the next port */ }
   }
-  status('no local server found — run Start.cmd first');
-  document.getElementById('open').href = '#';
+  status('no server found — start it with the commands above');
+  openBtn.href = '#';
+  setupBtn.href = '#';
+  openBtn.textContent = 'Try again (find the server)';
 }
 
-document.getElementById('open').onclick = (ev) => {
-  if (!found) { ev.preventDefault(); probe(); }
-};
-probe();
+openBtn.onclick = (ev) => { ev.preventDefault(); findServer(); };
+setupBtn.onclick = (ev) => { ev.preventDefault(); findServer(); };
+findServer();
 </script>
 </body>
 </html>

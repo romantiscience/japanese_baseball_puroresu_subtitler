@@ -392,6 +392,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(*_json(settings_for_ui()))
             if route == "/api/workflows":
                 return self._send(*_json({"workflows": list_workflows(), "current": APP.settings.workflow}))
+            if route == "/api/setup/paths":
+                return self._send(*_json({
+                    "project": str(REPO_ROOT),
+                    "launcher": str(REPO_ROOT / "Start.cmd"),
+                    "python": str(REPO_ROOT / ".venv" / "Scripts" / "python.exe"),
+                }))
             if route == "/api/preflight":
                 from .setup_checks import checklist
                 return self._send(*_json(checklist(APP.settings)))

@@ -24,6 +24,8 @@ ENV_VARS = {
     "openai": "OPENAI_API_KEY",
     "openrouter": "OPENROUTER_API_KEY",
     "gemini": "GEMINI_API_KEY",
+    "anthropic": "ANTHROPIC_API_KEY",
+    "custom": "CUSTOM_API_KEY",
     "deepl": "DEEPL_API_KEY",
     "ollama": "OLLAMA_HOST",
 }
@@ -379,7 +381,7 @@ def apply_workflow(settings: "Settings", workflow_id: str) -> "Settings":
 def list_workflows() -> list[dict[str, Any]]:
     return [
         {k: v for k, v in wf.items() if k not in ("settings", "steps")}
-        | {"id": key, "steps": list(wf.get("steps", []))}
+        | {"id": key, "steps": list(wf.get("steps", [])), "settings": dict(wf.get("settings", {}))}
         for key, wf in WORKFLOWS.items()
     ]
 
@@ -412,6 +414,22 @@ PROVIDER_PRESETS: dict[str, dict[str, str]] = {
         "model_hint": "one key, many models (Qwen3, Gemini, Claude, ...)",
         "env": "OPENROUTER_API_KEY",
         "docs": "https://openrouter.ai/keys",
+    },
+    "anthropic": {
+        "label": "Claude (Anthropic)",
+        "base_url": "https://api.anthropic.com/v1",
+        "model": "claude-sonnet-4-5",
+        "model_hint": "Anthropic's OpenAI-compatible endpoint; models: claude-sonnet-4-5, claude-opus-4-1",
+        "env": "ANTHROPIC_API_KEY",
+        "docs": "https://console.anthropic.com/settings/keys",
+    },
+    "lmstudio": {
+        "label": "LM Studio (local)",
+        "base_url": "http://localhost:1234/v1",
+        "model": "local-model",
+        "model_hint": "Load any model in LM Studio, start its server, no key needed",
+        "env": "",
+        "docs": "https://lmstudio.ai",
     },
     "gemini": {
         "label": "Google Gemini",
@@ -447,7 +465,11 @@ def provider_config(settings: Settings) -> dict[str, str]:
     return {
         "base_url": base_url.rstrip("/"),
         "model": model,
-        "api_key": ("" if settings.llm_provider == "ollama" else get_secret("CUSTOM_API_KEY" if settings.llm_provider == "custom" else preset["env"])),
+        "api_key": (
+            ""
+            if settings.llm_provider in ("ollama", "lmstudio")
+            else get_secret("CUSTOM_API_KEY" if settings.llm_provider == "custom" else preset["env"])
+        ),
     }
 
 

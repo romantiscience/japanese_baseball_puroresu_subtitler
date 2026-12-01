@@ -63,11 +63,16 @@
           <select data-field="asr_preset" id="asr-preset"></select>
         </label>
         <label class="field">
-          <span>LLM provider</span>
+          <span>Translation provider</span>
           <select data-field="llm_provider" id="llm-provider"></select>
+        </label>
+        <label class="field">
+          <span>Model name <em>editable</em></span>
+          <input type="text" data-field="llm_model" placeholder="(provider default)" />
         </label>
       </div>
       <p class="hint" id="asr-note"></p>
+      <p class="hint" id="llm-help">Pick any OpenAI-compatible provider. Keys go in .env; local providers need none.</p>
       <div class="grid2">
         <label class="field">
           <span>Machine-translation draft</span>

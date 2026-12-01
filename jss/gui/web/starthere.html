@@ -62,7 +62,69 @@
 <main class="flow">
 
   <div class="step">
-    <h2>0 · Pick your path (30 seconds)</h2>
+    <h2>0 · Requirements, and what each one is for</h2>
+    <p class="why">Everything below is manual. Nothing is installed behind your back. Do these in a
+      terminal (Command Prompt or PowerShell), from the project folder.</p>
+    <table class="tbl">
+      <tr><th>Requirement</th><th>Do I need it?</th><th>Why</th><th>Install command / check</th></tr>
+      <tr>
+        <td><b>Python 3.10+</b></td><td><span class="tag req">required</span></td>
+        <td>Runs the app and its local web page.</td>
+        <td><code>python --version</code><br><a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener">python.org</a> — tick "Add python.exe to PATH"</td>
+      </tr>
+      <tr>
+        <td><b>requests</b></td><td><span class="tag req">required</span></td>
+        <td>The only Python library the app uses; it calls the translation APIs.</td>
+        <td><code>.venv\Scripts\python.exe -m pip install requests</code><br>China/slow network: <code>-i https://pypi.tuna.tsinghua.edu.cn/simple</code></td>
+      </tr>
+      <tr>
+        <td><b>FFmpeg + ffprobe</b></td><td><span class="tag req">required for video/audio</span></td>
+        <td>Splits video into audio and grabs still frames for the vision check.</td>
+        <td><code>winget install --id Gyan.FFmpeg -e</code><br>then <code>ffmpeg -version</code> in a new terminal</td>
+      </tr>
+      <tr>
+        <td><b>faster-whisper</b><br>(runs Kotoba-Whisper)</td>
+        <td><span class="tag rec">recommended</span></td>
+        <td>The Japanese speech model. Without it you can only translate an existing Japanese .srt.</td>
+        <td><code>.venv\Scripts\python.exe -m pip install -r requirements-asr.txt</code></td>
+      </tr>
+      <tr>
+        <td><b>Kotoba-Whisper v2.0</b></td><td><span class="tag rec">recommended</span></td>
+        <td>Japanese-tuned Whisper. Downloads itself (~750 MB) on the first transcription.</td>
+        <td>Nothing to do; needs internet once. Manual alternative: download
+          <a href="https://huggingface.co/kotoba-tech/kotoba-whisper-v2.0-faster" target="_blank" rel="noopener">the faster weights</a>.</td>
+      </tr>
+      <tr>
+        <td><b>DeepSeek API key</b></td><td><span class="tag rec">recommended</span></td>
+        <td>Translates and rewrites subtitles; receives caption text only, never your video.</td>
+        <td><a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">platform.deepseek.com/api_keys</a></td>
+      </tr>
+      <tr>
+        <td><b>DeepL API key</b></td><td><span class="tag opt">optional</span></td>
+        <td>Literal first draft before the rewrite. Costs extra; two services to manage.</td>
+        <td><a href="https://www.deepl.com/pro-api" target="_blank" rel="noopener">deepl.com/pro-api</a></td>
+      </tr>
+      <tr>
+        <td><b>Ollama + model</b></td><td><span class="tag opt">optional</span></td>
+        <td>Fully local translation and local vision checks. No keys, no cost, slower.</td>
+        <td><code>ollama pull qwen3:8b</code><br><code>ollama pull qwen2.5vl:7b</code></td>
+      </tr>
+      <tr>
+        <td><b>CrispASR binary</b></td><td><span class="tag opt">optional</span></td>
+        <td>Alternative recognisers: ReazonSpeech, Haas-ja, large-v3.</td>
+        <td><a href="https://github.com/CrispStrobe/CrispASR/releases/latest" target="_blank" rel="noopener">releases page</a>; put the folder on PATH or set <code>CRISPASR_EXE</code></td>
+      </tr>
+      <tr>
+        <td><b>Subtitle Edit</b></td><td><span class="tag opt">recommended for review</span></td>
+        <td>Free subtitle editor for the human pass: fix a line, nudge timing, check against the video.</td>
+        <td><a href="https://www.nikse.dk/subtitleedit" target="_blank" rel="noopener">nikse.dk/subtitleedit</a></td>
+      </tr>
+    </table>
+    <p class="note">Run the check at step 5 to see which of these this machine still lacks.</p>
+  </div>
+
+  <div class="step">
+    <h2>0b · Pick your path (30 seconds)</h2>
     <p class="why">Only the path you pick needs those downloads. Nothing else is required.</p>
     <table class="tbl">
       <tr><th>Path</th><th>You install</th><th>You pay for</th><th>Result</th></tr>
@@ -118,6 +180,22 @@ ffmpeg -version</div>
       <input type="password" id="key-deepl" placeholder="…:fx" autocomplete="off" />
       <button class="btn" data-key="deepl">Save</button>
     </div>
+    <div class="keyrow">
+      <span class="note">Claude / Anthropic (optional)</span>
+      <input type="password" id="key-anthropic" placeholder="sk-ant-…" autocomplete="off" />
+      <button class="btn" data-key="anthropic">Save</button>
+    </div>
+    <div class="keyrow">
+      <span class="note">OpenAI (optional)</span>
+      <input type="password" id="key-openai" placeholder="sk-…" autocomplete="off" />
+      <button class="btn" data-key="openai">Save</button>
+    </div>
+    <div class="keyrow">
+      <span class="note">OpenRouter (optional)</span>
+      <input type="password" id="key-openrouter" placeholder="sk-or-…" autocomplete="off" />
+      <button class="btn" data-key="openrouter">Save</button>
+    </div>
+    <p class="note">You only need one translation provider. Local options (Ollama, LM Studio) need no key at all.</p>
     <p class="note">To keep the key: copy <code>.env.example</code> to <code>.env</code> and add <code>DEEPSEEK_API_KEY=…</code>. Never commit <code>.env</code>.</p>
   </div>
 
@@ -152,7 +230,50 @@ ffmpeg -version</div>
   </div>
 
   <div class="step">
-    <h2>7 · When something goes wrong</h2>
+    <h2>7 · Dictionaries and the human review pass</h2>
+    <p class="why">Automation gets the structure right; dictionaries get the vocabulary right; a human
+      pass makes it broadcast-ready. These are the three levers worth your time.</p>
+    <p><b>Where to start building a first-clash dictionary.</b> None of the bundled lists are official —
+      they are starter vocabulary. Candidate sources to read, then verify by hand:</p>
+    <table class="tbl">
+      <tr><th>Source</th><th>What it gives you</th><th>How to use it</th></tr>
+      <tr><td><a href="https://mazii.net/en-US/blog/vocab-japanese-baseball-vocabulary" target="_blank" rel="noopener">Mazii: Japanese baseball vocabulary</a></td>
+          <td>200+ baseball words with kana, kanji and English</td>
+          <td>Bulk-spell the pitch types and positions, then delete anything you would not say in English.</td></tr>
+      <tr><td><a href="http://professional.wwkelly.net/ht/glossary/" target="_blank" rel="noopener">William W. Kelly, <i>A Japanese-English glossary of baseball terms</i></a></td>
+          <td>The academic reference: historical and broadcast usage, including terms that machine translation flattens</td>
+          <td>Use it to settle disagreements (e.g. 送りバント vs 犠打) with a citable source.</td></tr>
+      <tr><td>NPB / club and league official English pages</td>
+          <td>Official romanisation of player, team and stadium names</td>
+          <td>Rosters and names should come from here, not from a generic list.</td></tr>
+      <tr><td>Pro-wrestling: official promotion English sites and English-language fan wikis, plus bilingual event programmes and puroresu glossaries</td>
+          <td>Move names, ring names, faction and title terminology</td>
+          <td>Cross-check two independent sources before adding a move; fan wikis are useful but unreliable.</td></tr>
+    </table>
+    <p class="note">Looking for books: search for <i>Japanese-English lexicons of sports terminology</i>,
+      puroresu move encyclopaedias, and bilingual NPB media guides. Print titles are rarely digitised,
+      so transcribing a book by hand is a genuine contribution.</p>
+    <p><b>Want to contribute a dictionary?</b> Open a pull request that adds a CSV under
+      <code>dictionaries/</code>, one row per term, with a <code>notes</code> column naming the source
+      you verified against. Mark unverified entries <code>priority 50</code> so they can be replaced later.</p>
+    <p><b>Recommended human-review tools.</b> Free or industry standard:</p>
+    <table class="tbl">
+      <tr><th>Tool</th><th>Use it for</th><th>Cost</th></tr>
+      <tr><td><a href="https://www.nikse.dk/subtitleedit" target="_blank" rel="noopener">Subtitle Edit</a></td>
+          <td>Open the exported SRT, read along with the video, fix wording and nudge timings. Has built-in fix-common-errors and CPS checks.</td><td>Free (open source, Windows)</td></tr>
+      <tr><td><a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener">DaVinci Resolve</a></td>
+          <td>Burn-in QC: view subtitles over the actual footage, check reading speed against picture.</td><td>Free version is enough</td></tr>
+      <tr><td><a href="https://www.screen.subtitleeditor.com" target="_blank" rel="noopener">Screen Subtitling Systems / Ooona</a>, <a href="https://www.subtitlenext.com" target="_blank" rel="noopener">SubtitleNEXT</a>, <a href="https://www.stellar.tools" target="_blank" rel="noopener">Stellar</a>, <a href="https://www.spotsoftware.nl" target="_blank" rel="noopener">Spot</a></td>
+          <td>The tools subtitling houses buy for professional work: QC reports, spotting, style compliance.</td><td>Paid; demo/trial versions exist</td></tr>
+      <tr><td>Translation memory / CAT: <a href="https://memoq.com" target="_blank" rel="noopener">memoQ</a>, <a href="https://www.trados.com" target="_blank" rel="noopener">Trados</a>, or free <a href="https://omegat.org" target="_blank" rel="noopener">OmegaT</a></td>
+          <td>Review terminology and build a glossary that survives the next show.</td><td>OmegaT is free</td></tr>
+    </table>
+    <p class="note">Our pipeline's own quality report (written next to the subtitle file as
+      <code>&lt;name&gt;.qc_report.md</code>) lists exactly which lines to look at first.</p>
+  </div>
+
+  <div class="step">
+    <h2>8 · When something goes wrong</h2>
     <table class="tbl">
       <tr><th>Symptom</th><th>Cause and fix</th></tr>
       <tr><td><code>python</code> not recognised</td><td>PATH was not updated. Reinstall Python and tick the PATH box, or reopen the terminal.</td></tr>
@@ -167,7 +288,7 @@ ffmpeg -version</div>
 </main>
 
 <script>
-const state = { settings: null, checks: null };
+const state = { settings: null, checks: null, workflows: null };
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -185,24 +306,58 @@ function toast(msg) {
   clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 4200);
 }
 
+async function loadPaths() {
+  try {
+    const data = await api('/api/settings');
+    const root = data._resolved && data._resolved.out_dir ? '' : '';
+    // The server knows its own project folder; ask it for the launcher path.
+    const info = await api('/api/setup/paths');
+    if (info.launcher) {
+      document.querySelectorAll('[data-launcher-cmd]').forEach((el) => {
+        el.textContent = info.launcher;
+      });
+      document.querySelectorAll('[data-project-path]').forEach((el) => {
+        el.textContent = info.project;
+      });
+    }
+  } catch { /* leave the written example in place */ }
+}
+
 async function loadWorkflows() {
   try {
     const data = await api('/api/workflows');
+    state.workflows = data.workflows;
     const host = $('#workflows');
     host.innerHTML = '';
     data.workflows.forEach((wf) => {
       const el = document.createElement('div');
       el.className = 'wf';
+      el.dataset.workflow = wf.id;
       el.innerHTML = `
         <div class="row1"><b>${esc(wf.label)}</b><span class="tag ${wf.id === data.current ? 'rec' : ''}">${wf.id === data.current ? 'current' : ''}</span></div>
         <div class="note">${esc(wf.summary)}</div>
         <div style="margin-top:6px"><b>Why:</b> <span class="note">${esc(wf.why)}</span></div>
         <div class="bad" style="margin-top:6px"><b>Drawbacks:</b><ul style="margin:4px 0 0 18px">${(wf.drawbacks || []).map(d => '<li>' + esc(d) + '</li>').join('')}</ul></div>
-        <div class="note" style="margin-top:6px"><b>Needs:</b> ${esc((wf.requires || []).join(' · ') || 'nothing extra')}</div>`;
+        <div class="note" style="margin-top:6px"><b>Needs:</b> ${esc((wf.requires || []).join(' · ') || 'nothing extra')}</div>
+        <button class="btn small use-wf" data-id="${wf.id}">Use this workflow</button>`;
       host.appendChild(el);
+    });
+    host.querySelectorAll('.use-wf').forEach((btn) => {
+      btn.onclick = () => setWorkflow(btn.dataset.id);
     });
   } catch (err) { $('#workflows').textContent = 'Could not load workflows: ' + err.message; }
 }
+
+async function setWorkflow(id) {
+  try {
+    const res = await post('/api/workflow', { id });
+    state.settings = res.settings;
+    toast('Workflow set to: ' + (state.workflows?.find((w) => w.id === id)?.label || id));
+    loadWorkflows();
+    runCheck(true);
+  } catch (err) { toast(err.message); }
+}
+let state = { settings: null };
 
 async function runCheck(skipSource) {
   const host = $('#checks');
@@ -242,6 +397,7 @@ async function saveKey(provider) {
 
 document.addEventListener('DOMContentLoaded', async () => {
   loadWorkflows();
+  loadPaths();
   try { state.settings = await api('/api/settings'); } catch { /* defaults are fine */ }
   document.querySelectorAll('[data-key]').forEach((b) => {
     b.onclick = () => saveKey(b.dataset.key);
