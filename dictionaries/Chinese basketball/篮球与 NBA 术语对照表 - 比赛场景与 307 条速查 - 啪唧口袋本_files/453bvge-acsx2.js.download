@@ -1,0 +1,58 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,902852,266133,t=>{"use strict";var e=t.i(857727),r=t.i(271645),a=t.i(884364),o=t.i(332419),i=t.i(825951),n=t.i(342944);function s(t){return{fill:(0,n._)(t.palette.text.primary,.2),waveHighlight:(0,n._)(t.palette.text.primary,.28)}}t.s(["f",0,s],266133);let l=(0,a.q)("0%{opacity:1;}50%{opacity:0.7;}100%{opacity:1;}"),m=(0,a.q)("0%{transform:translateX(-100%);}50%{transform:translateX(100%);}100%{transform:translateX(100%);}"),p=r.default.memo(function({variant:t="text",width:n,height:p,className:u,animation:c="pulse",css:d,...f}){let $=(0,o.f)(),b=r.default.useMemo(()=>{let{fill:e,waveHighlight:r}=s($);return{root:a.m`
+      display: block;
+      background-color: ${e};
+      height: 1.2em; /* Default for text */
+      position: relative;
+      overflow: hidden;
+      
+      ${"pulse"===c&&a.m`
+        animation: ${l} 1.5s ease-in-out 0.5s infinite;
+      `}
+
+      ${"wave"===c&&a.m`
+        &::after {
+          content: ' ';
+          display: block;
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          animation: ${m} 2s linear 0.5s infinite;
+          transform: translateX(-100%);
+          background: linear-gradient(
+            90deg,
+            transparent,
+            ${r},
+            transparent
+          );
+        }
+      `}
+
+      ${"text"===t&&a.m`
+        margin-top: 0;
+        margin-bottom: 0;
+        height: auto;
+        transform: scale(1, 0.60);
+        border-radius: ${(0,i.p)($,"compact")}px;
+        transform-origin: 0 60%;
+        &:empty:before {
+          content: "\\00a0";
+        }
+      `}
+
+      ${"rectangular"===t&&a.m`
+        border-radius: ${(0,i.p)($,"control")}px;
+      `}
+
+      ${"circular"===t&&a.m`
+        border-radius: 50%;
+      `}
+
+      ${"rounded"===t&&a.m`
+        border-radius: ${(0,i.p)($,"control")}px;
+      `}
+
+      ${n&&a.m`width: ${"number"==typeof n?`${n}px`:n};`}
+      ${p&&a.m`height: ${"number"==typeof p?`${p}px`:p};`}
+    `}},[$,t,c,n,p]);return(0,e.s)("span",{className:u,css:[b.root,d],"aria-hidden":"true",...f})});t.s(["default",0,p],902852)}]);

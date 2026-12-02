@@ -1,0 +1,220 @@
+/* The Wa Story — MemberPress Unauthorized Page
+   Final balanced layout: compact notice + pricing table with clean separation */
+
+#tws-mp-compact {
+  --tws-burgundy: #57001f;
+  --tws-burgundy-dark: #420017;
+  --tws-orange: #c96416;
+  --tws-bg: #faf7f5;
+  --tws-card: #ffffff;
+  --tws-text: #2e2327;
+  --tws-muted: #6f6267;
+  --tws-border: #eadfe3;
+
+  max-width: 1120px;
+  margin: 14px auto 0;
+  padding: 0 20px;
+  color: var(--tws-text);
+  font-family: inherit;
+  line-height: 1.35;
+  box-sizing: border-box;
+}
+
+#tws-mp-compact *,
+#tws-mp-compact *::before,
+#tws-mp-compact *::after {
+  box-sizing: border-box;
+}
+
+#tws-mp-compact .tws-hero {
+  background: linear-gradient(135deg, var(--tws-burgundy), var(--tws-burgundy-dark));
+  color: #fff;
+  border-radius: 12px;
+  padding: 14px 22px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 14px rgba(87, 0, 31, 0.09);
+}
+
+#tws-mp-compact .tws-hero-title {
+  margin: 0 0 4px;
+  color: #fff;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+#tws-mp-compact .tws-hero-text {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+#tws-mp-compact .tws-case-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+#tws-mp-compact .tws-case {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px 15px;
+  background: var(--tws-card);
+  border: 1px solid var(--tws-border);
+  border-radius: 10px;
+  box-shadow: 0 2px 9px rgba(50, 25, 35, 0.04);
+}
+
+#tws-mp-compact .tws-case-kicker {
+  display: inline-block;
+  width: fit-content;
+  margin: 0 0 6px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #f5e9ed;
+  color: var(--tws-burgundy);
+  font-size: 0.66rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#tws-mp-compact .tws-case-title {
+  margin: 0 0 7px;
+  color: var(--tws-burgundy);
+  font-size: 0.96rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+#tws-mp-compact .tws-case-text {
+  margin: 0 0 8px;
+  color: var(--tws-text);
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+#tws-mp-compact .tws-case-actions {
+  margin: auto 0 0;
+  padding-top: 0;
+  color: var(--tws-muted);
+  font-size: 0.83rem;
+  line-height: 1.3;
+}
+
+#tws-mp-compact a {
+  color: var(--tws-burgundy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+#tws-mp-compact a:hover,
+#tws-mp-compact a:focus {
+  color: var(--tws-orange);
+}
+
+#tws-mp-compact .tws-below-note {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  background: var(--tws-bg);
+  border-left: 3px solid var(--tws-orange);
+  border-radius: 6px;
+  color: var(--tws-text);
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+#tws-mp-compact p:first-child {
+  margin-top: 0;
+}
+
+#tws-mp-compact p:last-child {
+  margin-bottom: 0;
+}
+
+/* MemberPress pricing area */
+#tws-mp-compact + .mepr-price-menu {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+#tws-mp-compact + .mepr-price-menu .mepr-pricing-title {
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+}
+
+/* Desktop: leave a small clean gap between note and pricing cards */
+@media (min-width: 901px) {
+  #tws-mp-compact + .mepr-price-menu .mepr-price-boxes {
+    margin-top: 12px !important;
+    padding-top: 0 !important;
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  #tws-mp-compact {
+    margin-top: 12px;
+  }
+
+  #tws-mp-compact .tws-case-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  #tws-mp-compact .tws-case {
+    padding: 11px 14px;
+  }
+
+  #tws-mp-compact + .mepr-price-menu .mepr-price-boxes {
+    margin-top: 10px !important;
+    padding-top: 0 !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  #tws-mp-compact {
+    margin: 10px auto 14px;
+    padding: 0 12px;
+  }
+
+  #tws-mp-compact .tws-hero {
+    padding: 13px 15px;
+    border-radius: 9px;
+  }
+
+  #tws-mp-compact .tws-case {
+    padding: 11px 13px;
+    border-radius: 9px;
+  }
+
+  #tws-mp-compact .tws-below-note {
+    padding: 8px 10px;
+  }
+}
+
+/* Hide Last Updated on homepage */
+.page-id-16941 .ws-last-updated {
+  display: none !important;
+}
+
+/* The Wa Story — Published Date */
+.wp-block-post-date.ws-published,
+.wp-block-post-date.ws-published time {
+  text-transform: none !important;
+}
+
+/* Hide Published on homepage */
+.page-id-16941 .ws-published {
+  display: none !important;
+}

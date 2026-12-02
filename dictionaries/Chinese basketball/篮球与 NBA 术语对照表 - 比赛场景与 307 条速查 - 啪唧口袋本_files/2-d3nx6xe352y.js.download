@@ -1,0 +1,271 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,459905,e=>{"use strict";var t=e.i(271645),r=e.i(174080),a=e.i(676477),i=e.i(930780),n=e.i(559266),l=e.i(931888),o=e.i(309164);e.s(["f",0,function(e,s){let d=t.useRef(null),c=(0,a.f)(t=>{r.flushSync(()=>{e.setOpen(!1,(0,l.j)(o.f.focusOut,t.nativeEvent,t.currentTarget))});let a=(0,n.E)(d.current);a?.focus()});return{preFocusGuardRef:d,handlePreFocusGuardFocus:c,handleFocusTargetFocus:(0,a.f)(t=>{let a=e.select("positionerElement");if(a&&(0,n.A)(t,a))e.context.beforeContentFocusGuardRef.current?.focus();else{r.flushSync(()=>{e.setOpen(!1,(0,l.j)(o.f.focusOut,t.nativeEvent,t.currentTarget))});let d=(0,n.W)(e.context.triggerFocusTargetRef.current||s.current);for(;null!==d&&(0,i.I)(a,d);){let e=d;if((d=(0,n.O)(d))===e)break}d?.focus()}})}}])},617723,86133,e=>{"use strict";var t=e.i(755742),r=e.i(843476);let a=(0,t.f)((0,r.jsx)("path",{d:"M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"}),"Clear");e.s(["f",0,a],617723);var i=e.i(884364);e.s(["f",0,function(e){return(0,i.m)("display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:none;border-radius:50%;background:transparent;cursor:pointer;position:relative;touch-action:manipulation;&::after{content:'';position:absolute;inset:",-8,"px;}&:hover{background:",e.palette.action.hover,";}&:focus-visible{outline:2px solid ",e.palette.primary.main,";outline-offset:1px;}")}],86133)},584500,e=>{"use strict";var t=e.i(755742),r=e.i(843476);let a=(0,t.f)((0,r.jsx)("path",{d:"M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"}),"Search");e.s(["f",0,a])},69761,e=>{"use strict";var t=e.i(857727),r=e.i(271645),a=e.i(884364),i=e.i(906504),n=e.i(825951);let l="--paji-paper-padding",o="--paji-paper-padding-mobile",s=Object.freeze({none:Object.freeze({base:0,mobile:0}),compact:Object.freeze({base:2,mobile:1}),cozy:Object.freeze({base:2,mobile:1.5}),comfortable:Object.freeze({base:3,mobile:2})}),d=Object.freeze(Object.keys(s));Object.freeze({padding:l,mobilePadding:o});let c=r.default.forwardRef(function({children:e,className:c,component:u="div",elevation:f=1,square:p=!1,variant:m="elevation",padding:h,css:b,...g},v){let y=(0,i.f)(),x=r.default.useMemo(()=>({root:function(e,{elevation:t=1,square:r=!1,variant:i="elevation",padding:c}={}){let u=d.includes(c)?s[c]:null;return(0,a.m)("background-color:",e.palette.surface.light,";color:",e.palette.text.primary,";transition:box-shadow 300ms cubic-bezier(0.4,0,0.2,1) 0ms;border-radius:",r?0:(0,n.p)(e,"surface"),"px;box-shadow:","elevation"===i?e.shadows[t]:"none",";border:","outlined"===i?`1px solid ${e.palette.divider}`:"none",";",u?`
+      padding: var(${l}, ${e.spacing(u.base)});
+
+      @media (max-width: ${e.breakpoints.values.sm}px) {
+        padding: var(${o}, ${e.spacing(u.mobile)});
+      }
+    `:"")}(y,{elevation:f,square:p,variant:m,padding:h})}),[y,f,p,m,h]);return(0,t.s)(u,{ref:v,className:c,css:[x.root,b],"data-paper":"",...g,children:e})}),u=r.default.memo(c);e.s(["default",0,u],69761)},655894,e=>{"use strict";var t=e.i(857727),r=e.i(271645),a=e.i(884364),i=e.i(332419),n=e.i(584500),l=e.i(617723),o=e.i(152425),s=e.i(86133);let d=r.default.forwardRef(({query:e,onQueryChange:d,endAdornment:c,clearAriaLabel:u="Clear search",clearable:f=!0,inputCss:p,...m},h)=>{let b=(0,i.f)(),g=r.default.useRef(null),v=r.default.useCallback(e=>{g.current=e,"function"==typeof h?h(e):h&&(h.current=e)},[h]),y=r.default.useCallback(()=>{d(""),g.current.focus()},[d]),x=r.default.useMemo(()=>({icon:a.m`
+      color: ${b.palette.onSurface.dark};
+    `,searchInput:a.m`
+      &::-webkit-search-cancel-button {
+        display: none;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+    `,clearButton:[(0,s.f)(b),a.m`
+        color: ${b.palette.onSurface.medium};
+        transition: background-color 0.15s, color 0.15s;
+        pointer-events: auto;
+
+        &:hover {
+          color: ${b.palette.onSurface.dark};
+        }
+      `],endAdornmentGroup:a.m`
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    `}),[b]),$=r.default.useMemo(()=>p?[x.searchInput,p]:x.searchInput,[p,x.searchInput]),w=f&&null!=e&&""!==e?(0,t.s)("button",{type:"button",css:x.clearButton,onClick:y,"aria-label":u,"data-testid":"search-field-clear",children:(0,t.s)(l.f,{fontSize:"small"})}):null,k=w||c?(0,t.j)("span",{css:x.endAdornmentGroup,children:[w,c]}):null;return(0,t.s)(o.f,{ref:v,type:"search",value:e,onChange:d,inputCss:$,allowAdornmentOverflow:!0,startAdornment:(0,t.s)(n.f,{css:x.icon}),endAdornment:k,...m})});d.displayName="SearchField";let c=r.default.memo(d);e.s(["f",0,c])},902852,266133,e=>{"use strict";var t=e.i(857727),r=e.i(271645),a=e.i(884364),i=e.i(332419),n=e.i(825951),l=e.i(342944);function o(e){return{fill:(0,l._)(e.palette.text.primary,.2),waveHighlight:(0,l._)(e.palette.text.primary,.28)}}e.s(["f",0,o],266133);let s=(0,a.q)("0%{opacity:1;}50%{opacity:0.7;}100%{opacity:1;}"),d=(0,a.q)("0%{transform:translateX(-100%);}50%{transform:translateX(100%);}100%{transform:translateX(100%);}"),c=r.default.memo(function({variant:e="text",width:l,height:c,className:u,animation:f="pulse",css:p,...m}){let h=(0,i.f)(),b=r.default.useMemo(()=>{let{fill:t,waveHighlight:r}=o(h);return{root:a.m`
+      display: block;
+      background-color: ${t};
+      height: 1.2em; /* Default for text */
+      position: relative;
+      overflow: hidden;
+      
+      ${"pulse"===f&&a.m`
+        animation: ${s} 1.5s ease-in-out 0.5s infinite;
+      `}
+
+      ${"wave"===f&&a.m`
+        &::after {
+          content: ' ';
+          display: block;
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          animation: ${d} 2s linear 0.5s infinite;
+          transform: translateX(-100%);
+          background: linear-gradient(
+            90deg,
+            transparent,
+            ${r},
+            transparent
+          );
+        }
+      `}
+
+      ${"text"===e&&a.m`
+        margin-top: 0;
+        margin-bottom: 0;
+        height: auto;
+        transform: scale(1, 0.60);
+        border-radius: ${(0,n.p)(h,"compact")}px;
+        transform-origin: 0 60%;
+        &:empty:before {
+          content: "\\00a0";
+        }
+      `}
+
+      ${"rectangular"===e&&a.m`
+        border-radius: ${(0,n.p)(h,"control")}px;
+      `}
+
+      ${"circular"===e&&a.m`
+        border-radius: 50%;
+      `}
+
+      ${"rounded"===e&&a.m`
+        border-radius: ${(0,n.p)(h,"control")}px;
+      `}
+
+      ${l&&a.m`width: ${"number"==typeof l?`${l}px`:l};`}
+      ${c&&a.m`height: ${"number"==typeof c?`${c}px`:c};`}
+    `}},[h,e,f,l,c]);return(0,t.s)("span",{className:u,css:[b.root,p],"aria-hidden":"true",...m})});e.s(["default",0,c],902852)},152425,e=>{"use strict";var t=e.i(857727),r=e.i(271645),a=e.i(884364),i=e.i(906504),n=e.i(825951),l=e.i(249459),o=e.i(903865),s=e.i(923371),d=e.i(792394),c=e.i(33234);let u="--paji-text-field-hover-border-state",f=r.default.forwardRef(({id:e,label:f,helperText:p,placeholder:m,type:h,multiline:b,rows:g,minRows:v,maxRows:y,startAdornment:x,endAdornment:$,value:w,onChange:k,disabled:S,readOnly:j,action:z,ariaLabel:C,error:O,fullWidth:T,variant:F="outlined",labelPlacement:M="top",borderRadius:R,controlHeight:A,controlSize:E,css:N,className:H,inputCss:L,containerCss:I,labelCss:B,allowAdornmentOverflow:X=!1,instantFocus:W=!1,inputProps:q,...G},P)=>{var U;let Q=(0,r.useId)(),D=e||Q,K=(0,i.f)(),_=!!f&&"floating"===M,V=!!f&&!_,Y=!!b&&(null!=v||null!=y),Z=r.default.useRef(null),J=(U=`${(0,n.p)(K,"control")}px`,void 0===R?U:"number"==typeof R?`${R}px`:R),ee=(0,s.Z)({controlHeight:A,controlSize:E}),et=(0,s.o)(K),er=null==w||""===w,ea=!!$,ei=K.palette.text.disabled||K.palette.action.disabled,en=r.default.useCallback(e=>{Z.current=e,"function"==typeof P?P(e):P&&(P.current=e)},[P]);r.default.useEffect(()=>{if(!Y)return;let e=Z.current;if(!e)return;e.style.height="auto";let t=window.getComputedStyle(e),r=parseFloat(t.lineHeight)||1.5*parseFloat(t.fontSize),a=parseFloat(t.paddingTop)+parseFloat(t.paddingBottom),i=(v||1)*r+a,n=null!=y?y*r+a:1/0,l=e.scrollHeight,o=Math.min(n,Math.max(i,l));e.style.height=`${o}px`,e.style.overflowY=l>n?"auto":"hidden"},[w,Y,v,y]);let el=r.default.useMemo(()=>({wrapper:a.m`
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        width: ${T?"100%":"auto"};
+        font-family: ${K.typography.fontFamily};
+      `,inputContainer:a.m`
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+        background: ${et};
+        border-radius: ${J};
+        ${b?`min-height: ${ee};`:`height: ${ee};`}
+        padding-left: 12px;
+        padding-right: ${12*!!ea}px;
+        overflow: ${_||X?"visible":"hidden"};
+        /* instantFocus=true 時抑制 transition，讓 mount 即聚焦（autoFocus）的場景 focus ring 立即出現 */
+        transition: ${W?"none":"box-shadow 0.2s"};
+        width: 100%;
+        box-sizing: border-box;
+        /* idle 邊框色經 --paji-field-border-color 開放場景著色（見 styles/fieldTone.js）；
+           未宣告時 fallback 與導入前逐位元相同。error 態不受此變數影響，見下方 error 分支。
+           最外層先讀 hover 狀態變數（見下方 &:hover 規則），非 hover 時它未宣告、直接落到 idle 值。 */
+        border: 1px solid ${_?"transparent":`var(${u}, var(${c.U}, ${"outlined"===F?"rgba(0, 0, 0, 0.23)":"transparent"}))`};
+        position: relative;
+
+        &:focus-within {
+          box-shadow: ${_?"none":`0 0 0 2px var(${c.S}, ${K.palette.primary.main})`};
+          border-color: ${_?"transparent":`var(${c.O}, ${K.palette.primary.main})`};
+        }
+
+        ${!_&&a.m`
+          /* hover 邊框色經 --paji-field-hover-border-color 開放場景著色（見 styles/fieldTone.js）。
+             hover 只切換狀態變數、不直接宣告 border-color：直接宣告的 &:hover 特異度會高過呼叫端
+             containerCss 的邊框覆寫（含它自己的 &:hover），滑鼠一移入就把 caller 的外框色打回預設
+             （Gallery 與 splitly 加入分帳單同款的灰底無框示範實測會冒出預設灰框）。改成變數後：
+             - 未宣告 hover 色：狀態變數的值是無 fallback 的 var()，計算為無效值，上面 idle 那行
+               落回原本的運算式，逐位元不變
+             - 呼叫端覆寫 border／border-color：直接蓋掉 idle 那行，狀態變數不再被讀，hover 維持 caller 的色
+             - error：error 分支整條 border 簡寫蓋掉 idle 那行，同理不受影響
+             - focus：&:focus-within 直接宣告 border-color，勝過 idle 簡寫，聚焦邊框照舊 */
+          &:hover:not([data-disabled]) {
+            ${u}: var(${c.X});
+          }
+        `}
+
+        &:hover:not([data-disabled]) fieldset {
+          /* hover 邊框色經 --paji-field-hover-border-color 開放場景著色（見 styles/fieldTone.js）；
+             未宣告時 fallback 與導入前逐位元相同。 */
+          border-color: var(${c.X}, ${K.palette.text.primary});
+        }
+
+        &:focus-within fieldset {
+          border-color: ${K.palette.primary.main};
+          border-width: 2px;
+        }
+
+        &[data-empty] [data-text-field-adornment] {
+          color: ${ei};
+        }
+
+        ${O&&a.m`
+          border: 1px solid ${_?"transparent":K.palette.error.main};
+        `}
+
+        ${S&&a.m`
+          opacity: ${K.palette.action.disabledOpacity};
+          pointer-events: none;
+        `}
+      `,input:a.m`
+        flex: 1;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        min-width: 0;
+        border: none;
+        background: transparent;
+        padding: 0 12px 0 0;
+        outline: none;
+        /* 前景色／caret 經 --paji-field-foreground 開放場景著色（見 styles/fieldTone.js）；
+           未宣告時 fallback 與導入前逐位元相同。 */
+        color: var(${c.a}, ${K.palette.onSurface.dark});
+        caret-color: var(${c.a}, ${K.palette.onSurface.dark});
+        font-family: inherit;
+        font-size: 1rem; // Standard size
+
+        &::placeholder {
+           /* placeholder 色經 --paji-field-placeholder-color 開放場景著色；
+              未宣告時 fallback 與導入前逐位元相同。 */
+           color: var(${c.k}, ${ei});
+           opacity: 1;
+        }
+
+        /* iOS Safari date/datetime-local input visibility fix */
+        &::-webkit-date-and-time-value {
+          text-align: left;
+          color: ${K.palette.onSurface.dark};
+        }
+
+        &::-webkit-datetime-edit {
+          color: ${K.palette.onSurface.dark};
+        }
+
+        &::-webkit-datetime-edit-fields-wrapper {
+          color: ${K.palette.onSurface.dark};
+        }
+      `,textarea:a.m`
+        flex: 1;
+        width: 100%;
+        min-height: calc(${ee} - 2px);
+        min-width: 0;
+        border: none;
+        background: transparent;
+        padding: 8px 12px 8px 0;
+        outline: none;
+        /* 前景色／caret 經 --paji-field-foreground 開放場景著色（見 styles/fieldTone.js）；
+           未宣告時 fallback 與導入前逐位元相同。 */
+        color: var(${c.a}, ${K.palette.onSurface.dark});
+        caret-color: var(${c.a}, ${K.palette.onSurface.dark});
+        font-family: inherit;
+        font-size: 1rem;
+        resize: ${Y?"none":"vertical"};
+
+         &::placeholder {
+           /* placeholder 色經 --paji-field-placeholder-color 開放場景著色；
+              未宣告時 fallback 與導入前逐位元相同。 */
+           color: var(${c.k}, ${ei});
+           opacity: 1;
+        }
+      `,adornment:a.m`
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: ${K.palette.action.active};
+      `,label:(0,d.C)(K),floatingFieldset:a.m`
+        position: absolute;
+        top: -5px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: 0;
+        padding: 0 8px;
+        border: 1px solid ${O?K.palette.error.main:"rgba(0, 0, 0, 0.23)"};
+        border-radius: ${J};
+        pointer-events: none;
+        transition: border-color 0.2s;
+        min-width: 0;
+        box-sizing: border-box;
+      `,floatingLegend:a.m`
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1;
+        color: ${K.palette.text.secondary};
+        padding: 0 4px;
+        display: block;
+        width: auto;
+        max-width: 100%;
+        visibility: hidden;
+        & > span {
+          display: inline-block;
+          visibility: visible;
+        }
+      `,inputContent:a.m`
+        display: flex;
+        align-items: stretch;
+        flex: 1;
+        min-width: 0;
+        position: relative;
+        z-index: 1;
+      `,floatingAdornment:a.m`
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: ${K.palette.action.active};
+        position: relative;
+        z-index: 1;
+      `,floatingLegendLabel:a.m`
+        white-space: nowrap;
+      `,helperText:a.m`
+        font-size: ${s.T};
+        color: ${O?(0,o.f)(K):K.palette.text.secondary};
+        margin-left: ${s.p};
+        margin-top: ${s.f};
+      `}),[K,O,T,S,F,Y,_,b,J,ee,et,ea,ei,W,X]),eo=b?"textarea":"input",es=b?g??v??4:void 0,{"aria-describedby":ed,"aria-invalid":ec,...eu}=G,{"aria-describedby":ef,"aria-invalid":ep,...em}=q||{},eh=p?`${D}-helper-text`:void 0,eb=(0,l.V)(ef??ed,eh),eg=(0,l.N)(O,ep??ec),ev=r.default.useMemo(()=>{let e=b?el.textarea:el.input;return L?[e,L]:e},[b,el.input,el.textarea,L]),ey=(0,t.s)(eo,{ref:b?en:P,id:D,css:ev,disabled:S,readOnly:j,placeholder:m,type:h,value:w,onChange:e=>{S||j||k(e.target.value)},rows:es,"aria-label":C||(_?f:void 0),"aria-describedby":eb,"aria-invalid":eg,...eu,...em}),ex=r.default.useMemo(()=>I?[el.inputContainer,I]:el.inputContainer,[el.inputContainer,I]),e$=(0,t.j)("div",{css:ex,"data-text-field-container":"","data-disabled":S?"":void 0,"data-empty":er?"":void 0,"data-variant":F,children:[x&&(0,t.s)("div",{css:_?el.floatingAdornment:el.adornment,"data-text-field-adornment":!0,children:x}),(0,t.s)("div",{css:el.inputContent,children:ey}),$&&(0,t.s)("div",{css:_?el.floatingAdornment:el.adornment,"data-text-field-adornment":!0,children:$}),z&&(0,t.s)("div",{css:a.m`display: flex; align-items: stretch;`,children:z}),_&&(0,t.s)("fieldset",{css:el.floatingFieldset,"aria-hidden":"true",children:(0,t.s)("legend",{css:el.floatingLegend,children:(0,t.s)("span",{css:el.floatingLegendLabel,children:f})})})]});return f||p?(0,t.j)("div",{css:[el.wrapper,N],className:H,"data-text-field-root":"",...V?{[d.B]:!0}:{},children:[V&&(0,t.s)("label",{htmlFor:D,css:B?[el.label,B]:el.label,children:f}),e$,p&&(0,t.s)("span",{id:eh,css:el.helperText,children:p})]}):(0,t.s)("div",{css:N?[el.wrapper,N]:el.wrapper,className:H,"data-text-field-root":"",children:e$})});f.displayName="TextField",e.s(["f",0,f])},514347,e=>{"use strict";var t=e.i(857727),r=e.i(271645),a=e.i(906504),i=e.i(132117),n=e.i(884364);Object.freeze({textPrimary:"text.primary",textSecondary:"text.secondary",textDisabled:"text.disabled"});let l=/^[a-z-]+\(/i,o={h1:"h1",h2:"h2",h3:"h3",h4:"h4",h5:"h5",h6:"h6",subtitle1:"h6",subtitle2:"h6",body1:"p",body2:"p",caption:"span",overline:"span",inherit:"span"},s=r.default.forwardRef(function({children:e,variant:s,component:d,purpose:c,color:u,align:f,noWrap:p=!1,gutterBottom:m=!1,paragraph:h=!1,display:b,fontWeight:g,fontSize:v,css:y,className:x,...$},w){let k=(0,a.f)(),S=c?(0,i.H)(k,c):void 0,j=d||(h?"p":null!=s?o[s]||"span":S?i.n[c]||"p":o.body1),z=r.default.useMemo(()=>(function(e,{variant:t,purpose:r,color:a,align:o,display:s,fontWeight:d,fontSize:c,gutterBottom:u=!1,paragraph:f=!1,noWrap:p=!1}={}){var m,h,b;let g=r?(0,i.H)(e,r):void 0,v=null!=t?t:g?void 0:"body1",y=v&&e.typography[v]||{},x=y.fontFamily||e.typography.fontFamily,$=function(e,t){if(!e||"inherit"===e)return"inherit";if("string"!=typeof e)return e;let r=function(e,t){let r=e.indexOf(".");if(-1===r)return;let a=e.slice(0,r),i=e.slice(r+1),n=t?.[a]?.[i];return"string"==typeof n?n:void 0}(e,t);if(void 0!==r)return r;let a=t?.[e]?.main;return"string"==typeof a?a:("currentColor"===e||e.startsWith("#")||l.test(e)||/^[a-z]+$/.test(e),e)}(null!=a?a:g?.color,e.palette),w=(m=d,h=y,b=g,null!=m?"bold"===m?700:"medium"===m?500:"light"===m?300:m:null!=h.fontWeight?h.fontWeight:b?.fontWeight),k=null!=c?c:y.fontSize??g?.fontSize,S=y.lineHeight??g?.lineHeight;return(0,n.m)("margin:0;font-family:",x,";",null!=w?`font-weight: ${w};`:""," ",k?`font-size: ${k};`:""," ",S?`line-height: ${S};`:""," ",y.letterSpacing?`letter-spacing: ${y.letterSpacing};`:""," ",y.textTransform?`text-transform: ${y.textTransform};`:""," ","inherit"!==$?`color: ${$};`:""," ",o?`text-align: ${o};`:""," ",s?`display: ${s};`:""," ",u?"margin-bottom: 0.35em;":""," ",f?"margin-bottom: 16px;":""," ",p?`
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    `:"")})(k,{variant:s,purpose:c,color:u,align:f,display:b,fontWeight:g,fontSize:v,gutterBottom:m,paragraph:h,noWrap:p}),[s,c,u,f,b,m,h,p,g,v,k]);return(0,t.s)(j,{ref:w,css:[z,y],className:x,...$,children:e})}),d=r.default.memo(s);e.s(["f",0,d],514347)},552194,e=>{"use strict";var t=e.i(271645),r=e.i(561534);function a(e){return null==e?"":String(e).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}var i=e.i(655894),n=e.i(268244);let l=(e,t=[])=>{let r=String(e??""),i="",n=0;return t.forEach(e=>{let t=e[1]+1;i+=[a(r.substring(n,e[0])),"<b>",a(r.substring(e[0],t)),"</b>"].join(""),n=t}),i+=a(r.substring(n))};e.s(["f",0,function({items:e=[],initialQuery:a="",fuseOptions:o={},fuseInstance:s=null,highlightKeys:d=[],debounceTime:c=20,disableGlobalShortcut:u=!1}={}){let f=a??"",[p,m]=t.default.useState(f),h=t.default.useRef(p);h.current=p,t.default.useEffect(()=>{m(e=>e===f?e:f)},[f]);let[b]=function(e,r=300){let[a,i]=t.default.useState(e),n=t.default.useRef(),l=()=>{n.current&&(clearTimeout(n.current),n.current=void 0)};return t.default.useEffect(()=>(l(),n.current=setTimeout(()=>{i(e),n.current=void 0},r),l),[e,r]),[a,l]}(p,c),g=t.default.useMemo(()=>Array.isArray(e)?e:[],[e]),v=d.length>0,y=t.default.useMemo(()=>{let e={...o};return v&&void 0===e.includeMatches&&(e.includeMatches=!0),e},[o,v]),x=!!y.includeMatches,$=t.default.useMemo(()=>s||new r.f(g,y),[s,g,y]),w=t.default.useMemo(()=>{let e,t;if(!b)return g;let r=$.search(b);return v?(e=r,t=d,e.map(({item:e,matches:r=[]})=>{let a=r.filter(e=>t.includes(e.key));return 0===a.length?e:a.reduce((e,t)=>({...e,[t.key]:l(t.value,t.indices)}),{...e})})):x?r:r.map(e=>e.item)},[b,$,d,x,g,v]),k=t.default.useCallback(e=>{m(e)},[]);return{SearchField:t.default.useMemo(()=>{let e=t.default.forwardRef(({onQueryChange:e,...r},a)=>{let l,o=t.default.useRef(null);t.default.useImperativeHandle(a,()=>o.current);try{l=(0,n.Q)().registerLocalSearch}catch(e){}t.default.useEffect(()=>{if(l&&!u)return l(()=>{o.current?.focus()})},[l,u]);let s=t.default.useCallback(t=>{k(t),e&&e(t)},[e,k]);return t.default.createElement(i.f,{ref:o,query:h.current,onQueryChange:s,...r})});return e.displayName="UseSearchFieldSearchField",e},[k,u]),query:p,setQuery:k,results:w}}],552194)}]);

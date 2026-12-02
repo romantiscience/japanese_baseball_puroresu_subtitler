@@ -35,7 +35,7 @@ def _bool(value: str) -> bool:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="jss",
-        description="Japan Sports Subtitler — Japanese sports video to timed English subtitles.",
+        description="Chinese/Japanese Sports English Subtitler — sport video in Japanese or Chinese to timed English subtitles.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -178,7 +178,7 @@ def cmd_gui(args: argparse.Namespace) -> int:
 
 
 def cmd_doctor(_args: argparse.Namespace) -> int:
-    print("Japan Sports Subtitler — environment check\n")
+    print("Chinese/Japanese Sports English Subtitler — environment check\n")
     ok = True
     checks: list[tuple[str, bool, str]] = []
 

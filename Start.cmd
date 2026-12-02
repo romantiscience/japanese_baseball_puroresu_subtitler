@@ -1,10 +1,10 @@
 @echo off
 setlocal EnableExtensions
 cd /d "%~dp0"
-title Japan Sports Subtitler
+title Chinese/Japanese Sports English Subtitler
 
 echo.
-echo  Japan Sports Subtitler
+echo  Chinese/Japanese Sports English Subtitler
 echo  ---------------------
 echo.
 

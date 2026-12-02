@@ -1,0 +1,263 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,70359,e=>{"use strict";var t=e.i(857727),r=e.i(271645),n=e.i(745009),a=e.i(760620),l=e.i(794349),i=e.i(676477),o=e.i(500977),u=e.i(400231),d=e.i(226292),s=e.i(362372),c=e.i(290219),f=e.i(757666),p=e.i(930780),m=e.i(367805);let b=r.createContext(void 0);function g(){let e=r.useContext(b);if(void 0===e)throw Error((0,m.f)(43));return e}var h=e.i(62094),v=e.i(190037),y=e.i(897449);let x={inputValue:()=>null,value:()=>null,...y.s};var $=e.i(269095);let k=new Map;function w(e,t){let r=JSON.stringify({locale:e,options:t}),n=k.get(r);if(n)return n;let a=new Intl.NumberFormat(e,t);return k.set(r,a),a}function C(e,t,r){return null==e?"":w(t,r).format(e)}function E(e,t,r){return C(e,t,{...r,maximumFractionDigits:20})}let R={零:"0",〇:"0",一:"1",二:"2",三:"3",四:"4",五:"5",六:"6",七:"7",八:"8",九:"9"},T=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"],O=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"],S=["０","１","２","３","４","５","６","７","８","９"],j=["%","٪","％","﹪"],M=["‰","؉"],D=["−","－","‒","–","—","﹣"],F=["＋","﹢"],P=RegExp(`[${T.join("")}]`,"g"),A=RegExp(`[${O.join("")}]`,"g"),N=RegExp(`[${S.join("")}]`,"g"),I=RegExp("[零〇一二三四五六七八九]","g"),B=RegExp(`[${j.join("")}]`),z=RegExp(`[${M.join("")}]`),U=/[٠١٢٣٤٥٦٧٨٩]/,V=/[۰۱۲۳۴۵۶۷۸۹]/,L=/[零〇一二三四五六七八九]/,W=RegExp(`[${S.join("")}]`),K=[".",",","．","，","٫","٬"],H=/\p{Zs}/u,_=["+",...F],q=["-",...D],G=e=>e.replace(/[-\\\]^]/g,e=>`\\${e}`),X=e=>`[${e.map(G).join("")}]`,Y=X(["-"].concat(D)),Z=X(["+"].concat(F)),J=RegExp(Y,"gu"),Q=RegExp(Z,"gu"),ee=new RegExp(Y),et=new RegExp(Z);function er(e,t){let r=w(e,t).formatToParts(11111.1),n={};return r.forEach(e=>{n[e.type]=e.value}),w(e).formatToParts(.1).forEach(e=>{"decimal"===e.type&&(n[e.type]=e.value)}),n}function en(e,t,r){if(null==e)return null;let n=String(e).replace(/\p{Cf}/gu,"").trim();n=n.replace(J,"-").replace(Q,"+");let a=!1,l=n.match(/([+-])\s*$/);l&&("-"===l[1]&&(a=!0),n=n.replace(/([+-])\s*$/,""));let i=n.match(/^\s*([+-])/);i&&("-"===i[1]&&(a=!0),n=n.replace(/^\s*[+-]/,""));let o=t;void 0===o&&(U.test(n)||V.test(n)?o="ar":L.test(n)&&(o="zh"));let{group:u,decimal:d,currency:s}=er(o,r),c=w(o,r).formatToParts(1).filter(e=>"unit"===e.type).map(e=>e.value.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")),f=c.length?RegExp(c.join("|"),"g"):null,p=null;if(u){let e=/\p{Zs}/u.test(u),t="'"===u||"’"===u;p=e?/\p{Zs}/gu:t?/['’]/g:RegExp(u.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"g")}let m=[{regex:u?p:null,replacement:""},{regex:d?RegExp(d.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"g"):null,replacement:"."},{regex:/．/g,replacement:"."},{regex:/，/g,replacement:""},{regex:/٫/g,replacement:"."},{regex:/٬/g,replacement:""},{regex:s?RegExp(s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"g"):null,replacement:""},{regex:f,replacement:""},{regex:P,replacement:e=>String(T.indexOf(e))},{regex:A,replacement:e=>String(O.indexOf(e))},{regex:N,replacement:e=>String(S.indexOf(e))},{regex:I,replacement:e=>R[e]}].reduce((e,{regex:t,replacement:r})=>t?e.replace(t,r):e,n),b=m.lastIndexOf(".");if(-1!==b&&(m=`${m.slice(0,b).replace(/\./g,"")}.${m.slice(b+1).replace(/\./g,"")}`),/^[-+]?Infinity$/i.test(n)||/[∞]/.test(n))return null;let g=parseFloat((a?"-":"")+m),h=r?.style,v="unit"===h&&r?.unit==="percent",y=B.test(e)||"percent"===h;return(z.test(e)?g/=1e3:!v&&y&&(g/=100),Number.isNaN(g))?null:g}var ea=e.i(424495);function el(e,t){let r,n,{maximumFractionDigits:a}=(r=w("en-US").resolvedOptions(),n=t?.minimumFractionDigits??r.minimumFractionDigits??0,{maximumFractionDigits:Math.max(t?.maximumFractionDigits??r.maximumFractionDigits??20,n),minimumFractionDigits:n});if(!Number.isFinite(e))return e;let l=Math.min(Math.max(a,0),20);return Number(e.toFixed(l))}var ei=e.i(931888),eo=e.i(718148),eu=e.i(965917),eu=eu,ed=eu,es=e.i(933206),ec=e.i(202548),ef=e.i(843476);let ep=r.forwardRef(function(e,t){let{id:n,min:m,max:g,smallStep:y=.1,step:k=1,largeStep:w=10,required:E=!1,disabled:R=!1,readOnly:T=!1,form:O,name:S,defaultValue:D,value:F,onValueChange:P,onValueCommitted:A,allowWheelScrub:N=!1,snapOnStep:I=!1,allowOutOfRange:B=!1,format:z,locale:U,render:V,className:L,inputRef:W,style:G,...X}=e,{setDirty:Y,validityData:Z,disabled:J,setFilled:Q,invalid:ee,name:et,state:en,validation:ep,shouldValidateOnChange:eb}=(0,h.f)(),eg=J||R,eh=et??S,ev="any"===k?1:k,[ey,ex]=r.useState(!1),e$=m??Number.MIN_SAFE_INTEGER,ek=g??Number.MAX_SAFE_INTEGER,ew=m??0,eC=z?.style,eE=r.useRef(null),eR=(0,d.A)(W,ep.inputRef),eT=(0,v.f)({id:n}),[eO,eS]=(0,l.f)({controlled:F,default:D,name:"NumberField",state:"value"}),ej=eO??null,eM=(0,u.f)(ej);(0,o.f)(()=>{Q(null!==ej)},[Q,ej]);let eD=function(){let[,e]=r.useState({});return r.useCallback(()=>{e({})},[])}(),eF=(0,u.f)(z),eP=r.useRef(!1),eA=(0,i.f)((e,t)=>{eP.current=!1,A?.(e,t)}),eN=r.useRef(!0),eI=r.useRef(null),[eB,ez]=r.useState(()=>void 0!==F?em(ej,U,z):C(ej,U,z)),[eU,eV]=r.useState("numeric"),eL=(0,i.f)(()=>{let{decimal:e,group:t,currency:r,literal:n}=er(U,z),a=new Set;K.forEach(e=>a.add(e)),e&&a.add(e),t&&(a.add(t),H.test(t)&&a.add(" "));let l="percent"===eC||"unit"===eC&&z?.unit==="percent",i="percent"===eC||"unit"===eC&&z?.unit==="permille";return l&&j.forEach(e=>a.add(e)),i&&M.forEach(e=>a.add(e)),"currency"===eC&&r&&a.add(r),n&&(Array.from(n).forEach(e=>a.add(e)),H.test(n)&&a.add(" ")),_.forEach(e=>a.add(e)),e$<0&&q.forEach(e=>a.add(e)),a}),eW=(0,i.f)(e=>e?.altKey?y:e?.shiftKey?w:ev),eK=(0,i.f)((e,t)=>{let r=t.event,n=t.direction,a=t.reason,l=!B||a!==eo.f.inputChange&&a!==eu.inputBlur&&a!==ed.inputPaste&&a!==es.f.inputClear&&a!==ec.f.none,i=function(e,{step:t,minWithDefault:r,maxWithDefault:n,minWithZeroDefault:a,format:l,snapOnStep:i,small:o,clamp:u}){if(null===e)return e;let d=u?(0,ea.f)(e,r,n):e;if(null!=t&&i){if(0===t)return el(d,l);let e=a;return o||r===Number.MIN_SAFE_INTEGER||(e=r),el(function(e,t,r,n="directional"){if(0===r)return e;let a=Math.abs(r),l=Math.sign(r),i=(e-t+1e-10*a*l)/("nearest"===n?r:a);return t+("nearest"===n?Math.round(i):l>0?Math.floor(i):Math.ceil(i))*("nearest"===n?r:a)}(d,e,t,o?"nearest":"directional"),l)}return el(d,l)}(e,{step:n?eW(r)*n:void 0,format:eF.current,minWithDefault:e$,maxWithDefault:ek,minWithZeroDefault:ew,snapOnStep:I,small:r?.altKey??!1,clamp:l}),o=t.reason===eo.f.inputChange||t.reason===es.f.inputClear||t.reason===eu.inputBlur||t.reason===ed.inputPaste||t.reason===ec.f.none,u=i!==ej||o&&(e!==ej||!1===eN.current);if(u){if(eI.current=i,P?.(i,t),t.isCanceled)return u;eS(i),Y(i!==Z.initialValue),eP.current=!0}return eN.current&&ez(C(i,U,z)),eD(),u}),eH=(0,i.f)((e,{direction:t,currentValue:r,event:n,reason:a})=>{let l=null==r?eM.current:r;return eK("number"==typeof l?l+e*t:Math.max(0,m??0),(0,ei.j)(a,n,void 0,{direction:t}))});(0,o.f)(function(){if(!eN.current)return;let e=void 0!==F?em(ej,U,z):C(ej,U,z);e!==eB&&ez(e)}),(0,o.f)(function(){if(!f.I)return;let e="text";e$>=0&&(e="decimal"),eV(e)},[e$,eC]),r.useEffect(function(){let e=eE.current;if(!eg&&!T&&N&&e)return(0,a.f)(e,"wheel",function(e){e.ctrlKey||(0,p.T)((0,c.f)(eE.current))!==eE.current||(e.preventDefault(),eH(eW(e)??1,{direction:e.deltaY>0?-1:1,event:e,reason:"wheel"}))})},[N,eH,eg,T,w,ev,eW]);let e_=r.useMemo(()=>({...en,disabled:eg,readOnly:T,required:E,value:ej,inputValue:eB,scrubbing:ey}),[en,eg,T,E,ej,eB,ey]),eq=r.useMemo(()=>({inputRef:eE,inputValue:eB,value:ej,minWithDefault:e$,maxWithDefault:ek,disabled:eg,readOnly:T,id:eT,setValue:eK,incrementValue:eH,getStepAmount:eW,allowInputSyncRef:eN,formatOptionsRef:eF,valueRef:eM,lastChangedValueRef:eI,hasPendingCommitRef:eP,name:eh,required:E,invalid:ee,inputMode:eU,getAllowedNonNumericKeys:eL,min:m,max:g,setInputValue:ez,locale:U,isScrubbing:ey,setIsScrubbing:ex,state:e_,onValueCommitted:eA}),[eE,eB,ej,e$,ek,eg,T,eT,eK,eH,eW,eF,eM,eh,E,ee,eU,eL,m,g,ez,U,ey,e_,eA]),eG=(0,$.f)("div",e,{ref:t,state:e_,props:X,stateAttributesMapping:x});return(0,ef.jsxs)(b.Provider,{value:eq,children:[eG,(0,ef.jsx)("input",{...ep.getInputValidationProps({onFocus(){eE.current?.focus()},onChange(e){if(e.nativeEvent.defaultPrevented)return;let t=e.currentTarget.valueAsNumber,r=Number.isNaN(t)?null:t,n=(0,ei.j)(ec.f.none,e.nativeEvent);Y(r!==Z.initialValue),eK(r,n),eb()&&ep.commit(r)}}),ref:eR,type:"number",form:O,name:eh,value:ej??"",min:m,max:g,step:k,disabled:eg,required:E,"aria-hidden":!0,tabIndex:-1,style:eh?s.L:s.p,suppressHydrationWarning:!0})]})});function em(e,t,r){return r?.maximumFractionDigits!=null||r?.minimumFractionDigits!=null?C(e,t,r):E(e,t,r)}let eb=r.forwardRef(function(e,t){let{render:r,className:n,style:a,...l}=e,{state:i}=g();return(0,$.f)("div",e,{ref:t,state:i,props:[{role:"group"},l],stateAttributesMapping:x})});var eg=e.i(853402),eh=e.i(566745),ev=e.i(630628),ey=e.i(294365),ex=eh;class e$ extends ex.U{static create(){return new e$}start(e,t){this.clear(),this.currentId=setInterval(()=>{t()},e)}clear=()=>{0!==this.currentId&&(clearInterval(this.currentId),this.currentId=0)}}var ek=e.i(333848);function ew(e){return"touch"===e||"pen"===e}var eC=eu,eE=eu;function eR(e){let{allowInputSyncRef:t,disabled:n,formatOptionsRef:l,getStepAmount:o,id:u,incrementValue:d,inputRef:s,inputValue:c,isIncrement:f,locale:p,readOnly:m,setValue:b,valueRef:g,lastChangedValueRef:h,onValueCommitted:v}=e,y=f?eE.incrementPress:eC.decrementPress;function x(e){t.current=!0;let r=en(c,p,l.current);null!==r&&(g.current=r,b(r,(0,ei.j)(y,e,void 0,{direction:f?1:-1})))}let{pointerHandlers:$,shouldSkipClick:k}=function(e){let t,{disabled:n,readOnly:l=!1,tick:o,onStop:u,tickDelay:d=60,startDelay:s=400,scrollDistance:c=8,elementRef:f}=e,p=(0,eh.e)(),m=(t=(0,ev.f)(e$.create).current,(0,ey.f)(t.disposeEffect),t),b=(0,eh.e)(),g=r.useRef(!1),h=r.useRef(0),v=r.useRef({x:0,y:0}),y=r.useRef(!1),x=r.useRef(!1),$=r.useRef(""),k=r.useRef(()=>{}),w=(0,i.f)(()=>{b.clear(),p.clear(),m.clear(),k.current(),h.current=0}),C=(0,i.f)(e=>{w();let t=f.current;if(!t)return;let r=(0,ek.f)(t);(k.current=(0,a.f)(r,"contextmenu",function(e){e.preventDefault()}),(0,a.f)(r,"pointerup",e=>{g.current=!1,w(),u?.(e)},{once:!0}),o(e))?p.start(s,()=>{m.start(d,()=>{o(e)||w()})}):w()});r.useEffect(()=>()=>w(),[w]);let E=(0,i.f)(e=>!!e.defaultPrevented||(ew($.current)?x.current:0!==e.detail));return{pointerHandlers:{onTouchStart(){y.current=!0},onTouchEnd(){y.current=!1},onPointerDown(e){let t=!e.button||0===e.button;e.defaultPrevented||!t||n||l||($.current=e.pointerType,x.current=!1,g.current=!0,v.current={x:e.clientX,y:e.clientY},ew(e.pointerType)?b.start(50,()=>{let t=h.current;h.current=0,g.current&&t<3?(C(e.nativeEvent),x.current=!0):(x.current=!1,w())}):(e.preventDefault(),C(e.nativeEvent)))},onPointerUp(e){ew(e.pointerType)&&(g.current=!1)},onPointerMove(e){if(n||l||!ew(e.pointerType)||!g.current)return;null!=h.current&&(h.current+=1);let{x:t,y:r}=v.current;(t-e.clientX)**2+(r-e.clientY)**2>c**2&&w()},onMouseEnter(e){e.defaultPrevented||n||l||!g.current||y.current||ew($.current)||C(e.nativeEvent)},onMouseLeave(){y.current||w()},onMouseUp(){y.current||w()}},shouldSkipClick:E}}({disabled:n||m,elementRef:s,tickDelay:60,startDelay:400,scrollDistance:8,tick:e=>d(o(e)??1,{direction:f?1:-1,event:e,reason:y}),onStop(e){v(h.current??g.current,(0,ei.U)(y,e))}});return{disabled:n,"aria-readonly":m||void 0,"aria-label":f?"Increase":"Decrease","aria-controls":u,tabIndex:-1,style:{WebkitUserSelect:"none",userSelect:"none"},...$,onClick(e){let t=n||m;if(e.defaultPrevented||t||k(e))return;x(e.nativeEvent);let r=o(e)??1,a=g.current;d(r,{direction:f?1:-1,event:e.nativeEvent,reason:y});let l=h.current??g.current;l!==a&&v(l,(0,ei.U)(y,e.nativeEvent))},onPointerDown(e){let t=!e.button||0===e.button;if(!e.defaultPrevented&&!m&&t&&!n){var r;x(e.nativeEvent),"touch"!==(r=e.pointerType)&&"pen"!==r&&s.current?.focus(),$.onPointerDown(e)}}}}let eT=r.forwardRef(function(e,t){let{render:n,className:a,disabled:l=!1,nativeButton:i=!0,style:o,...u}=e,{allowInputSyncRef:d,disabled:s,formatOptionsRef:c,getStepAmount:f,id:p,incrementValue:m,inputRef:b,inputValue:h,locale:v,maxWithDefault:y,readOnly:k,setValue:w,state:C,value:E,valueRef:R,lastChangedValueRef:T,onValueCommitted:O}=g(),S=l||s||null!=E&&E>=y,j=eR({isIncrement:!0,inputRef:b,inputValue:h,disabled:S,readOnly:k,id:p,setValue:w,getStepAmount:f,incrementValue:m,allowInputSyncRef:d,formatOptionsRef:c,valueRef:R,locale:v,lastChangedValueRef:T,onValueCommitted:O}),{getButtonProps:M,buttonRef:D}=(0,eg.f)({disabled:S,native:i,focusableWhenDisabled:!0}),F=r.useMemo(()=>({...C,disabled:S}),[C,S]);return(0,$.f)("button",e,{ref:[t,D],state:F,props:[j,u,M],stateAttributesMapping:x})}),eO=r.forwardRef(function(e,t){let{render:n,className:a,disabled:l=!1,nativeButton:i=!0,style:o,...u}=e,{allowInputSyncRef:d,disabled:s,formatOptionsRef:c,getStepAmount:f,id:p,incrementValue:m,inputRef:b,inputValue:h,minWithDefault:v,readOnly:y,setValue:k,state:w,value:C,valueRef:E,locale:R,lastChangedValueRef:T,onValueCommitted:O}=g(),S=l||s||null!=C&&C<=v,j=eR({isIncrement:!1,inputRef:b,inputValue:h,disabled:S,readOnly:y,id:p,setValue:k,getStepAmount:f,incrementValue:m,allowInputSyncRef:d,formatOptionsRef:c,valueRef:E,locale:R,lastChangedValueRef:T,onValueCommitted:O}),{getButtonProps:M,buttonRef:D}=(0,eg.f)({disabled:S,native:i,focusableWhenDisabled:!0}),F=r.useMemo(()=>({...w,disabled:S}),[w,S]);return(0,$.f)("button",e,{ref:[t,D],state:F,props:[j,u,M],stateAttributesMapping:x})});var eS=e.i(282033),ej=e.i(711587),eM=e.i(213709),eD=e.i(721643),eF=e.i(473577),eu=eu,eP=eu,ed=eu;let eA={...y.s,...x},eN=new Set(["Backspace","Delete","ArrowLeft","ArrowRight","Tab","Enter","Escape"]),eI=r.forwardRef(function(e,t){let{render:n,className:a,style:l,...i}=e,{allowInputSyncRef:o,disabled:u,formatOptionsRef:d,getAllowedNonNumericKeys:s,getStepAmount:c,id:f,incrementValue:p,inputMode:m,inputValue:b,max:v,min:y,name:x,readOnly:k,required:w,setValue:R,state:T,setInputValue:O,locale:S,inputRef:j,value:M,onValueCommitted:D,lastChangedValueRef:F,hasPendingCommitRef:P,valueRef:A}=g(),{clearErrors:N}=(0,eM.f)(),{validationMode:I,setTouched:B,setFocused:z,invalid:K,shouldValidateOnChange:H,validation:_}=(0,h.f)(),{labelId:q}=(0,eD.f)(),G=r.useRef(!1),X=r.useRef(!1);return(0,ej.f)(j,{id:f,value:M}),(0,eF.f)(M,e=>{let t=H();if(N(x),t&&_.commit(M),e!==M&&!t){if(X.current){X.current=!1;return}_.commit(M,!0)}}),(0,$.f)("input",e,{ref:[t,j],state:T,props:[{id:f,required:w,disabled:u,readOnly:k,inputMode:m,value:b,type:"text",autoComplete:"off",autoCorrect:"off",spellCheck:"false","aria-roledescription":"Number field","aria-invalid":K||void 0,"aria-labelledby":q,suppressHydrationWarning:!0,onFocus(e){if(e.defaultPrevented||k||u||(z(!0),G.current))return;G.current=!0;let t=e.currentTarget,r=t.value.length;t.setSelectionRange(r,r)},onBlur(e){if(e.defaultPrevented||k||u)return;B(!0),z(!1);let t=!o.current,r=P.current;if(o.current=!0,""===b.trim()){R(null,(0,ei.j)(es.f.inputClear,e.nativeEvent)),"onBlur"===I&&_.commit(null),D(null,(0,ei.U)(es.f.inputClear,e.nativeEvent));return}let n=d.current,a=en(b,S,n);if(null===a)return;let l=n?.maximumFractionDigits!=null||n?.minimumFractionDigits!=null,i=n?.maximumFractionDigits,s=l&&"number"==typeof i?Number(a.toFixed(i)):a,c=(0,ei.U)(eu.inputBlur,e.nativeEvent),f=M!==s;"onBlur"===I&&_.commit(s),f&&(X.current=!0,R(s,(0,ei.j)(eu.inputBlur,e.nativeEvent))),(t||f||r)&&D(s,c);let p=C(s,S,n);(l||a!==M||b!==E(a,S,n))&&b!==p&&O(p)},onChange(e){if(e.nativeEvent.defaultPrevented)return;o.current=!1;let t=e.currentTarget.value;if(""===t.trim()){O(t),R(null,(0,ei.j)(es.f.inputClear,e.nativeEvent));return}let r=s();if(!Array.from(t).every(e=>{let t=e>="0"&&e<="9",n=U.test(e),a=L.test(e),l=V.test(e),i=W.test(e),o=ee.test(e);return t||n||a||l||i||o||r.has(e)}))return;let n=en(t,S,d.current);O(t),null!==n&&R(n,(0,ei.j)(eo.f.inputChange,e.nativeEvent))},onKeyDown(e){if(e.defaultPrevented||k||u)return;let t=e.nativeEvent;o.current=!0;let r=s(),n=r.has(e.key),{decimal:a,currency:l,percentSign:i}=er(S,d.current),f=e.currentTarget.selectionStart,m=e.currentTarget.selectionEnd,g=0===f&&m===b.length,h=e=>null!=f&&null!=m&&e>=f&&e<m;if(ee.test(e.key)&&Array.from(r).some(e=>ee.test(e||""))){let e=b.search(J),t=null!=e&&-1!==e&&h(e);n=!(ee.test(b)||et.test(b))||g||t}if(et.test(e.key)&&Array.from(r).some(e=>et.test(e||""))){let e=b.search(Q),t=null!=e&&-1!==e&&h(e);n=!(ee.test(b)||et.test(b))||g||t}[a,l,i].forEach(t=>{if(e.key===t){let e=h(b.indexOf(t));n=!b.includes(t)||g||e}});let x=e.key>="0"&&e.key<="9",$=U.test(e.key),w=L.test(e.key),C=W.test(e.key),E=eN.has(e.key);if(229===e.which||e.altKey||e.ctrlKey||e.metaKey||n||x||$||C||w||E)return;let T=en(b,S,d.current),O=c(e)??1;(0,eS.Y)(e);let j=(0,ei.U)(eP.keyboard,t);"ArrowUp"===e.key?(p(O,{direction:1,currentValue:T,event:t,reason:eP.keyboard}),D(F.current??A.current,j)):"ArrowDown"===e.key?(p(O,{direction:-1,currentValue:T,event:t,reason:eP.keyboard}),D(F.current??A.current,j)):"Home"===e.key&&null!=y?(R(y,(0,ei.j)(eP.keyboard,t)),D(F.current??A.current,j)):"End"===e.key&&null!=v&&(R(v,(0,ei.j)(eP.keyboard,t)),D(F.current??A.current,j))},onPaste(e){if(e.defaultPrevented||k||u)return;e.preventDefault();let t=(e.clipboardData||window.Clipboard).getData("text/plain"),r=en(t,S,d.current);null!==r&&(o.current=!1,R(r,(0,ei.j)(ed.inputPaste,e.nativeEvent)),O(t))}},_.getValidationProps(),i],stateAttributesMapping:eA})});e.s(["Decrement",0,eO,"Group",0,eb,"Increment",0,eT,"Input",0,eI,"Root",0,ep],249356);var eB=e.i(249356),eB=eB,ez=eB,eU=eB,eV=eB,eL=eB,eW=e.i(884364),eK=e.i(332419),eH=e.i(471626),e_=e.i(104779),eq=e.i(825951),eG=e.i(342944),eX=e.i(249459),eY=e.i(903865),eZ=e.i(923371),eJ=e.i(792394),eQ=e.i(33234);function e0(e,t){return void 0===e?t:"number"==typeof e?`${e}px`:e}function e1(e){if(void 0===e)return;if(null===e||""===e)return null;let t=Number(e);return Number.isFinite(t)?t:null}function e2(e){if(null==e||""===e)return;let t=Number(e);return Number.isFinite(t)?t:void 0}function e3(e){return"any"===e?e:e2(e)}let e4=e=>"string"==typeof e||"number"==typeof e,e7=Object.freeze({easing:"cubic-bezier(0.22, 1, 0.36, 1)",slideMs:320,labelMs:220,labelDelayMs:60});function e5(e,t){if(e){if("function"==typeof e)return void e(t);e.current=t}}let e9=r.default.forwardRef(function({id:e,value:n,defaultValue:a,onChange:l,onInputChange:i,onValueCommitted:o,disabled:u,readOnly:d,markReadOnly:s=!0,required:c,error:f,className:p,css:m,containerCss:b,inputCss:g,inputAreaCss:h,adornmentCss:v,stepperCss:y,inputProps:x={},inputRef:$,label:k,labelCss:w,helperText:C,labelPlacement:E="top",fullWidth:R,borderRadius:T,controlSize:O,controlHeight:S,stepperWidth:j,hideSteppers:M=!1,startAdornment:D,endAdornment:F,unitSwitch:P,textAlign:A="left",emptyValue:N=0,incrementLabel:I="Increment value",decrementLabel:B="Decrement value",min:z,max:U,step:V,smallStep:L,largeStep:W,format:K,locale:H,name:_,form:q,allowWheelScrub:G,snapOnStep:X,allowOutOfRange:Y,placeholder:Z,autoFocus:J,inputMode:Q,pattern:ee,variant:et="outlined",density:er="comfortable",numericEmphasis:en="normal","aria-label":ea,"data-testid":el,...ei},eo){var eu,ed;let es=r.default.useId(),ec=e||es,ef=C?`${ec}-helper-text`:void 0,ep=(0,eK.f)(),[em,eb]=r.default.useState(!1),eg=!!k&&"floating"===E,eh=!!k&&!eg,ev="embedded"===et,ey="compact"===er,ex=e0(T,`${(0,eq.p)(ep,"control")}px`),e$=(0,eZ.Z)({controlHeight:S,controlSize:O}),ek=(0,eZ.o)(ep),ew=e0(j,"32px"),eC=e1(n),{onFocus:eE,onBlur:eR,onChange:eT,"aria-label":eO,"aria-describedby":eS,"aria-invalid":ej,id:eM,min:eD,max:eF,step:eP,smallStep:eA,largeStep:eN,placeholder:eI,autoFocus:e9,inputMode:e6,pattern:e8,...te}=x,tt=e2(z)??e2(eD)??0,tr=e2(U)??e2(eF),tn=e3(V)??e3(eP),ta=e2(L)??e2(eA),tl=e2(W)??e2(eN),ti=r.default.useCallback(e=>{e5(eo,e),e5($,e)},[eo,$]),to=r.default.useCallback((e,t)=>{l?.(e??N,t)},[N,l]),tu=r.default.useCallback(e=>{eT?.(e),i?.(e.currentTarget.value,e)},[eT,i]),td=(!!D||!!F)&&(!D||e4(D))&&(!F||e4(F)),ts=!!P,tc=P?(eu=P.options.findIndex(e=>e.value===P.value),ed=P.options.length,eu<0||ed<1?null:{width:`calc((100% - ${6+2*(ed-1)}px) / ${ed})`,transform:`translateX(calc(${eu} * (100% + 2px)))`}):null,tf=r.default.useMemo(()=>{let e=function({readOnly:e,markReadOnly:t=!0,isEmbedded:r,isFloatingLabel:n}){let a=!!e&&!1!==t&&!r&&!n;return{isReadOnlyChrome:a,borderStyle:a?"dashed":"solid",idleColor:a?"rgba(0, 0, 0, 0.42)":"rgba(0, 0, 0, 0.23)"}}({readOnly:d,markReadOnly:s,isEmbedded:ev,isFloatingLabel:eg}),t=f?ep.palette.error.main:`var(${eQ.U}, ${e.idleColor})`,r=f?ep.palette.error.main:`var(${eQ.X}, ${ep.palette.text.primary})`,n=f?ep.palette.error.main:`var(${eQ.O}, ${ep.palette.primary.main})`,a=f?(0,eY.f)(ep):ep.palette.text.secondary,l=ep.palette.text.secondary,i=ep.palette.text.disabled||ep.palette.action.disabled,o=function(e,{borderRadius:t,isEmbedded:r=!1,controlHeight:n}){return{inset:3,optionRadius:`max(0px, calc(${t} - ${+!r+3}px))`,selectedBackground:(0,eG._)(e.palette.primary.main,.12),selectedColor:e.palette.primary.dark,selectedDisabledBackground:e.palette.action.disabledBackground,idleColor:e.palette.text.secondary,hoverBackground:e.palette.action.hover,hoverColor:e.palette.text.primary,disabledColor:e.palette.action.disabled,separatorHeight:`min(24px, calc(${n} - 12px))`,separatorColor:`var(${eQ.U}, ${e.palette.divider})`,separatorDisabledColor:e.palette.action.disabled}}(ep,{borderRadius:ex,isEmbedded:ev,controlHeight:e$});return{root:eW.m`
+        display: inline-flex;
+        /* inline-level box 預設 baseline 對齊，底部要留 descender 空間，整個欄位會比同列
+           block-level 的兄弟（TextField / AutocompleteField / Select / PopoverPickerShell
+           都是 display:flex）低 2px。不改成 flex 是因為那會讓非 fullWidth 的欄位從
+           「內容寬」變成「撐滿父容器」——vertical-align 只修對齊、不動寬度行為。 */
+        vertical-align: top;
+        flex-direction: column;
+        gap: 0;
+        width: ${R?"100%":"auto"};
+        font-family: ${ep.typography.fontFamily};
+        position: relative;
+        min-width: 0;
+      `,groupWrapper:eW.m`
+        position: relative;
+        width: 100%;
+      `,group:eW.m`
+        display: flex;
+        align-items: stretch;
+        width: 100%;
+        height: ${e$};
+        background: ${ev?"transparent":ek};
+        border: ${ev?0:`1px ${e.borderStyle} ${eg?"transparent":t}`};
+        border-radius: ${ev?0:ex};
+        overflow: hidden;
+        transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+          box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1);
+        box-sizing: border-box;
+
+        /* 唯讀不吃 hover：hover 變色是在說「這裡可以編輯」，對唯讀欄位是假訊號。
+           focus 則相反——唯讀欄位刻意保持可聚焦，focus 指示是 WCAG 2.4.7 的要求，
+           不能一起拿掉，所以下面的 [data-focused] 區塊對唯讀照常生效。 */
+        &:hover:not([data-disabled]) {
+          border-color: ${ev||eg?"transparent":e.isReadOnlyChrome?t:r};
+        }
+
+        &[data-focused]:not([data-disabled]) {
+          border-color: ${ev||eg?"transparent":n};
+          box-shadow: ${ev||eg?"none":`0 0 0 1px ${n}`};
+        }
+
+        &[data-disabled] {
+          border-color: ${ev||eg?"transparent":ep.palette.action.disabled};
+          background: ${ev?"transparent":ep.palette.action.disabledBackground};
+        }
+      `,inputArea:eW.m`
+        display: flex;
+        align-items: ${td?"baseline":"center"};
+        flex: 1 1 auto;
+        min-width: 0;
+        padding-left: ${ey?8:ev?10:D||ts?12:16}px;
+        padding-right: ${ey?8:ev?10:F||M?12:16}px;
+        gap: ${ey||ev?4:8}px;
+      `,adornment:eW.m`
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        color: ${ep.palette.text.secondary};
+        min-width: 0;
+        font-size: ${ey?"0.75rem":ts?"0.875rem":"inherit"};
+      `,input:eW.m`
+        font-family: inherit;
+        font-size: ${ey?"0.875rem":"1rem"};
+        font-weight: ${"strong"===en?700:400};
+        line-height: 1.4375em;
+        /* 前景色／caret 經 --paji-field-foreground 開放場景著色（見 styles/fieldTone.js）；
+           未宣告時 fallback 與導入前逐位元相同。disabled 態不受影響，見下方 &:disabled。 */
+        color: var(${eQ.a}, ${ep.palette.text.primary});
+        caret-color: var(${eQ.a}, ${ep.palette.text.primary});
+        background: transparent;
+        border: none;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        text-align: ${A};
+        outline: none;
+        flex: 1 1 auto;
+        min-width: 0;
+
+        &::placeholder {
+          /* placeholder 色經 --paji-field-placeholder-color 開放場景著色；
+             未宣告時 fallback 與導入前逐位元相同。 */
+          color: var(${eQ.k}, ${i});
+          opacity: 1;
+        }
+
+        &:disabled {
+          color: ${ep.palette.text.disabled};
+          cursor: default;
+          -webkit-text-fill-color: ${ep.palette.text.disabled};
+        }
+      `,unitSwitch:eW.m`
+        position: relative;
+        display: grid;
+        grid-auto-flow: column;
+        /* 選項等寬：滑塊位移才能用純比例算出來（見 resolveNumberFieldUnitThumbStyle） */
+        grid-auto-columns: 1fr;
+        align-items: stretch;
+        flex: 0 0 auto;
+        gap: ${2}px;
+        padding: ${o.inset}px;
+        background: transparent;
+
+        &::after {
+          content: '';
+          position: absolute;
+          top: 50%;
+          right: 0;
+          width: 1px;
+          height: ${o.separatorHeight};
+          background: ${o.separatorColor};
+          transform: translateY(-50%);
+          pointer-events: none;
+        }
+
+        [data-disabled] > &::after {
+          background: ${o.separatorDisabledColor};
+        }
+      `,unitThumb:eW.m`
+        position: absolute;
+        top: ${o.inset}px;
+        bottom: ${o.inset}px;
+        left: ${o.inset}px;
+        border-radius: ${o.optionRadius};
+        background: ${o.selectedBackground};
+        pointer-events: none;
+        transition: transform ${e7.slideMs}ms ${e7.easing};
+
+        [data-disabled] & {
+          background: ${o.selectedDisabledBackground};
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+
+        @media (forced-colors: active) {
+          outline: 2px solid Highlight;
+        }
+      `,unitOption:eW.m`
+        -webkit-appearance: none;
+        position: relative;
+        z-index: 1;
+        appearance: none;
+        margin: 0;
+        border: 0;
+        padding: 0 ${ey?8:12}px;
+        border-radius: ${o.optionRadius};
+        background: transparent;
+        font: inherit;
+        font-size: ${ey?"0.75rem":"0.875rem"};
+        font-weight: 500;
+        color: ${o.idleColor};
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 150ms ease,
+          color ${e7.labelMs}ms ${e7.easing} ${e7.labelDelayMs}ms;
+
+        &:hover:not(:disabled):not([aria-pressed='true']) {
+          background: ${o.hoverBackground};
+          color: ${o.hoverColor};
+        }
+
+        &:focus-visible {
+          outline: 2px solid ${ep.palette.primary.main};
+          outline-offset: -2px;
+        }
+
+        &:disabled {
+          color: ${o.disabledColor};
+          cursor: default;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      `,unitOptionActive:eW.m`
+        color: ${o.selectedColor};
+        font-weight: 600;
+
+        &:disabled {
+          color: ${o.disabledColor};
+        }
+      `,stepper:eW.m`
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 ${ew};
+        /* 這條分隔線與外框讀同一顆 --paji-field-border-color（見 styles/fieldTone.js，
+           borderColor 的語意涵蓋欄位的「所有線」，不只外框）；未宣告時 fallback 維持
+           既有的 theme.palette.divider，與外框 idle 色本來就不同、逐位元不變。 */
+        border-left: 1px solid var(${eQ.U}, ${ep.palette.divider});
+        background: transparent;
+      `,stepperButton:eW.m`
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1 1 0;
+        min-height: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        /* 圖示色與 input 前景色讀同一顆 --paji-field-foreground（見 styles/fieldTone.js）；
+           未宣告時 fallback 與導入前逐位元相同。 */
+        color: var(${eQ.a}, ${ep.palette.text.primary});
+        cursor: pointer;
+        padding: 0;
+        transition: background-color 150ms;
+
+        & + & {
+          border-top: 1px solid ${ep.palette.divider};
+        }
+
+        &:hover:not([disabled]) {
+          background-color: ${ep.palette.action.hover};
+        }
+
+        &:disabled {
+          color: ${ep.palette.action.disabled};
+          cursor: default;
+        }
+
+        & > svg {
+          font-size: ${ey?"1.05rem":"1.35rem"};
+        }
+      `,label:(0,eJ.C)(ep),floatingFieldset:eW.m`
+        position: absolute;
+        top: -5px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: 0;
+        padding: 0 8px;
+        border: ${em?2:1}px solid ${em?n:t};
+        border-radius: ${ex};
+        pointer-events: none;
+        transition: border-color 0.2s, border-width 0.2s;
+        min-width: 0;
+        box-sizing: border-box;
+      `,floatingLegend:eW.m`
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1;
+        color: ${l};
+        padding: 0 4px;
+        display: block;
+        width: auto;
+        max-width: 100%;
+        visibility: hidden;
+        & > span {
+          display: inline-block;
+          visibility: visible;
+        }
+      `,floatingLegendLabel:eW.m`
+        white-space: nowrap;
+      `,helperText:eW.m`
+        color: ${a};
+        font-size: ${eZ.T};
+        margin-left: ${eZ.p};
+        margin-top: ${eZ.f};
+        font-family: ${ep.typography.fontFamily};
+      `}},[f,em,R,C,M,ev,ey,eg,k,en,d,s,ek,ex,e$,ew,D,F,ts,td,A,ep]),tp=r.default.useMemo(()=>g?[tf.input,g]:tf.input,[tf.input,g]),tm=r.default.useMemo(()=>h?[tf.inputArea,h]:tf.inputArea,[tf.inputArea,h]),tb=r.default.useMemo(()=>v?[tf.adornment,v]:tf.adornment,[tf.adornment,v]),tg=r.default.useMemo(()=>y?[tf.stepper,y]:tf.stepper,[tf.stepper,y]);return(0,t.j)(eB.Root,{id:ec,value:eC,defaultValue:e1(a),onValueChange:to,onValueCommitted:o,disabled:u,readOnly:d,required:c,min:tt,max:tr,step:tn,smallStep:ta,largeStep:tl,format:K,locale:H,name:_,form:q,allowWheelScrub:G,snapOnStep:X,allowOutOfRange:Y,className:p,css:[tf.root,m],...eh?{[eJ.B]:!0}:{},...ei,children:[eh&&(0,t.s)("label",{htmlFor:ec,css:w?[tf.label,w]:tf.label,children:k}),(0,t.j)("div",{css:eg?tf.groupWrapper:void 0,children:[(0,t.j)(ez.Group,{css:b?[tf.group,b]:tf.group,"data-focused":em?"":void 0,"data-disabled":u?"":void 0,"data-number-field-variant":et,"data-testid":el?`${el}-group`:void 0,children:[P&&(0,t.j)("div",{role:"group","aria-label":P["aria-label"],css:tf.unitSwitch,"data-number-field-unit-switch":"","data-testid":P["data-testid"],children:[tc&&(0,t.s)("span",{"aria-hidden":"true",css:tf.unitThumb,style:tc,"data-number-field-unit-thumb":""}),P.options.map(e=>{let r=e.value===P.value;return(0,t.s)("button",{type:"button",css:r?[tf.unitOption,tf.unitOptionActive]:tf.unitOption,"aria-pressed":r,"aria-label":e.ariaLabel,disabled:u||e.disabled,onClick:()=>P.onChange?.(e.value),"data-testid":P["data-testid"]?`${P["data-testid"]}-option-${e.value}`:void 0,children:e.label},e.value)})]}),(0,t.j)("div",{css:tm,"data-number-field-input-area":"",children:[D&&(0,t.s)("span",{css:tb,"data-number-field-adornment":"start",children:D}),(0,t.s)(eU.Input,{ref:ti,css:tp,placeholder:eI??Z,autoFocus:e9??J,min:eD??tt,max:eF??tr,step:eP??tn,inputMode:e6??Q,pattern:e8??ee,"aria-label":eO||ea||(eg&&"string"==typeof k?k:void 0),"aria-describedby":(0,eX.V)(eS,ef),"aria-invalid":(0,eX.N)(f,ej),"data-testid":el,...te,onChange:tu,onFocus:e=>{eb(!0),eE?.(e)},onBlur:e=>{eb(!1),eR?.(e)}}),F&&(0,t.s)("span",{css:tb,"data-number-field-adornment":"end",children:F})]}),!M&&(0,t.j)("div",{css:tg,"data-number-field-stepper":"",children:[(0,t.s)(eV.Increment,{css:tf.stepperButton,"aria-label":I,children:(0,t.s)(e_.f,{fontSize:"small"})}),(0,t.s)(eL.Decrement,{css:tf.stepperButton,"aria-label":B,children:(0,t.s)(eH.f,{fontSize:"small"})})]})]}),eg&&(0,t.s)("fieldset",{css:tf.floatingFieldset,"aria-hidden":"true",children:(0,t.s)("legend",{css:tf.floatingLegend,children:(0,t.s)("span",{css:tf.floatingLegendLabel,children:k})})})]}),C&&(0,t.s)("p",{id:ef,css:tf.helperText,children:C})]})});e9.propTypes={className:n.default.string,value:n.default.oneOfType([n.default.number,n.default.string,n.default.oneOf([null])]),defaultValue:n.default.oneOfType([n.default.number,n.default.string,n.default.oneOf([null])]),onChange:n.default.func,onInputChange:n.default.func,onValueCommitted:n.default.func,disabled:n.default.bool,readOnly:n.default.bool,markReadOnly:n.default.bool,required:n.default.bool,error:n.default.bool,inputProps:n.default.object,label:n.default.node,labelCss:n.default.oneOfType([n.default.object,n.default.array]),containerCss:n.default.oneOfType([n.default.object,n.default.array]),inputCss:n.default.oneOfType([n.default.object,n.default.array]),inputAreaCss:n.default.oneOfType([n.default.object,n.default.array]),adornmentCss:n.default.oneOfType([n.default.object,n.default.array]),stepperCss:n.default.oneOfType([n.default.object,n.default.array]),helperText:n.default.node,labelPlacement:n.default.oneOf(["top","floating"]),fullWidth:n.default.bool,borderRadius:n.default.oneOfType([n.default.number,n.default.string]),controlHeight:n.default.oneOfType([n.default.number,n.default.string]),controlSize:n.default.oneOf(["small","medium"]),stepperWidth:n.default.oneOfType([n.default.number,n.default.string]),hideSteppers:n.default.bool,startAdornment:n.default.node,endAdornment:n.default.node,unitSwitch:n.default.shape({options:n.default.arrayOf(n.default.shape({value:n.default.any.isRequired,label:n.default.node.isRequired,ariaLabel:n.default.string,disabled:n.default.bool})).isRequired,value:n.default.any,onChange:n.default.func,"aria-label":n.default.string,"data-testid":n.default.string}),textAlign:n.default.oneOf(["left","center","right"]),emptyValue:n.default.oneOfType([n.default.number,n.default.string,n.default.oneOf([null])]),incrementLabel:n.default.string,decrementLabel:n.default.string,min:n.default.oneOfType([n.default.number,n.default.string]),max:n.default.oneOfType([n.default.number,n.default.string]),step:n.default.oneOfType([n.default.number,n.default.string]),smallStep:n.default.oneOfType([n.default.number,n.default.string]),largeStep:n.default.oneOfType([n.default.number,n.default.string]),format:n.default.object,locale:n.default.oneOfType([n.default.string,n.default.array]),name:n.default.string,form:n.default.string,allowWheelScrub:n.default.bool,snapOnStep:n.default.bool,allowOutOfRange:n.default.bool,placeholder:n.default.string,autoFocus:n.default.bool,inputMode:n.default.string,pattern:n.default.string,variant:n.default.oneOf(["outlined","embedded"]),density:n.default.oneOf(["comfortable","compact"]),numericEmphasis:n.default.oneOf(["normal","strong"]),"aria-label":n.default.string,"data-testid":n.default.string};let e6=r.default.memo(e9);e.s(["f",0,e6],70359)}]);

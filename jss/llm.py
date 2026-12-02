@@ -62,7 +62,7 @@ class LLMClient:
             headers["Authorization"] = f"Bearer {self.api_key}"
         # OpenRouter likes these but they are optional.
         headers.setdefault("HTTP-Referer", "https://github.com/Japan-Sports-Subtitler")
-        headers.setdefault("X-Title", "Japan Sports Subtitler")
+        headers.setdefault("X-Title", "Chinese/Japanese Sports English Subtitler")
         return headers
 
     def chat(

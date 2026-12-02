@@ -1,108 +1,903 @@
 source,target,notes,priority
 三分球,three-pointer,,110
-三分,three,,110
+三分,three,spoken shorthand: 三分命中 = the three is good,110
+两分球,two,,110
+三分线,three-point line,,110
+三分线外,from three,,110
+远投,from deep,,110
 中投,mid-range jumper,,110
+中距离,mid-range,,110
 上篮,layup,,110
-扣篮,dunk,,110
-扣将,dunker,,110
-空接,alley-oop,,110
-打板,bank shot,,110
-撤步,step-back,,110
-后仰,fadeaway,,110
-勾手,hook shot,,110
+反手上篮,reverse layup,,110
+反篮,reverse layup,,110
+低手上篮,underhand layup,,110
+挑篮,finger roll,,110
 抛投,floater,,110
+勾手,hook shot,,110
+小勾手,baby hook,,110
+天勾,skyhook,,110
+扣篮,dunk,,110
+灌篮,dunk,,110
+扣将,dunker,,110
+单手扣篮,one-handed dunk,,110
+双手扣篮,two-handed dunk,,110
+战斧式扣篮,tomahawk dunk,,110
+风车扣篮,windmill dunk,,110
+折叠扣篮,double-pump dunk,,110
+空接,alley-oop,,110
+空中接力,alley-oop,,110
+空接暴扣,alley-oop slam,,110
+补篮,putback,,110
+补扣,putback dunk,,110
+打板,bank shot,,110
+擦板,bank shot,,110
+后仰,fadeaway,,110
+后仰跳投,fadeaway jumper,,110
+撤步,step-back,,110
+后撤步,step-back,,110
+后撤步跳投,step-back jumper,,110
+干拔,pull-up,,110
+急停跳投,pull-up jumper,,110
+跳投,jumper,,110
+立定投篮,set shot,,110
+定点投篮,spot-up jumper,,110
+接球就投,catch-and-shoot,,110
+拉杆,double-clutch layup,拉杆上篮 = double-clutch layup,110
+欧洲步,Euro-step,,110
+上下步,up-and-under,,110
+转身,spin move,,110
+梦幻步,dream shake,,110
+假投,pump fake,,110
+投篮假动作,shot fake,,110
+出手,attempt,,110
+投篮,shot,,110
+命中,made,,110
+投进,makes it,,110
+不中,miss,,110
+没进,miss,,110
+打铁,brick,a shot that clangs off the rim,110
+三不沾,airball,,110
+篮外空心,airball,,110
+空心入网,swish,,110
+穿针,nothing but net,,110
+压哨,at the buzzer,,110
+压哨球,buzzer-beater,,110
+绝杀,buzzer-beater,,110
+准绝杀,go-ahead bucket,a late shot that puts a team in front for good,110
+绝平,game-tying shot,,110
+关键球,clutch shot,,110
 罚球,free throw,,110
-加罚,free throw after the foul,,110
-2+1,three-point play,2+1 = basket plus free throw,110
+罚球命中率,free-throw percentage,,110
+加罚,and-one,,110
+2+1,three-point play,,110
+3+1,four-point play,,110
+造犯规,draw the foul,,110
+得分,points,,110
+得分王,scoring champion,,110
+场均得分,scoring average,,110
+命中率,field goal percentage,,110
+三分命中率,three-point percentage,,110
+得分荒,scoring drought,,110
+篮下终结,finish at the rim,,110
+关键先生,clutch performer,,110
+准三双,near triple-double,,110
+上篮不中,missed layup,,110
+两分,two,,110
+绝杀球,the game-winner,,110
+压哨绝杀,buzzer-beating game-winner,,110
+空位三分,open three,,110
+底角三分,corner three,,110
+三分雨,a barrage of threes,,110
+暴扣,slam,,110
+隔扣,poster dunk,,110
+追分,chip away,,110
+得分高潮,a scoring run,,110
+最后一攻,the last possession,,110
+运球,dribble,,110
+控球,ball handling,,110
+持球,on the ball,,110
+无球,off the ball,,110
+变向,crossover,,110
+体前变向,crossover,,110
+胯下运球,between-the-legs dribble,,110
+背后运球,behind-the-back dribble,,110
+背后换手,behind-the-back,,110
+转身运球,spin dribble,,110
+犹豫步,hesitation dribble,,110
+翻腕,carrying,"carrying the ball, an illegal dribble",110
+两次运球,double dribble,,110
+二次运球,double dribble,,110
+传球,pass,,110
+妙传,a dime,,110
+击地传球,bounce pass,,110
+胸前传球,chest pass,,110
+一传,outlet pass,,110
+不看人传球,no-look pass,,110
+背后传球,behind-the-back pass,,110
+手递手,handoff,,110
+手递手传球,dribble handoff,,110
+吊传,lob,,110
+助攻,assist,,110
+突分,drive and kick,,110
+分球,kick out,,110
+转移球,swing the ball,,110
+传导球,ball movement,,110
+失误,turnover,,110
+丢球,lose the ball,,110
+传球失误,bad pass,,110
+抢断,steal,,110
+断球,steal,,110
+逼抢,pressure the ball,,110
+护球,protect the ball,,110
+突破,drive,,110
+持球大核,primary ball handler,,110
+突入禁区,get into the paint,,110
+推进,push the ball,,110
+篮板,rebound,,110
 篮板球,rebound,,110
 前场篮板,offensive rebound,,110
+进攻篮板,offensive rebound,,110
 后场篮板,defensive rebound,,110
-助攻,assist,,110
-抢断,steal,,110
+防守篮板,defensive rebound,,110
+卡位,box out,,110
+抢篮板,grab the rebound,,110
+保护篮板,control the glass,,110
+二次进攻,second-chance points,,110
+二次进攻得分,second-chance points,,110
+长篮板,long rebound,,110
+争抢,scrap for it,hustle for a loose ball,110
+拼抢,scrap for it,,110
+防守,defense,,110
+进攻,offense,,110
 盖帽,block,,110
-失误,turnover,,110
-走步,travel,,110
-运球,dribble,,110
-传球,pass,,110
-击地传球,bounce pass,,110
-空中接力,alley-oop,,110
+封盖,block,,110
+追身大帽,chase-down block,,110
+火锅,block,colloquial for a block; not a hotpot,110
+护框,rim protection,,110
+干扰投篮,contest the shot,,110
+贴防,pressure the ball,,110
+紧逼,press,,110
+全场紧逼,full-court press,,110
+半场紧逼,half-court press,,110
+人盯人,man-to-man,,110
+盯人,man-to-man,,110
+联防,zone,,110
+区域联防,zone defense,,110
+2-3联防,2-3 zone,,110
+1-3-1联防,1-3-1 zone,,110
+一盯四联,box-and-one,,110
+混合防守,junk defense,,110
+换防,switch,,110
+无限换防,switch everything,,110
+夹击,double-team,,110
+包夹,double-team,,110
+夹击持球人,trap the ball handler,,110
+补防,help defense,,110
+协防,help defense,,110
+轮转,rotate,,110
+延误,hedge,,110
+沉退,drop coverage,,110
+绕前,deny the post,,110
+绕前防守,front the post,,110
+挤过,fight over the screen,,110
+绕过,go under the screen,,110
+错位,mismatch,,110
+防守回合,defensive possession,,110
+掩护犯规,illegal screen,,110
+点名,hunt the mismatch,,110
+对位,matchup,,110
+补防轮转,help rotation,,110
+单防,one-on-one defense,,110
+关门,close the gap,,110
+补位,cover for a teammate,,110
+区域紧逼,zone press,,110
 挡拆,pick-and-roll,,110
 挡拆配合,pick-and-roll,,110
+持球挡拆,ball screen,,110
+有球掩护,ball screen,,110
 掩护,screen,,110
-换防,switch,,110
-联防,zone defence,,110
-人盯人,man-to-man,,110
-紧逼,full-court press,,110
-犯规,foul,,110
-进攻犯规,offensive foul,,110
-防守犯规,defensive foul,,110
-技术犯规,technical foul,,110
-恶意犯规,flagrant foul,,110
-违例,violation,,110
-24秒,shot clock,,110
+单挡,screen,,110
+无球掩护,off-ball screen,,110
+假掩护,slip screen,,110
+虚晃掩护,ghost screen,,110
+外弹,pop,,110
+挡拆外弹,pick-and-pop,,110
+顺下,roll,,110
+挡拆顺下,roll to the rim,,110
+短顺下,short roll,,110
+空切,cut,,110
+反跑,backdoor cut,,110
+背后切入,backdoor cut,,110
+传切,give-and-go,,110
+传切配合,give-and-go,,110
+牛角,horns,,110
+牛角站位,horns set,,110
+电梯门,elevator doors,,110
+西班牙挡拆,Spain pick-and-roll,,110
+拉链,zipper,,110
+锤子,hammer,,110
+双挡拆,double drag,,110
+连续掩护,staggered screens,,110
+下掩护,pin-down,,110
+横掩护,cross screen,,110
+背掩护,back screen,,110
+底线球战术,BLOB,baseline out-of-bounds play,110
+边线球战术,SLOB,sideline out-of-bounds play,110
+三角进攻,triangle offense,,110
+普林斯顿进攻,Princeton offense,,110
+跑轰,run-and-gun,,110
+小球战术,small ball,,110
+单打,isolation,,110
+背身单打,post-up,,110
+面筐,face-up,,110
+策应,pinch post,,110
+高位策应,pinch post,,110
+高低位,high-low,,110
+空位,wide open,,110
+快攻,fast break,,110
+反击,on the break,,110
+三线快攻,three-lane break,,110
+二次快攻,secondary break,,110
+阵地战,set offense,,110
+半场进攻,half-court offense,,110
+转换进攻,transition,,110
+节奏,pace,,110
+提速,push the pace,,110
+放慢节奏,slow it down,,110
+无球跑动,off-ball movement,,110
+跑位,off-ball movement,,110
+挡拆顺下者,the roller,,110
+外线投篮,perimeter shooting,,110
+内线进攻,inside scoring,,110
+禁区得分,points in the paint,,110
+内线得分,points in the paint,,110
+快攻得分,fast-break points,,110
+利用失误得分,points off turnovers,,110
+挡拆持球人,the ball handler,,110
+拉开空间,space the floor,,110
+两攻换一攻,two-for-one,,110
+回表,reset the shot clock,,110
+底线球,baseline inbound,,110
+边线球,inbound,,110
+空接配合,lob play,,110
+手递手发起,handoff action,,110
+溜底线,baseline cut,,110
+球场,court,,110
+篮球场,court,,110
+篮筐,the rim,,110
+篮圈,the rim,,110
+篮网,net,,110
+篮架,basket support,,110
+罚球线,free-throw line,,110
+罚球圈,free-throw circle,,110
 三秒区,the paint,,110
 禁区,the paint,,110
-篮下,under the basket,,110
-篮筐,the rim,,110
-打铁,off the rim,missed shot,110
-篮外空心,airball,,110
-快攻,fast break,,110
-反击,counter-attack,,110
-节奏,pace,,110
-半场进攻,half-court offence,,110
-阵地战,set offence,,110
-挡拆顺下,roll to the rim,,110
-空切,cut,,110
-无球跑动,off-ball movement,,110
-外线,the perimeter,,110
-内线,the post,,110
+油漆区,the paint,,110
+限制区,restricted area,,110
+合理冲撞区,no-charge zone,,110
+中线,half-court line,,110
+中场,midcourt,,110
+中圈,centre circle,,110
+边线,sideline,,110
+底线,baseline,,110
+端线,endline,,110
+前场,frontcourt,,110
+后场,backcourt,,110
+弱侧,weak side,,110
+强侧,strong side,,110
 低位,the low post,,110
 高位,the high post,,110
-底角,the corner,,110
+肘区,the elbow,,110
+篮下,under the basket,,110
 弧顶,the top of the key,,110
-分卫,shooting guard,,110
+顶弧,the top of the key,,110
+侧翼,the wing,,110
+45度角,the wing,,110
+底角,the corner,,110
+短角,short corner,,110
+篮球,basketball,,110
+球衣,jersey,,110
+球裤,shorts,,110
+球鞋,sneakers,,110
+护膝,knee pad,,110
+头带,headband,,110
+记分牌,scoreboard,,110
+计时器,game clock,,110
+24秒计时器,shot clock,,110
+蜂鸣器,buzzer,,110
+更衣室,locker room,,110
+球馆,arena,,110
+主场球馆,home arena,,110
+记分台,scorer's table,,110
+控球后卫,point guard,,110
 控卫,point guard,,110
+组织后卫,point guard,,110
+得分后卫,shooting guard,,110
+分卫,shooting guard,,110
+小前锋,small forward,,110
+大前锋,power forward,,110
+中锋,centre,,110
 后卫,guard,,110
 前锋,forward,,110
-中锋,centre,,110
-主教练,head coach,,110
-助教,assistant coach,,110
-外援,import player,,110
-本土球员,domestic player,,110
-首发,starter,,110
-替补,bench,,110
+锋线,the frontcourt,,110
+内线,the post,,110
+外线,the perimeter,,110
+双能卫,combo guard,,110
+组织前锋,point forward,,110
+3D球员,three-and-D player,,110
 第六人,sixth man,,110
-轮换,the rotation,,110
+首发,starter,,110
+首发五人,starting five,,110
+替补,bench,,110
+板凳,bench,,110
+轮换,rotation,,110
+防守专家,defensive stopper,,110
+球队核心,franchise player,,110
+主教练,head coach,,110
+主帅,head coach,,110
+助教,assistant coach,,110
+体能教练,strength coach,,110
+队医,team doctor,,110
+队长,captain,,110
+总经理,general manager,,110
+领队,team manager,,110
+球员,player,,110
+外援,import player,CBA's foreign-player quota,110
+本土球员,domestic player,,110
+国内球员,domestic player,,110
+归化球员,naturalised player,,110
+新秀,rookie,,110
+菜鸟,rookie,,110
+老将,veteran,,110
+裁判,referee,,110
+主裁判,the referee,,110
+助理裁判,umpire,,110
+记录台,scorer's table,,110
+解说员,commentator,,110
+解说,commentary,,110
+嘉宾,guest analyst,,110
+球迷,fans,,110
+观众,the crowd,,110
+换人,substitution,,110
+替补席,the bench,,110
+首发阵容,starting lineup,,110
+轮换阵容,the rotation,,110
+内线球员,big man,,110
+外线球员,perimeter player,,110
+双塔,twin towers,,110
+一号位,point guard,,110
+二号位,shooting guard,,110
+三号位,small forward,,110
+四号位,power forward,,110
+五号位,centre,,110
+1号位,point guard,,110
+2号位,shooting guard,,110
+3号位,small forward,,110
+4号位,power forward,,110
+5号位,centre,,110
+球探,scout,,110
+战术板,tactics board,,110
+号码,jersey number,,110
+替补上场,check in,,110
+走步,travel,,110
+走步违例,traveling violation,,110
+犯规,foul,,110
+违例,violation,,110
+24秒,shot clock,,110
+24秒违例,shot-clock violation,,110
+8秒违例,eight-second violation,,110
+5秒违例,five-second violation,,110
+3秒违例,three-second violation,,110
+进攻三秒,offensive three seconds,,110
+防守三秒,defensive three seconds,,110
+回场,backcourt violation,,110
+回场违例,backcourt violation,,110
+出界,out of bounds,,110
+球出界,out of bounds,,110
+界外球,inbound,,110
+个人犯规,personal foul,,110
+全队犯规,team foul,,110
+累计犯规,bonus,,110
+进攻犯规,offensive foul,,110
+防守犯规,defensive foul,,110
+阻挡犯规,blocking foul,,110
+撞人,charge,,110
+带球撞人,charging,,110
+制造进攻犯规,take a charge,,110
+打手,hack,,110
+拉人,holding,,110
+推人,push,,110
+肘击,elbow,,110
+非法用手,illegal use of hands,,110
+移动掩护,illegal screen,,110
+假摔,flop,,110
+技术犯规,technical foul,,110
+技犯,tech,,110
+违体犯规,unsportsmanlike foul,CBA/FIBA category between a normal and a flagrant foul,110
+违反体育道德的犯规,unsportsmanlike foul,,110
+恶意犯规,flagrant foul,,110
+恶意犯规一级,Flagrant 1,,110
+恶意犯规二级,Flagrant 2,,110
+取消比赛资格犯规,disqualifying foul,,110
+双方犯规,double foul,,110
+争球,jump ball,,110
+跳球,jump ball,,110
+干扰球,goaltending,,110
+进攻干扰球,offensive goaltending,,110
+防守干扰球,defensive goaltending,,110
+篮筐干扰,basket interference,,110
+罚球违例,lane violation,,110
+踢球,kick ball,,110
+判罚,call,,110
+吹罚,call,,110
+哨声,whistle,,110
+争议判罚,controversial call,,110
+回看录像,go to the monitor,,110
+录像回放,instant replay,,110
+教练挑战,coach's challenge,,110
+驱逐出场,ejection,,110
+罚出场,ejection,,110
+犯满离场,foul out,,110
+犯规次数,fouls,,110
 暂停,timeout,,110
-暂停布置,the timeout play,,110
-加时,overtime,,110
-绝杀,buzzer-beater,,110
-准绝杀,go-ahead shot,,110
+短暂停,20-second timeout,,110
+长暂停,full timeout,,110
+请求暂停,call timeout,,110
+暂停回来,out of the timeout,,110
+冲突,scuffle,,110
+死球,dead ball,,110
+活球,live ball,,110
+暂停布置,the play out of a timeout,,110
+犯规满离场,fouled out,,110
+违体,unsportsmanlike foul,,110
+掷界外球,throw-in,,110
+脚踢球,kick ball,,110
+进攻计时钟,shot clock,,110
+受伤,injured,,110
+伤病,injury,,110
+缺阵,out,,110
+复出,back from injury,,110
+抱怨判罚,complain about the call,,110
 第一节,the first quarter,,110
 第二节,the second quarter,,110
-半场,the half,,110
+第三节,the third quarter,,110
 第四节,the fourth quarter,,110
-末节,crunch time,,110
+末节,the fourth quarter,,110
+最后一节,the final quarter,,110
+上半场,the first half,,110
+下半场,the second half,,110
+半场,the half,,110
+单节,quarter,,110
+节间,between quarters,,110
+中场休息,halftime,,110
+加时,overtime,,110
+加时赛,overtime,,110
+双加时,double overtime,,110
+开场,tip-off,,110
+开球,tip-off,,110
+最后两分钟,the final two minutes,,110
+最后时刻,crunch time,,110
+关键时刻,crunch time,,110
 垃圾时间,garbage time,,110
+剩余时间,time remaining,,110
+停表,the clock stops,,110
+一次进攻,possession,,110
+回合,possession,,110
 比分,the score,,110
-领先,take the lead,,110
-落后,trail,,110
+领先,ahead,,110
+落后,behind,,110
 扳平,tie it up,,110
-反超,take the lead back,,110
-连胜,winning run,,110
-连败,losing run,,110
-主场,home,,110
-客场,away,,110
-CBA,CBA,Chinese Basketball Association,110
-季后赛,playoffs,,110
-总决赛,finals,,110
-全明星,All-Star,,110
-常规赛,regular season,,110
-夺冠,win the title,,110
-MVP,MVP,,110
-数据,numbers,,110
-命中率,shooting percentage,,110
-两双,doubule-double,,110
+追平,draw level,,110
+反超,go back in front,,110
+拉开分差,pull away,,110
+缩小分差,cut into the lead,,110
+分差,the gap,,110
+净胜分,point differential,,110
+一波流,a big run,,110
+起势,get on a roll,,110
+崩盘,collapse,,110
+打停,force a timeout,,110
+杀死比赛,seal it,,110
+逆转,comeback,,110
+连胜,winning streak,,110
+连败,losing streak,,110
+主场,at home,,110
+客场,on the road,,110
+数据,the numbers,,110
+统计,statistics,,110
+技术统计,the box score,,110
+数据栏,the box score,,110
+场均,per game,,110
+场均篮板,rebounds per game,,110
+场均助攻,assists per game,,110
+上场时间,minutes played,,110
+场次,games played,,110
+上场场次,games played,,110
+首发场次,games started,,110
+出手数,attempts,,110
+命中数,made shots,,110
+投篮命中数,field goals made,,110
+投篮出手数,field goals attempted,,110
+两分命中数,two-pointers made,,110
+三分命中数,three-pointers made,,110
+罚球命中数,free throws made,,110
+真实命中率,true shooting percentage,,110
+有效命中率,effective field goal percentage,,110
+使用率,usage rate,,110
+回合占有率,usage rate,,110
+助攻率,assist rate,,110
+助攻失误比,assist-to-turnover ratio,,110
+篮板率,rebound rate,,110
+前场篮板率,offensive rebound rate,,110
+后场篮板率,defensive rebound rate,,110
+进攻效率,offensive rating,,110
+防守效率,defensive rating,,110
+净效率,net rating,,110
+正负值,plus-minus,,110
+效率值,efficiency rating,CBA stat sheets print a PIR-style efficiency,110
+比赛贡献值,game contribution value,CBA stat-site composite for a player's overall impact,110
+回合数,possessions,,110
+两双,double-double,,110
 三双,triple-double,,110
-犯规次数,fouls,,110
-犯规满离场,fouled out,,110
+四双,quadruple-double,,110
+抢断王,steals leader,,110
+篮板王,rebounding leader,,110
+助攻王,assists leader,,110
+盖帽王,blocks leader,,110
+数据统计,the stats sheet,,110
+效率,efficiency,,110
+CBA,CBA,"Chinese Basketball Association, China's top men's league",110
+中国男子篮球职业联赛,the CBA,official English name: Chinese Basketball Association,110
+中职篮,the CBA,,110
+中国篮协,the Chinese Basketball Association,"the national federation, not the league",110
+常规赛,the regular season,,110
+季后赛,the playoffs,,110
+附加赛,the play-in,,110
+首轮,the first round,,110
+半决赛,the semifinals,,110
+总决赛,the Finals,,110
+系列赛,the series,,110
+抢七,Game 7,,110
+赛制,format,,110
+3-3-5-7赛制,"best-of-3, best-of-3, best-of-5, best-of-7",CBA's playoff format by round,110
+双循环,double round-robin,,110
+主客场,home and away,,110
+主场优势,home-court advantage,,110
+客场之旅,road trip,,110
+背靠背,back-to-back,,110
+全明星,All-Star,,110
+全明星周末,All-Star Weekend,,110
+全明星赛,the All-Star Game,,110
+星锐赛,the Rising Stars Challenge,,110
+技巧挑战赛,the Skills Challenge,,110
+三分大赛,the Three-Point Contest,,110
+扣篮大赛,the Slam Dunk Contest,,110
+选秀,the draft,,110
+状元,the first overall pick,,110
+榜眼,the second pick,,110
+探花,the third pick,,110
+状元签,the first pick,,110
+落选,go undrafted,,110
+工资帽,the salary cap,,110
+顶薪,a max contract,,110
+顶薪合同,a max contract,,110
+D类合同,a Category D contract,CBA's max-salary contract class,110
+优先续约权,the right of first refusal,,110
+培养费,a development fee,,110
+转会,transfer,,110
+转会窗口,the transfer window,,110
+买断,buyout,,110
+租借,loan,,110
+注册,registration,,110
+报名,roster registration,,110
+名单,the roster,,110
+大名单,the roster,,110
+伤病名单,the injury list,,110
+赛季,season,,110
+季前赛,preseason,,110
+夏季联赛,summer league,,110
+俱乐部杯,the Club Cup,,110
+发展联赛,the development league,,110
+全运会,the National Games,,110
+亚锦赛,the Asian Championship,,110
+亚洲杯,the Asian Cup,,110
+世预赛,the World Cup qualifiers,,110
+世界杯,the World Cup,,110
+奥运会,the Olympics,,110
+冠军,champion,,110
+总冠军,the title,,110
+卫冕冠军,the defending champions,,110
+亚军,runners-up,,110
+四强,the final four,,110
+八强,the last eight,,110
+夺冠,win the title,,110
+三连冠,a three-peat,,110
+王朝,a dynasty,,110
+黑马,dark horse,,110
+积分榜,the standings,,110
+排名,the standings,,110
+胜率,win percentage,,110
+交手记录,head-to-head record,,110
+德比,derby,,110
+揭幕战,the season opener,,110
+收官战,the season finale,,110
+生死战,a do-or-die game,,110
+横扫,sweep,,110
+双杀,sweep the season series,,110
+赛会制,a hub format,all games in one or two host cities,110
+赛区,the host city,,110
+常规赛MVP,regular-season MVP,,110
+总决赛MVP,Finals MVP,,110
+FMVP,Finals MVP,,110
+全明星MVP,All-Star MVP,,110
+最佳防守球员,Defensive Player of the Year,,110
+最佳新秀,Rookie of the Year,,110
+最佳第六人,Sixth Man of the Year,,110
+最佳教练,Coach of the Year,,110
+最佳国际球员,Best Import Player,,110
+最佳阵容,the All-CBA Team,,110
+第一阵容,the first team,,110
+MVP,MVP,,110
+全明星首发,All-Star starter,,110
+票王,top vote-getter,,110
+四节四人次,four imports across four quarters,CBA foreign-player rule,110
+全华班,an all-domestic lineup,,110
+双外援,two imports,,110
+外援政策,the import rule,,110
+自由球员,free agent,,110
+自由市场,free agency,,110
+交易,trade,,110
+交易截止日,the trade deadline,,110
+薪资空间,cap space,,110
+引援,signing,,110
+续约,re-sign,,110
+试训,workout,,110
+合同,contract,,110
+双向合同,two-way contract,,110
+下课,fired,said of a coach,110
+上任,take charge,,110
+卫冕,defend the title,,110
+摆烂,tank,,110
+里程碑,milestone,,110
+纪录,record,,110
+战绩,record,,110
+好球,Good shot!,,100
+漂亮,Beautiful!,,100
+稳住,Steady!,,100
+顶住,Hold on!,,100
+上强度,turn up the intensity,,100
+现场,live,,100
+直播,live,,100
+回放,replay,,100
+慢镜头,slow motion,,100
+多角度,multiple angles,,100
+采访,interview,,100
+赛后,postgame,,100
+赛前,pregame,,100
+新闻发布会,press conference,,100
+掌声,applause,,100
+嘘声,boos,,100
+主场球迷,the home crowd,,100
+集锦,highlights,,100
+场边记者,sideline reporter,,100
+辽宁本钢,Liaoning Flying Leopards,,120
+辽宁飞豹,Liaoning Flying Leopards,,120
+辽宁队,Liaoning,,120
+辽宁,Liaoning,,120
+北京首钢,Beijing Ducks,,120
+北京队,Beijing Ducks,,120
+首钢队,Beijing Ducks,,120
+北京霹雳鸭,Beijing Ducks,,120
+北京控股,Beijing Royal Fighters,,120
+北京紫禁勇士,Beijing Royal Fighters,,120
+北控,Beijing Royal Fighters,,120
+北控队,Beijing Royal Fighters,,120
+广东东阳光,Guangdong Southern Tigers,,120
+广东宏远,Guangdong Southern Tigers,,120
+广东华南虎,Guangdong Southern Tigers,,120
+广东队,Guangdong,,120
+广东,Guangdong,,120
+浙江稠州金租,Zhejiang Golden Bulls,,120
+浙江稠州,Zhejiang Golden Bulls,,120
+稠州队,Zhejiang Golden Bulls,,120
+浙江队,Zhejiang Golden Bulls,,120
+浙江金牛,Zhejiang Golden Bulls,,120
+浙江浙商证券,Zhejiang Lions,,120
+浙江广厦,Zhejiang Lions,,120
+广厦,Zhejiang Lions,,120
+广厦队,Zhejiang Lions,,120
+浙江雄狮,Zhejiang Lions,,120
+上海久事,Shanghai Sharks,,120
+上海大鲨鱼,Shanghai Sharks,,120
+上海队,Shanghai,,120
+上海,Shanghai,,120
+深圳马可波罗,Shenzhen Leopards,,120
+深圳新世纪,Shenzhen Leopards,,120
+深圳队,Shenzhen,,120
+深圳,Shenzhen,,120
+山东高速,Shandong Hi-Speed,,120
+山东麒麟,Shandong Hi-Speed,,120
+山东队,Shandong,,120
+山东,Shandong,,120
+新疆广汇能源,Xinjiang Flying Tigers,,120
+新疆广汇,Xinjiang Flying Tigers,,120
+新疆飞虎,Xinjiang Flying Tigers,,120
+新疆队,Xinjiang,,120
+新疆,Xinjiang,,120
+山西汾酒,Shanxi Loongs,,120
+山西队,Shanxi,,120
+山西,Shanxi,,120
+吉林东北虎,Jilin Northeast Tigers,,120
+吉林队,Jilin,,120
+吉林,Jilin,,120
+长白山恩都里,Changbaishan,Jilin club under its 2026-27 sponsor branding,120
+江苏肯帝亚,Jiangsu Dragons,,120
+江苏龙,Jiangsu Dragons,,120
+江苏队,Jiangsu,,120
+江苏,Jiangsu,,120
+南京同曦,Nanjing Monkey Kings,,120
+南京同曦宙光,Nanjing Monkey Kings,,120
+同曦,Nanjing Monkey Kings,,120
+同曦队,Nanjing Monkey Kings,,120
+宁波町渥,Ningbo Rockets,,120
+宁波队,Ningbo,,120
+宁波,Ningbo,,120
+四川金强,Sichuan Blue Whales,,120
+四川蓝鲸,Sichuan Blue Whales,,120
+四川锦城,Sichuan Blue Whales,,120
+四川队,Sichuan,,120
+四川,Sichuan,,120
+天津先行者,Tianjin Pioneers,,120
+天津队,Tianjin,,120
+天津,Tianjin,,120
+广州龙狮,Guangzhou Loong Lions,,120
+广州智都集团,Guangzhou Loong Lions,,120
+广州队,Guangzhou,,120
+广州,Guangzhou,,120
+福建浔兴,Fujian Sturgeons,,120
+福建晋江文旅,Fujian Sturgeons,,120
+福建队,Fujian,,120
+福建,Fujian,,120
+青岛国信,Qingdao Eagles,,120
+青岛崂山啤酒,Qingdao Eagles,,120
+青岛队,Qingdao,,120
+青岛,Qingdao,,120
+八一男篮,Bayi Rockets,,120
+八一队,Bayi Rockets,,120
+八一,Bayi Rockets,,120
+NBA,NBA,,120
+NBA总决赛,the NBA Finals,,120
+湖人,Lakers,,120
+洛杉矶湖人,Los Angeles Lakers,,120
+快船,Clippers,,120
+洛杉矶快船,Los Angeles Clippers,,120
+勇士,Warriors,,120
+金州勇士,Golden State Warriors,,120
+太阳,Suns,,120
+菲尼克斯太阳,Phoenix Suns,,120
+国王,Kings,,120
+萨克拉门托国王,Sacramento Kings,,120
+独行侠,Mavericks,,120
+达拉斯独行侠,Dallas Mavericks,,120
+小牛,Mavericks,,120
+火箭,Rockets,,120
+休斯顿火箭,Houston Rockets,,120
+马刺,Spurs,,120
+圣安东尼奥马刺,San Antonio Spurs,,120
+灰熊,Grizzlies,,120
+孟菲斯灰熊,Memphis Grizzlies,,120
+鹈鹕,Pelicans,,120
+新奥尔良鹈鹕,New Orleans Pelicans,,120
+掘金,Nuggets,,120
+丹佛掘金,Denver Nuggets,,120
+森林狼,Timberwolves,,120
+明尼苏达森林狼,Minnesota Timberwolves,,120
+雷霆,Thunder,,120
+俄克拉荷马雷霆,Oklahoma City Thunder,,120
+开拓者,Trail Blazers,,120
+波特兰开拓者,Portland Trail Blazers,,120
+爵士,Jazz,,120
+犹他爵士,Utah Jazz,,120
+凯尔特人,Celtics,,120
+波士顿凯尔特人,Boston Celtics,,120
+尼克斯,Knicks,,120
+纽约尼克斯,New York Knicks,,120
+布鲁克林篮网,Brooklyn Nets,,120
+篮网队,Nets,,120
+76人,76ers,,120
+费城76人,Philadelphia 76ers,,120
+猛龙,Raptors,,120
+多伦多猛龙,Toronto Raptors,,120
+公牛,Bulls,,120
+芝加哥公牛,Chicago Bulls,,120
+骑士,Cavaliers,,120
+克利夫兰骑士,Cleveland Cavaliers,,120
+活塞,Pistons,,120
+底特律活塞,Detroit Pistons,,120
+步行者,Pacers,,120
+印第安纳步行者,Indiana Pacers,,120
+雄鹿,Bucks,,120
+密尔沃基雄鹿,Milwaukee Bucks,,120
+老鹰,Hawks,,120
+亚特兰大老鹰,Atlanta Hawks,,120
+黄蜂,Hornets,,120
+夏洛特黄蜂,Charlotte Hornets,,120
+魔术,Magic,,120
+奥兰多魔术,Orlando Magic,,120
+奇才,Wizards,,120
+华盛顿奇才,Washington Wizards,,120
+热火,Heat,,120
+迈阿密热火,Miami Heat,,120
+姚明,Yao Ming,,120
+易建联,Yi Jianlian,,120
+王治郅,Wang Zhizhi,,120
+巴特尔,Mengke Bateer,,120
+刘玉栋,Liu Yudong,,120
+胡卫东,Hu Weidong,,120
+朱芳雨,Zhu Fangyu,,120
+王仕鹏,Wang Shipeng,,120
+杜锋,Du Feng,,120
+李楠,Li Nan,,120
+巩晓彬,Gong Xiaobin,,120
+阿的江,Adijiang,,120
+郭士强,Guo Shiqiang,,120
+宫鲁鸣,Gong Luming,,120
+蒋兴权,Jiang Xingquan,,120
+李春江,Li Chunjiang,,120
+闵鹿蕾,Min Lulei,,120
+杨鸣,Yang Ming,,120
+刘维伟,Liu Weiwei,,120
+邱彪,Qiu Biao,,120
+张庆鹏,Zhang Qingpeng,,120
+周琦,Zhou Qi,,120
+郭艾伦,Guo Ailun,,120
+赵继伟,Zhao Jiwei,,120
+赵睿,Zhao Rui,,120
+胡明轩,Hu Mingxuan,,120
+徐杰,Xu Jie,,120
+孙铭徽,Sun Minghui,,120
+胡金秋,Hu Jinqiu,,120
+王哲林,Wang Zhelin,,120
+张镇麟,Zhang Zhenlin,,120
+曾凡博,Zeng Fanbo,,120
+杨瀚森,Yang Hansen,,120
+崔永熙,Cui Yongxi,,120
+余嘉豪,Yu Jiahao,,120
+程帅澎,Cheng Shuaipeng,,120
+付豪,Fu Hao,,120
+贺希宁,He Xining,,120
+吴前,Wu Qian,,120
+高诗岩,Gao Shiyan,,120
+陶汉林,Tao Hanlin,,120
+沈梓捷,Shen Zijie,,120
+邹阳,Zou Yang,,120
+林葳,Lin Wei,,120
+王岚嵚,Wang Lanqin,,120
+陈国豪,Chen Guohao,,120
+张宁,Zhang Ning,,120
+姜伟泽,Jiang Weize,,120
+朱俊龙,Zhu Junlong,,120
+廖三宁,Liao Sanning,,120
+刘传兴,Liu Chuanxing,,120
+阿不都沙拉木,Abudushalamu,,120
+谢智杰,Xie Zhijie,,120
+杨曦皓,Yang Xihao,,120
+宋昕澔,Song Xinhao,,120
+马布里,Stephon Marbury,,120
+哈德森,Lester Hudson,,120
+亚当斯,Darius Adams,,120
+哈达迪,Hamed Haddadi,,120
+弗格,Kyle Fogg,,120
+威姆斯,Clarence Weems,,120
+古德温,Brandon Goodwin,,120
+莫里斯,Randolph Morris,,120
+林书豪,Jeremy Lin,,120
+琼斯,Dominique Jones,,120
+萨林杰,Jared Sullinger,,120
+中国男篮,China,the men's national team,110
+中国女篮,China's women's team,,110
+国家队,the national team,,110
+男篮,the men's team,,110
+女篮,the women's team,,110
+国青,the youth national team,,110
+全运会男篮,the National Games men's tournament,,110

@@ -1,0 +1,618 @@
+source,target,notes,priority
+アイブラック,eye black,,100
+アウト,out,,100
+アマチュア野球,amateur baseball,,100
+エラー,error,,100
+エース,ace pitcher,,100
+オールスター,All-Star Game,,100
+カミソリシュート,razor-sharp sinker,,100
+カーブ,curveball,,100
+キャッチャー,catcher,,100
+キャッチャーミット,catcher's mitt,,100
+クローザー,closer,,100
+グラウンド,field,,100
+グラブ,glove,,100
+コントロール,control,,100
+コールドゲーム,called game,,100
+サイクルヒット,cycle,,100
+サヨナラ,walk-off,,100
+サヨナラヒット,walk-off hit,,100
+サヨナラホームラン,walk-off home run,,100
+シュート,sinker,,100
+シングルヒット,single,,100
+シーズン,season,,100
+スクイズ,squeeze play,,100
+スコアボード,scoreboard,,100
+ストライクゾーン,strike zone,,100
+スパイク,cleats,,100
+スライダー,slider,,100
+スリーベースヒット,triple,,100
+セットアッパー,setup man,,100
+セーフ,safe,,100
+セーブ,save,,100
+タイムリーヒット,timely hit,,100
+チェンジアップ,changeup,,100
+ツーベースヒット,double,,100
+デッドボール,hit by pitch,,100
+トリプルプレー,triple play,,100
+ドラフト,draft,,100
+ノーヒットノーラン,no-hitter,,100
+バッター,batter,,100
+バッティンググローブ,batting gloves,,100
+バッティングフォーム,batting form,,100
+ヒット,hit,,100
+ヒーローインタビュー,hero interview,,100
+ピッチャー,pitcher,,100
+ファインプレー,fine play,,100
+ファン,fan,,100
+ファール,foul ball,,100
+フェア,fair ball,,100
+フォアボール,walk,,100
+フォーク,forkball,,100
+ブルペン,bullpen,,100
+プロテクター,protector,,100
+プロ入り,turning professional,,100
+プロ野球,professional baseball,,100
+ヘルメット,helmet,,100
+ベンチ,dugout,,100
+ペナントレース,pennant race,,100
+ホームベース,home plate,,100
+ホームラン,home run,,100
+ホールド,hold,,100
+ボール,ball,,100
+ポップフライ,pop fly,,100
+マウンド,mound,,100
+メジャー,Major Leagues,,100
+ユニフォーム,uniform,,100
+ランナー,runner,,100
+ランナーコーチ,base coach,,100
+リストバンド,wristband,,100
+ルール,rules,,100
+レガース,shin guards,,100
+一塁,first base,,100
+一塁手,first baseman,,100
+三塁,third base,,100
+三塁手,third baseman,,100
+三重殺,triple play,,100
+与四球,walks allowed,,100
+中継ぎ,middle reliever,,100
+中継ぎエース,ace reliever,,100
+主審,home plate umpire,,100
+二塁,second base,,100
+二塁手,second baseman,,100
+交流戦,interleague play,,100
+代打の神様,god of pinch hitters,,100
+代走,pinch runner,,100
+併殺,double play,,100
+借金,games under .500,,100
+優勝,championship,,100
+内野,infield,,100
+内野ゴロ,infield grounder,,100
+出塁,to get on base,,100
+判定,umpire's call,,100
+制球,command,,100
+刺殺,putouts,,100
+勝ち投手,winning pitcher,,100
+勝利,win,,100
+勝利数,number of wins,,100
+右打ち,hitting to the right side,,100
+四球,walk,,100
+塁審,base umpire,,100
+外野,outfield,,100
+外野フライ,outfield fly ball,,100
+大リーグ,Major League Baseball,,100
+失点,run allowed,,100
+契約更改,contract renewal,,100
+奪三振,strikeouts,,100
+好守,good defense,,100
+守備,fielding,,100
+守備位置,fielding position,,100
+守備固め,defensive substitution,,100
+守備妨害,interference,,100
+守備率,fielding percentage,,100
+完全試合,perfect game,,100
+完投,complete game,,100
+審判,umpire,,100
+左打ち,hitting to the left side,,100
+延長戦,extra innings,,100
+引き分け,tie,,100
+引退,retirement,,100
+得点,run,,100
+応援,cheering,,100
+怪物,monster,,100
+打ち損じ,missed hit,,100
+打つ,to hit,,100
+打席,at-bat,,100
+打点王,RBI champion,,100
+打率,batting average,,100
+打者,hitter,,100
+抑え,closer,,100
+投げる,to pitch,,100
+投球回,innings pitched,,100
+押し出し,walk-in run,,100
+振り逃げ,dropped third strike,,100
+捕殺,putout,,100
+敗北,defeat,,100
+敗戦数,number of losses,,100
+敬遠,intentional walk,,100
+暴投,wild pitch,,100
+最多セーブ,most saves,,100
+最多勝,most wins,,100
+本塁打王,home run champion,,100
+決勝戦,final game,,100
+没収試合,forfeit game,,100
+満塁ホームラン,grand slam,,100
+牽制,pickoff throw,,100
+犠牲フライ,sacrifice fly,,100
+犠牲打,sacrifice hit,,100
+独立リーグ,independent league,,100
+球場,baseball stadium,,100
+申告敬遠,intentional walk,,100
+盗塁,stolen base,,100
+盗塁数,number of stolen bases,,100
+盗塁阻止,preventing a stolen base,,100
+空振り,swing and a miss,,100
+継投,pitching rotation,,100
+練習,practice,,100
+育成選手,developmental player,,100
+自責点,earned run,,100
+補殺,assist,,100
+見逃し,called strike,,100
+試合,game,,100
+試合中断,game suspension,,100
+負け投手,losing pitcher,,100
+貯金,games over .500,,100
+走塁妨害,obstruction,,100
+送球,throw,,100
+速球,fastball,,100
+選手,player,,100
+野球,baseball,,100
+長打率,slugging percentage,,100
+開幕戦,opening game,,100
+防御率,ERA,,100
+首位打者,batting champion,,100
+高校野球,high school baseball,,100
+長打,extra-base hit,,100
+かっ飛ばせ!,let it rip!,,100
+ぎっくり腰,strained back,,100
+すっぽ抜けたカーブ,hanging curve,,100
+すっぽ抜ける,to fly out of control,,100
+ゆるいゴロ,slow grounder,,100
+アイシング,icing,,100
+アウトコース,outside,,100
+アンダーシャツ,uniform undershirt,,100
+インコース,in-course,,100
+ウェイティングサークル,on-deck circle,,100
+ウェストピッチ,waste pitch,,100
+オーペンスタンス,open stance,,100
+カード,series,,100
+ガッツポーズ,fist pump,,100
+クイック打法,quick release swing,,100
+グローブ,glove,,100
+ゲッツー,double play,,100
+ゲン担ぎ,superstition,,100
+コミッショナー権限,"commissioner's authority, jurisdiction",,100
+コーチ,coach,,100
+コーチ会議,coaches meeting,,100
+コーチ補佐,assistant coach,,100
+サード,third-baseman,,100
+ショート,shortstop,,100
+ジェット風船,jet balloons,,100
+スタメン,starting lineup,,100
+スタンドプレー,grandstanding play,,100
+スターラップソックス,stirrup-style uniform socks,,100
+スター性,star quality,,100
+ストブ・リーグ,hot stove league,,100
+ストライク,strike,,100
+ストレートの四球で歩く,to walk on four straight balls,,100
+スランプ,slump,,100
+セカンド,second-baseman,,100
+セレクション,good batting eye,,100
+センター,center fielder,,100
+センター・オーバー,big hit behind centerfielder,,100
+セールスポイント,selling point,,100
+ソフトボール,softball,,100
+タイムリーエラー,error that allows a run to score,,100
+ダブルプレー,double play,,100
+ダメ押し,insurance run,,100
+チェーアギャル,cheer girls,,100
+チーム,team,,100
+トライナー陣,trainer contingent,,100
+トリック・プレー,trap play,,100
+トレード成立,making a trade,,100
+ドア・スイング,pivot swing,,100
+ドル箱カード,big money series,,100
+ドーム,dome stadium,,100
+ド根性,tough spirit,,100
+ネック,"rub, the pinch",,100
+ネット裏,behind the backstop,,100
+ノンプロ,non-pro baseball,,100
+ハーフスイング,checked swing,,100
+バックネット,backstop,,100
+バッターボックス,at-bat,,100
+バッティングの姿勢,one's batting stance,,100
+バッティングケージ,batting cage,,100
+バット,bat,,100
+バント,bunt,,100
+パスボール,passed ball,,100
+ヒットをもぎ取る,to pluck off a likely hit,,100
+ヒーロインタビュー,post-game hero interview,,100
+ピンチを脱出する,to get out of a jam,,100
+ピンチヒッター,"pinch hitter, substitute batter",,100
+ピンチランナー,pinch runner,,100
+ファウル,foul ball,,100
+ファウルを打つ,to foul off,,100
+ファウルチップ,foul tip,,100
+ファースト,first-baseman,,100
+ファーム,farm team,,100
+フェンス越え,over the fence,,100
+フルカウント,full count,,100
+フルベース,bases loaded,,100
+フル・スイング,swing away,,100
+プロ意識,professional attitude,,100
+ヘッドスライディング,head-first sliding,,100
+ベストナイン,Best Nine,,100
+ベースボール・ギャル,baseball girl,,100
+ホットストーブ・リーグ,hot stove league,,100
+ボル,ball,,100
+ボールの見極め,clear view of ball,,100
+ボールを左右高低に散らす,to move the ball around,,100
+マッサージ,massage,,100
+ミート率,ball contact rate,,100
+ムードメーカー,team leader,,100
+メッタ打ちにする,to drive the ball hard,,100
+メンタル強化,toughening the mind,,100
+ライト,right fielder,,100
+ランニングホームラン,inside-the-park home run,,100
+ラベル,brand mark,,100
+リリーフ投手,relief pitcher,,100
+リリーフ登板,relief appearance,,100
+リーク,leak,,100
+レフト,left fielder,,100
+ロッカールーム,locker room,,100
+ワイルドピッチ,wild pitch,,100
+ワンバウンドのゴロ,one-hopper,,100
+一回二死満塁,"first inning, two outs, bases loaded",,100
+一括契約,all-league contract,,100
+一球入魂,putting your heart and soul into the pitch,,100
+一軍,first team,,100
+三人斬り,putting down three batters in order,,100
+三冠王,Triple Crown winner,,100
+三塁打,triple,,100
+三塁線ぎり,just inside 3rdbase line,,100
+三振,strikeout,,100
+三振をしとめる,strike him out,,100
+三振を奪う,to strike out,,100
+三遊間,shortstop-third base gap,,100
+上半身,upper body,,100
+下半身,lower body,,100
+下半身のキレを出す,to get the lower body warmed up,,100
+下半身作り,lower body training,,100
+下投げ,underarm,,100
+不振,slump,,100
+中堅フェンス,center field wall,,100
+中堅手,center fielder,,100
+中断する,to suspend,,100
+中継ぎ投手,middle reliever,,100
+中継放映権料,broadcast rights fee,,100
+中継放送,live broadcast,,100
+主催,sponsorship,,100
+主砲,heavy hitter,,100
+乱調スタート,rough start,,100
+事業団野球,industrial league baseball,,100
+二打席目,second time up,,100
+二軍,farm team,,100
+交換トレード,player exchange trade,,100
+人工芝,artificial turf,,100
+代打,pinch hitter,,100
+任命,appointment,,100
+低めに集まる,to keep the ball low,,100
+低迷,slump,,100
+体力,physical strength,,100
+体力測定,physical fitness test,,100
+体罰,"hazing, corporal punishment by coach",,100
+体調,physical condition,,100
+価値ある安打,big hit,,100
+便利屋,"all-around player, utility player",,100
+保留条項,reserve clause,,100
+保留条項撤廃,abolishing the reserve clause,,100
+借金返済,get back above .500,,100
+先制,opening lead,,100
+先制チャンス,chance to get the first runs,,100
+先発,starting pitcher,,100
+先発メンバー,starting lineup,,100
+先発投手,starting pitcher,,100
+全力を尽くした,give one's all,,100
+八百長試合,thrown game,,100
+公式記録,official scorer's record,,100
+公式記録員,official scorer,,100
+内野ゴロで一塁に生きる,beat out an infield grounder,,100
+内野手,infielder,,100
+凡打,weak hit,,100
+凡退,retires the side in order,,100
+出場停止,game suspension,,100
+出塁率,on-base percentage,,100
+切り札,"trump card, ace-in-the-hole",,100
+切り目,gap in the lineup,,100
+初球攻撃,to challenge with first pitch,,100
+助っ人,helper; foreign player as mercenary,,100
+労働市場の流動化,labor market movement,,100
+勝ち越し,winning more than half of one's games,,100
+勝利投手,winning pitcher,,100
+勝利至上主義,philosophy of victory at all cost,,100
+医療担当,head of medical treatment services,,100
+協議交渉委員会,mediation committee,,100
+即戦力,immediate impact,,100
+反対方向に打つ,hit to opposite field,,100
+反射,reflex,,100
+反撃する,to rally,,100
+収益,profit,,100
+右中間,between right & center,,100
+右翼手,right fielder,,100
+右膝捻挫,right knee sprain,,100
+合議制,decision-making by consultation,,100
+同点,tied score,,100
+同点となる走者,tying runner,,100
+四球を選ぶ,to draw a walk,,100
+四番打者,clean-up hitter,,100
+土台作り,building a foundation,,100
+在野,out-of-office,,100
+執念,tenacity,,100
+報復のビーンボール,revenge bean ball,,100
+塁に出る,to get on base,,100
+売店収入,concessions income,,100
+変化球,breaking ball,,100
+外国人選手,foreign player,,100
+外角,away,,100
+外角カーブに食らいつく,to bite at an outside curve,,100
+外野手,outfielder,,100
+大リーグ志向,wanting to go to the MLB,,100
+大リーグ流出,losing players to the MLB,,100
+大型左腕,big lefty,,100
+大当たり,big hit,,100
+大手会社,major corporations,,100
+天敵,arch enemy,,100
+天然芝,natural turf,,100
+契約を打ち切る,break a contract,,100
+契約交渉,contract negotiations,,100
+契約更新,contract renewal,,100
+契約更新・更改,contract renewal,,100
+契約社員,contract employee,,100
+好調な打者,hot hitter,,100
+守備ミス,fielding error,,100
+守備神,ace stopper,,100
+安打,hit,,100
+安打・得点を許す,to give up hit/run,,100
+完全子会社,wholly-owned subsidiary,,100
+完封,shutout,,100
+完投する,complete game,,100
+定員,capacity,,100
+実況アナウンサー,play-by-play announcer,,100
+就任,take office,,100
+左翼上段,right field upper deck,,100
+左翼手,left fielder,,100
+左翼隅・席,left field corner,,100
+平凡なフライ,routine fly ball,,100
+年俸,yearly salary,,100
+引っ張る,to pull the ball,,100
+強打する,power hitting,,100
+強打者,power hitter,,100
+強振,big swing,,100
+強肩,strong arm,,100
+当て馬,reserve player,,100
+後任,"replacement, successor",,100
+後逸,lets it through,,100
+快速球,fastball,,100
+惜敗する,"to lose a close game, barely lose",,100
+戦力,competitive strength,,100
+戦力外,to be no longer part of a team's plan,,100
+戦力外通知,notification of contract termination,,100
+戶別配達or宅配,home delivery,,100
+手堅い戦法,hard-nosed tactics,,100
+打ち上げる,to launch the ball,,100
+打ち捲る,to pound a pitcher,,100
+打ち込む,to smash the ball,,100
+打席に立つ・入る,step into the batter's box/ up to bat,,100
+打撃不振に陥る,fall into slump,,100
+打撃練習,batting practice,,100
+打点,RBI,,100
+打球面,hitting side of bat,,100
+打者を打席に送る,send to the plate,,100
+打者一巡,bat around,,100
+打順組み替え,putting together a batting order,,100
+技術指導,technical guidance,,100
+抑える,to stop,,100
+投げ込みする,throw hard,,100
+投手,pitcher,,100
+投手をリードする,catcher directing a pitcher,,100
+投手を引っ込める,to pull a pitcher,,100
+投手プレート,pitcher rubber,,100
+投手戦,pitchers' duel,,100
+投球する,"to pitch, to throw",,100
+投球を見送る,take a pitch,,100
+投球を見逃す,take a pitch,,100
+投球動作,pitcher's windup,,100
+抗議,disputing a call,,100
+持分法適用会社,equity method affiliate,,100
+指名打者,designated hitter,,100
+指揮,"command, control",,100
+指揮を執る,to take control,,100
+振りは鋭い,sharp swing,,100
+振り子打法,pendulum swing,,100
+捕手,catcher,,100
+捕球,fielding the ball,,100
+捕逸,passed ball,,100
+捻挫,sprain,,100
+接戦,close game,,100
+控え選手,reserve player,,100
+支出収入,expenses and income,,100
+放出,release,,100
+放棄試合,forfeited game,,100
+故障者リスト,injury list,,100
+敗戦投手,losing pitcher,,100
+新規参入,new entry,,100
+日本シリーズ,Japan Series,,100
+日本プロ野球機構,Japanese Professional Baseball,,100
+日本プロ野球選手会,Japan Professional Baseball Players Association,,100
+昇格させる,to bring up,,100
+暴騰,wild pitch,,100
+最下位,last place in the standings,,100
+最下位脱出,getting out of last place,,100
+有利なカウント,favorable count,,100
+札止め,sellout,,100
+柵越え,over the fence,,100
+根性,"spirit, guts",,100
+構える位置,batting stance position,,100
+横手投げ,sidearm,,100
+欠場する・させる,to miss a game /to take out,,100
+次打者,on-deck batter,,100
+正念場,"crunch time, moment of truth",,100
+歩かせる,to walk,,100
+死球,hit by pitch,,100
+永久追放,lifetime banishment,,100
+決勝打,winning hit,,100
+決起集会,team pep meeting,,100
+治らず長引く怪我,lingering injury,,100
+流し打ち,opposite-field hit,,100
+流せる,hit to the opposite field,,100
+浅い・深いセンター,shallow/deep center,,100
+満塁,bases loaded,,100
+満塁にする,to load the bases,,100
+滑り込み,sliding,,100
+滑り込みセーフ,safe by sliding,,100
+滑り込みトラード,sliding trade,,100
+激励会,encouragement party,,100
+火消し投手,fireman,,100
+物の投げ込み,throwing things on to the field,,100
+特別版,special issue,,100
+特守,extra fielding practice,,100
+特打,extra batting practice,,100
+犠打,sacrifice hit,,100
+犠牲バント,sacrifice bunt,,100
+独断制,arbitrary decision-making,,100
+独走,to lead league from start to finish,,100
+獲得,acquisition,,100
+球の切れ,late movement,,100
+球団,baseball club,,100
+球団の売値,club selling price,,100
+球団の評価額,book value,,100
+球団新設,founding a new club,,100
+球団首脳,club authorities,,100
+球数,pitch count,,100
+球界再編,reorganization of JPB,,100
+球速,velocity,,100
+甘えボール,easy pitch,,100
+生放送,live broadcast,,100
+生還する,"to reach home plate, cross the plate",,100
+用兵,tactics,,100
+登板,appearance,,100
+登録抹消,remove from registry,,100
+監督,manager,,100
+直球,fastball,,100
+真ん中,right down the middle,,100
+真ん中低め,down the middle and low,,100
+真ん中高め,down the middle and high,,100
+硬式野球,hardball baseball,,100
+確認,confirmation,,100
+神聖なグラウンド,sacred ground,,100
+移籍の自由,free player movement,,100
+種,"topic, story idea",,100
+穴埋め,filling a hole in roster,,100
+空振り三振,strikeout swinging,,100
+立ち上がりが不安定,shaky start,,100
+立ち応援禁止,no Standing Up to Cheer,,100
+立ち直る,to settle down,,100
+筆頭候補,top candidate,,100
+筋肉,muscles,,100
+筋骨たくましい,muscular,,100
+筋骨構造,muscle and bone structure,,100
+粘り強い,steady,,100
+精神力,strength of spirit,,100
+紅白戦,intra-squad game,,100
+組閣,forming a coaching staff,,100
+継投する,to pull a pitcher,,100
+続投する,to leave a pitcher in,,100
+緊張感,being tense,,100
+緊急役員会,emergency executive officers' meeting,,100
+縫い目,baseball stitches,,100
+職業野球,occupational baseball,,100
+肉破れ,"muscle pull, strain",,100
+肘,elbow,,100
+肩が強い,strong shoulder,,100
+背番号,number on back of uniform,,100
+背筋,back muscles,,100
+脹脛,calf,,100
+腕,arm,,100
+腰,hips,,100
+腰の回旋動作,waist rotation,,100
+腹筋,stomach muscles,,100
+膝,knee,,100
+自信感,self-confidence,,100
+衛星放送,satellite broadcasting,,100
+表皮,baseball cover,,100
+補強,reinforcements,,100
+見習い,apprentice learning,,100
+見習う,to apprentice,,100
+見逃しの三振をする,strikeout looking,,100
+視聴率,audience rate,,100
+観客,spectators,,100
+観客動員,attracting fans,,100
+解任,dismissal,,100
+記録表,score sheet,,100
+誤算,miscalculation,,100
+豪速球,smoking fastball,,100
+負けぐせ,loser attitude,,100
+負けない意識,trying hard not to lose,,100
+負け勝負,losing game,,100
+負け犬,loser,,100
+負け犬根性,"losing attitude, spirit",,100
+負け癖がつく,losing attitude,,100
+負傷した選手,injured player,,100
+貯金・借金,above/below .500,,100
+贔屓,favorite team,,100
+走塁なしで,bases empty,,100
+走者を迎え入れる,to bring in runner,,100
+走者を進塁させる,to advance runner,,100
+足の傷害,leg injury,,100
+足首,ankle,,100
+身体,"body, health",,100
+軟式野球,rubber-ball baseball,,100
+転任,reassignment,,100
+辞任,resignation,,100
+追撃プレッシャー,pressure of being chased,,100
+退任,resignation,,100
+退団,leave the team,,100
+送りバント,sacrifice bunt,,100
+逃げ切り勝ち,hanging on for a win,,100
+逆指名,team selection by draft player,,100
+逆転,come-from-behind,,100
+通過する,to send thru the gap,,100
+連結子会社,consolidated subsidiary,,100
+連続安打,hitting streak,,100
+進塁する・させる,to advance,,100
+遅いボール,off-speed pitch,,100
+遊撃手,shortstop,,100
+違和感,"malaise, uncomfortable feeling",,100
+選定作業,picking new personnel,,100
+選抜,selection,,100
+采配,managing,,100
+采配を振る,to take command,,100
+重盗,double steal,,100
+野手,fielder,,100
+野次,jeering,,100
+野球界,baseball world,,100
+金銭トレード,cash trade,,100
+開幕ダッシュ,getting off to fast start,,100
+関⻄スポッツ記者クラッブ,kansai Sports Correspondents Club,,100
+障害,"damage, blockage",,100
+障害評価,injury assessment,,100
+集中力,concentration,,100
+電光板,scoreboard,,100
+非自責点,unearned run,,100
+順位表,team standings,,100
+風に乗ったホームラン,wind-aided HR,,100
+優勝争い,fighting for first-place,,100
+駆け引き,"gamesmanship, manuvering",,100
+験担ぎ,to be superstitious,,100
+高めにくるカーブ,hanging curve,,100
+野球殿堂,Hall of Fame,,100

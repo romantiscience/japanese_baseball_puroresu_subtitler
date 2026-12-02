@@ -1,0 +1,127 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,625708,e=>{"use strict";var t=e.i(271645),n=e.i(229315),r=e.i(760620),i=e.i(605335),o=e.i(757666),a=e.i(566745),s=e.i(290219),l=e.i(930780),u=e.i(362834),c=e.i(931888),d=e.i(747350),p=e.i(513259),f=e.i(181452),g=e.i(132652);let h=o.F&&o.G;e.s(["f",0,function(e,o={}){let m="rootStore"in e?e.rootStore:e,{events:v,dataRef:x}=m.context,{enabled:b=!0,delay:y}=o,C=t.useRef(!1),S=t.useRef(null),R=(0,a.e)(),T=t.useRef(!0);t.useEffect(()=>{let e=m.select("domReferenceElement");if(!b)return;let t=(0,n.K)(e);return(0,i.f)((0,r.f)(t,"blur",function(){let e=m.select("domReferenceElement");!m.select("open")&&(0,n.E)(e)&&e===(0,l.T)((0,s.f)(e))&&(C.current=!0)}),h&&(0,r.f)(t,"keydown",function(){T.current=!0},!0),h&&(0,r.f)(t,"pointerdown",function(){T.current=!1},!0))},[m,b]),t.useEffect(()=>{if(b)return v.on("openchange",e),()=>{v.off("openchange",e)};function e(e){if(e.reason===d.f.triggerPress||e.reason===p.f.escapeKey){let e=m.select("domReferenceElement");(0,n.m)(e)&&(S.current=e,C.current=!0)}}},[v,b,m]);let P=t.useMemo(()=>({onMouseLeave(){C.current=!1,S.current=null},onFocus(e){let t=e.currentTarget;if(C.current){if(S.current===t)return;C.current=!1,S.current=null}let r=(0,l.Z)(e.nativeEvent);if((0,n.m)(r)){if(h&&!e.relatedTarget){if(!T.current&&!(0,u.Q)(r))return}else if(!(0,u.F)(r))return}let i=(0,u.x)(e.relatedTarget,m.context.triggerElements),{nativeEvent:o,currentTarget:a}=e,s="function"==typeof y?y():y;m.select("open")&&i||0===s||void 0===s?m.setOpen(!0,(0,c.j)(f.f.triggerFocus,o,a)):R.start(s,()=>{C.current||m.setOpen(!0,(0,c.j)(f.f.triggerFocus,o,a))})},onBlur(e){C.current=!1,S.current=null;let t=e.relatedTarget,r=e.nativeEvent,i=(0,n.m)(t)&&t.hasAttribute((0,g.f)("focus-guard"))&&"outside"===t.getAttribute("data-type");R.start(0,()=>{let e=m.select("domReferenceElement"),n=(0,l.T)((0,s.f)(e));if(!t&&n===e||(0,l.I)(x.current.floatingContext?.refs.floating.current,n)||(0,l.I)(e,n)||i)return;let o=t??n;(0,u.x)(o,m.context.triggerElements)||m.setOpen(!1,(0,c.j)(f.f.triggerFocus,r))})}}),[x,m,R,y]);return t.useMemo(()=>b?{reference:P,trigger:P}:{},[b,P])}])},181452,e=>{"use strict";var t=e.i(965917);e.s(["f",0,t])},424054,302014,389277,e=>{"use strict";var t=e.i(271645),n=e.i(203851),r=e.i(58509),i=e.i(500977),o=e.i(679930),a=e.i(874949),s=e.i(933605),l=e.i(789633),u=e.i(931888),c=e.i(258642),d=e.i(174080),p=e.i(783921),f=e.i(598263),g=e.i(630628),h=e.i(206157),m=e.i(210056),v=e.i(181452),x=e.i(747350),b=e.i(513259),y=e.i(600628),C=e.i(769375);let S={...y.j,disabled:(0,p.f)(e=>e.disabled),instantType:(0,p.f)(e=>e.instantType),isInstantPhase:(0,p.f)(e=>e.isInstantPhase),trackCursorAxis:(0,p.f)(e=>e.trackCursorAxis),disableHoverablePopup:(0,p.f)(e=>e.disableHoverablePopup),lastOpenChangeReason:(0,p.f)(e=>e.openChangeReason),closeOnClick:(0,p.f)(e=>e.closeOnClick),closeDelay:(0,p.f)(e=>e.closeDelay),hasViewport:(0,p.f)(e=>e.hasViewport)};class R extends f.f{constructor(e){super({...{...(0,y.i)(),disabled:!1,instantType:void 0,isInstantPhase:!1,trackCursorAxis:"none",disableHoverablePopup:!1,openChangeReason:null,closeOnClick:!0,closeDelay:0,hasViewport:!1},...e},{popupRef:t.createRef(),onOpenChange:void 0,onOpenChangeComplete:void 0,triggerElements:new C.f},S)}setOpen=(e,t)=>{let n=t.reason,r=n===m.f.triggerHover,i=e&&n===v.f.triggerFocus,o=!e&&(n===x.f.triggerPress||n===b.f.escapeKey);if(t.preventUnmountOnClose=()=>{this.set("preventUnmountingOnClose",!0)},this.context.onOpenChange?.(e,t),t.isCanceled)return;this.state.floatingRootContext.dispatchOpenChange(e,t);let a=()=>{let r={open:e,openChangeReason:n};i?r.instantType="focus":o?r.instantType="dismiss":n===m.f.triggerHover&&(r.instantType=void 0);let a=t.trigger?.id??null;(a||e)&&(r.activeTriggerId=a,r.activeTriggerElement=t.trigger??null),this.update(r)};r?d.flushSync(a):a()};static useStore(e,t){let n=(0,g.f)(()=>new R(t)).current,r=e??n,i=(0,h.f)({popupStore:r,onOpenChange:r.setOpen});return r.state.floatingRootContext=i,r}}var T=e.i(965917),T=T,P=e.i(202548),O=e.i(510188),w=e.i(843476);let E=(0,n.U)(function(e){let{disabled:n=!1,defaultOpen:d=!1,open:p,disableHoverablePopup:f=!1,trackCursorAxis:g="none",actionsRef:h,onOpenChange:m,onOpenChangeComplete:v,handle:x,triggerId:b,defaultTriggerId:y=null,children:C}=e,S=R.useStore(x?.store,{open:d,openProp:p,activeTriggerId:y,triggerIdProp:b});(0,r.f)(()=>{void 0===p&&!1===S.state.open&&!0===d&&S.update({open:!0,activeTriggerId:y})}),S.useControlledProp("openProp",p),S.useControlledProp("triggerIdProp",b),S.useContextCallback("onOpenChange",m),S.useContextCallback("onOpenChangeComplete",v);let E=S.useState("open"),I=!n&&E,j=S.useState("activeTriggerId"),A=S.useState("payload");S.useSyncedValues({trackCursorAxis:g,disableHoverablePopup:f}),(0,i.f)(()=>{E&&n&&S.setOpen(!1,(0,u.j)(T.disabled))},[E,n,S]),S.useSyncedValue("disabled",n),(0,c.z)(S);let{forceUnmount:k,transitionStatus:D}=(0,c.L)(I,S),M=S.select("floatingRootContext"),$=S.useState("isInstantPhase"),B=S.useState("instantType"),_=S.useState("lastOpenChangeReason"),U=t.useRef(null);(0,i.f)(()=>{"ending"===D&&_===P.f.none||"ending"!==D&&$?("delay"!==B&&(U.current=B),S.set("instantType","delay")):null!==U.current&&(S.set("instantType",U.current),U.current=null)},[D,$,_,B,S]),(0,i.f)(()=>{I&&null==j&&S.set("payload",void 0)},[S,j,I]);let V=t.useCallback(()=>{S.setOpen(!1,(0,u.j)(O.f.imperativeAction))},[S]);t.useImperativeHandle(h,()=>({unmount:k,close:V}),[k,V]);let z=(0,s.f)(M,{enabled:!n,referencePress:()=>S.select("closeOnClick")}),F=(0,a.f)(M,{enabled:!n&&"none"!==g,axis:"none"===g?void 0:g}),{getReferenceProps:H,getFloatingProps:L,getTriggerProps:Z}=(0,l.f)([z,F]),G=t.useMemo(()=>H(),[H]),K=t.useMemo(()=>Z(),[Z]),N=t.useMemo(()=>L(),[L]);return S.useSyncedValues({activeTriggerProps:G,inactiveTriggerProps:K,popupProps:N}),(0,w.jsx)(o.u.Provider,{value:S,children:"function"==typeof C?C({payload:A}):C})});e.s(["f",0,E],424054);let I=t.createContext(void 0);e.s(["d",0,I,"L",0,function(){return t.useContext(I)}],302014);var j=e.i(566745),A=e.i(769356);let k=t.createContext({hasProvider:!1,timeoutMs:0,delayRef:{current:0},initialDelayRef:{current:0},timeout:new j.U,currentIdRef:{current:null},currentContextRef:{current:null}});e.s(["Z",0,function(e){let{children:n,delay:r,timeoutMs:i=0}=e,o=t.useRef(r),a=t.useRef(r),s=t.useRef(null),l=t.useRef(null),u=(0,j.e)();return(0,w.jsx)(k.Provider,{value:t.useMemo(()=>({hasProvider:!0,delayRef:o,initialDelayRef:a,currentIdRef:s,timeoutMs:i,currentContextRef:l,timeout:u}),[i,u]),children:n})},"D",0,function(e,n={open:!1}){let r="rootStore"in e?e.rootStore:e,o=r.useState("floatingId"),{open:a}=n,{currentIdRef:s,delayRef:l,timeoutMs:c,initialDelayRef:d,currentContextRef:p,hasProvider:f,timeout:g}=t.useContext(k),[h,m]=t.useState(!1);return(0,i.f)(()=>{function e(){m(!1),p.current?.setIsInstantPhase(!1),s.current=null,p.current=null,l.current=d.current}if(s.current&&!a&&s.current===o){if(m(!1),c)return g.start(c,()=>{r.select("open")||s.current&&s.current!==o||e()}),()=>{g.clear()};e()}},[a,o,s,l,c,d,p,g,r]),(0,i.f)(()=>{if(!a)return;let e=p.current,t=s.current;g.clear(),p.current={onOpenChange:r.setOpen,setIsInstantPhase:m},s.current=o,l.current={open:0,close:(0,A.c)(d.current,"close")},null!==t&&t!==o?(m(!0),e?.setIsInstantPhase(!0),e?.onOpenChange(!1,(0,u.j)(P.f.none))):(m(!1),e?.setIsInstantPhase(!1))},[a,o,r,s,l,c,d,p,g]),(0,i.f)(()=>()=>{p.current=null},[p]),t.useMemo(()=>({hasProvider:f,delayRef:l,isInstantPhase:h}),[f,l,h])}],389277)},679930,874949,e=>{"use strict";var t=e.i(367805),n=e.i(271645);let r=n.createContext(void 0);e.s(["u",0,r,"Z",0,function(e){let i=n.useContext(r);if(void 0===i&&!e)throw Error((0,t.f)(72));return i}],679930);var i=e.i(229315),o=e.i(760620),a=e.i(676477),s=e.i(930780),l=e.i(282033);function u(e){return null!=e&&null!=e.clientX}e.s(["f",0,function(e,t={}){let r="rootStore"in e?e.rootStore:e,c=r.useState("open"),d=r.useState("floatingElement"),p=r.useState("domReferenceElement"),f=r.context.dataRef,{enabled:g=!0,axis:h="both"}=t,m=n.useRef(!1),v=n.useRef(null),[x,b]=n.useState(),[y,C]=n.useState([]),S=(0,a.f)((e,t,n)=>{if(!m.current&&(!f.current.openEvent||u(f.current.openEvent))){var i,o;let a,s,l;r.set("positionReference",(i=n??p,o={x:e,y:t,axis:h,dataRef:f,pointerType:x},a=null,s=null,l=!1,{contextElement:i||void 0,getBoundingClientRect(){let e=i?.getBoundingClientRect()||{width:0,height:0,x:0,y:0},t="x"===o.axis||"both"===o.axis,n="y"===o.axis||"both"===o.axis,r=["mouseenter","mousemove"].includes(o.dataRef.current.openEvent?.type||"")&&"touch"!==o.pointerType,u=e.width,c=e.height,d=e.x,p=e.y;return null==a&&o.x&&t&&(a=e.x-o.x),null==s&&o.y&&n&&(s=e.y-o.y),d-=a||0,p-=s||0,u=0,c=0,!l||r?(u="y"===o.axis?e.width:0,c="x"===o.axis?e.height:0,d=t&&null!=o.x?o.x:d,p=n&&null!=o.y?o.y:p):l&&!r&&(c="x"===o.axis?e.height:c,u="y"===o.axis?e.width:u),l=!0,{width:u,height:c,x:d,y:p,top:p,right:d+u,bottom:p+c,left:d}}}))}}),R=(0,a.f)(e=>{c?v.current||C([]):S(e.clientX,e.clientY,e.currentTarget)}),T=(0,l.J)(x)?d:c,P=n.useCallback(()=>{if(!T||!g)return;let e=(0,i.K)(d);if(!f.current.openEvent||u(f.current.openEvent))return v.current=(0,o.f)(e,"mousemove",function(e){let t=(0,s.Z)(e);(0,s.I)(d,t)?(v.current?.(),v.current=null):S(e.clientX,e.clientY)}),()=>{v.current?.(),v.current=null};r.set("positionReference",p)},[T,g,d,f,p,r,S]);n.useEffect(()=>P(),[P,y]),n.useEffect(()=>{g&&!d&&(m.current=!1)},[g,d]),n.useEffect(()=>{!g&&c&&(m.current=!0)},[g,c]);let O=n.useMemo(()=>{function e(e){b(e.pointerType)}return{onPointerDown:e,onPointerEnter:e,onMouseMove:R,onMouseEnter:R}},[R]);return n.useMemo(()=>g?{reference:O,trigger:O}:{},[g,O])}],874949)},540016,e=>{"use strict";e.i(247167);var t=e.i(271645),n=e.i(174080),r=e.i(937692),i=e.i(843476);let o=t.forwardRef(function(e,o){let{children:a,container:s,className:l,render:u,style:c,...d}=e,{portalNode:p,portalSubtree:f}=(0,r.o)({container:s,ref:o,componentProps:e,elementProps:d});return f||p?(0,i.jsxs)(t.Fragment,{children:[f,p&&n.createPortal(a,p)]}):null});e.s(["f",0,o])},886212,e=>{"use strict";var t=e.i(857727),n=e.i(271645),r=e.i(884364),i=e.i(972472),o=e.i(906504),a=e.i(342944),s=e.i(895819),l=e.i(913914);let u=(0,r.q)("from{transform:rotate(0deg);}to{transform:rotate(360deg);}"),c={small:5,medium:8,large:12},d=Object.freeze({small:18,medium:20,large:24}),p=e=>n.default.isValidElement(e)&&e.type!==n.default.Fragment&&e.props?.fontSize===void 0&&e.props?.size===void 0?"string"==typeof e.type?n.default.cloneElement(e,{"data-paji-icon-auto":""}):n.default.cloneElement(e,{fontSize:"inherit","data-paji-icon-auto":""}):e,f={small:14,medium:16,large:18},g={small:-8,medium:-4,large:0},h=n.default.createContext(void 0),m=n.default.memo(function({children:e,className:m,color:v="default",disabled:x,loading:b=!1,size:y="medium",iconSize:C="auto",expandHitArea:S,tooltip:R,css:T,type:P="button",...O}){let w=(0,o.f)(),E=n.default.useContext(h),I=!0===S?"expand":!1===S?"none":"box"===E?"box":"expand",j=O["aria-label"]||("string"==typeof R?R:void 0),A=((e,t)=>{if("inherit"===e)return null;let n=d[t]??d.medium;return"auto"===e||void 0===e?n:d[e]??n})(C,y),k=null!==A,D=A??d[y]??d.medium,M=n.default.useMemo(()=>{let e="inherit"===v?"inherit":w.palette[v]?.main||w.palette.action.active,t="inherit"===v?w.palette.action.hover:(0,a._)(e,w.palette.action.hoverOpacity),n=w.typography.pxToRem?w.typography.pxToRem(D):`${D}px`,i=c[y]||c.medium,o=((e="medium",t=!0)=>t?g[e]??g.medium:0)(y,"expand"===I),l=f[y]||f.medium,d=r.m`
+      align-items: center;
+      background-color: transparent;
+      border: 0;
+      border-radius: 50%;
+      color: ${e};
+      cursor: pointer;
+      display: inline-flex;
+      flex: 0 0 auto;
+      font-size: ${n};
+      justify-content: center;
+      padding: ${i}px;
+      position: relative;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 150ms, box-shadow 150ms;
+      outline: 0;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      user-select: none;
+      vertical-align: middle;
+
+      /* box 觸控熱區模式（版型 toolbar 契約，見 IconButtonTouchTargetContext）：按鈕
+         本身撐到至少 44×44px，取代 ::after 外擴——toolbar 密排場景兩者互斥
+         （BUG-012）。hitAreaInset 已在上面算成 0，下面的 ::after 規則會自動不渲染，
+         兩者不會疊加生效。 */
+      ${"box"===I&&(0,r.m)("box-sizing:border-box;min-width:44px;min-height:44px;")}
+
+      /* Ensure child SVG/Icon is centered。維持直接子層選擇器：呼叫端普遍以同樣的
+         直接子層規則覆寫 icon 尺寸與堆疊（main Counter 的 viewIconButton、splitly
+         travel UnscheduledColumn 的 addIcon），放寬成後代選擇器等於默許 children
+         多包一層 wrapper——那會讓那些呼叫端規則靜默失配。loading 時 children 才
+         下降一層，屆時由 childrenWrapper 自己負責置中（見下）。 */
+      & > svg {
+        display: block;
+      }
+
+      /* [2026-09-23 方案 C] 刻意不加 NOT_DISABLED_OR_LOADING_GUARD（Button／
+         ConfirmDialog／SplitExtendedFab 仍沿用該 guard，此檔是唯一例外）。
+         (a) 下面 DISABLED_OR_LOADING_SELECTOR 區塊已把 disabled／loading 態設成
+         pointer-events: none——瀏覽器不會對該元素觸發 :hover 匹配，guard 在這裡
+         純粹是特異度武器，唯一實際效果是把呼叫端裸寫的 &:hover 規則擠掉——兩個
+         :not() 各自再加一級，guard 版是 (0,4,0)（class + :hover + :disabled +
+         屬性選擇器），穩穩蓋過呼叫端裸寫的 (0,2,0)，連 &&:hover 這種 (0,3,0)
+         的繞法都贏不了（2026-09-23 Playwright 逐級夾測實證）。
+         三引擎（chromium／firefox／webkit）Playwright 實測 2026-09-23：拿掉 guard 後
+         base 的 &:hover 降為 (0,2,0)，與呼叫端裸寫同級，此時由 (b) 的組合順序決定勝負；
+         disabled／loading 態 hover 底色仍不出現（負對照皆通過），呼叫端 &:hover 確實覆寫成功。
+         (b) 本規則依賴下方 css={[styles.root, styles.iconAutoSize, cssProp]}
+         （cssProp 排最後）的組合順序才能讓呼叫端覆寫生效——這是刻意的公開契約，
+         改動組合順序（把 cssProp 移到 root 之前，或插入其他規則於 cssProp 之後）會讓
+         呼叫端的 &:hover 靜默失配，不會有任何 gate 變紅。
+         ⚠️ 編輯本段時注意：這裡是 css 標籤模板字面量內的註解，禁止出現任何反引號字元
+         ——反引號會提前結束外層模板字面量，造成 SWC/Babel 解析錯誤且指向下面看似無關的行。 */
+      &:hover {
+        background-color: ${t};
+      }
+
+      /* 不使用 :focus-visible 樣式，因為 base-ui dialog focus trap 會誤觸發。
+         待 base-ui 支援 .focus({ focusVisible }) 後再重新啟用。 */
+
+      /* [BUG-159 修復] 處理中不一定有原生 disabled（loading-only 時改標記
+         BUTTON_LOADING_DATA_ATTR，保留焦點），純 &:disabled 選擇器因此照不到那個
+         狀態；改用同時認 :disabled 與該 data 屬性的複合選擇器（見
+         ./_shared/loadingAffordance，與 Button 同一套）。 */
+      ${s.V} {
+        color: ${w.palette.action.disabled};
+        cursor: default;
+        pointer-events: none;
+      }
+
+      /* 觸控目標擴張（hit area expansion）
+         用絕對定位 ::after 在不改變視覺尺寸的情況下擴大可點擊面積，
+         確保符合設計規範 §3.7「手機可點擊區域至少 44×44 px」。
+         密排 / 巢狀場景要傳 expandHitArea={false}（理由見檔頭註解）。 */
+      &::after {
+        content: '';
+        position: absolute;
+        inset: ${o}px;
+        display: ${0!==o?"block":"none"};
+      }
+    `,p=k?(0,r.m)("& >:where([data-paji-icon-auto]),& >:where([data-paji-icon-auto]) svg,& > span >:where([data-paji-icon-auto]),& > span >:where([data-paji-icon-auto]) svg{width:",A,"px;height:",A,"px;}"):null;return{root:d,iconAutoSize:p,childrenWrapper:r.m`
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      /* root 的置中規則以直接子層限定，svg 在這層時吃不到，於此補上 */
+      & > svg {
+        display: block;
+      }
+    `,spinnerOverlay:r.m`
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: ${l}px;
+      height: ${l}px;
+
+      &::after {
+        content: '';
+        display: block;
+        width: ${l}px;
+        height: ${l}px;
+        border: 2px solid currentColor;
+        border-top-color: transparent;
+        border-radius: 50%;
+        animation: ${u} 0.75s linear infinite;
+        opacity: 0.8;
+      }
+    `}},[v,y,I,w,D,k,A]),$=k?n.default.Children.map(e,p):e,B=(0,t.j)(i.f,{"aria-label":j,className:m,css:[M.root,M.iconAutoSize,T].filter(Boolean),...(0,s.l)({disabled:x,loading:b}),type:P,...O,"data-icon-button-touch-target":"box"===I?"box":void 0,children:[b?(0,t.s)("span",{css:M.childrenWrapper,style:{opacity:0},children:$}):$,b&&(0,t.s)("span",{css:M.spinnerOverlay,"aria-hidden":"true","data-testid":"icon-button-loading-spinner"})]});return R?(0,t.s)(l.U,{title:R,children:(0,t.s)("span",{style:{display:"inline-flex"},children:B})}):B});e.s(["f",0,m])},913914,e=>{"use strict";var t,n=e.i(857727),r=e.i(271645),i=e.i(884364),o=e.i(424054),a=e.i(367805),s=e.i(203851),l=e.i(679930),u=e.i(383590),c=e.i(269095),d=e.i(258642),p=e.i(986790),f=e.i(302014),g=e.i(437287),h=e.i(389277),m=e.i(625708),v=e.i(397254);let x=((t={})[t.popupOpen=u.Y.popupOpen]="popupOpen",t.triggerDisabled="data-trigger-disabled",t),b=(0,s.u)(function(e,t){let{className:n,render:i,handle:o,payload:s,disabled:b,delay:y,closeOnClick:C=!0,closeDelay:S,id:R,style:T,...P}=e,O=(0,l.Z)(!0),w=o?.store??O;if(!w)throw Error((0,a.f)(82));let E=(0,p.f)(R),I=w.useState("isTriggerActive",E),j=w.useState("isOpenedByTrigger",E),A=w.useState("floatingRootContext"),k=r.useRef(null),D=y??600,M=S??0,{registerTrigger:$,isMountedByThisTrigger:B}=(0,d.F)(E,k,w,{payload:s,closeOnClick:C,closeDelay:M}),_=(0,f.L)(),{delayRef:U,isInstantPhase:V,hasProvider:z}=(0,h.D)(A,{open:j});w.useSyncedValue("isInstantPhase",V);let F=w.useState("disabled"),H=b??F,L=w.useState("trackCursorAxis"),Z=w.useState("disableHoverablePopup"),G=(0,v.f)(A,{enabled:!H,mouseOnly:!0,move:!1,handleClose:Z||"both"===L?null:(0,g.f)(),restMs(){let e=_?.delay,t="object"==typeof U.current?U.current.open:void 0,n=D;return z&&(n=0!==t?y??e??D:0),n},delay(){let e="object"==typeof U.current?U.current.close:void 0,t=M;return null==S&&z&&(t=e),{close:t}},triggerElementRef:k,isActiveTrigger:I,isClosing:()=>"ending"===w.select("transitionStatus")}),K=(0,m.f)(A,{enabled:!H}).reference,N=w.useState("triggerProps",B);return(0,c.f)("button",e,{state:{open:j},ref:[t,$,k],props:[G,K,N,{onPointerDown(){w.set("closeOnClick",C)},id:E,[x.triggerDisabled]:H?"":void 0},P],stateAttributesMapping:u.J})}),y=r.createContext(void 0);var C=e.i(540016),S=e.i(843476);let R=r.forwardRef(function(e,t){let{keepMounted:n=!1,...r}=e;return(0,l.Z)().useState("mounted")||n?(0,S.jsx)(y.Provider,{value:n,children:(0,S.jsx)(C.f,{ref:t,...r})}):null}),T=r.createContext(void 0);function P(){let e=r.useContext(T);if(void 0===e)throw Error((0,a.f)(71));return e}var O=e.i(56590),w=e.i(905066),E=e.i(767569),I=e.i(844380);let j=r.forwardRef(function(e,t){let{render:n,className:i,anchor:o,positionMethod:s="absolute",side:u="top",align:c="center",sideOffset:d=0,alignOffset:p=0,collisionBoundary:f="clipping-ancestors",collisionPadding:g=5,arrowPadding:h=5,sticky:m=!1,disableAnchorTracking:v=!1,collisionAvoidance:x=w.n,style:b,...C}=e,R=(0,l.Z)(),P=function(){let e=r.useContext(y);if(void 0===e)throw Error((0,a.f)(70));return e}(),j=R.useState("open"),A=R.useState("mounted"),k=R.useState("trackCursorAxis"),D=R.useState("disableHoverablePopup"),M=R.useState("floatingRootContext"),$=R.useState("instantType"),B=R.useState("transitionStatus"),_=R.useState("hasViewport"),U=(0,O.f)({anchor:o,positionMethod:s,floatingRootContext:M,mounted:A,side:u,sideOffset:d,align:c,alignOffset:p,collisionBoundary:f,collisionPadding:g,sticky:m,arrowPadding:h,disableAnchorTracking:v,keepMounted:P,collisionAvoidance:x,adaptiveOrigin:_?E.e:void 0}),V=r.useMemo(()=>({open:j,side:U.side,align:U.align,anchorHidden:U.anchorHidden,instant:"none"!==k?"tracking-cursor":$}),[j,U.side,U.align,U.anchorHidden,k,$]),z=(0,I.f)(e,V,{styles:U.positionerStyles,transitionStatus:B,props:C,refs:[t,R.useStateSetter("positionerElement")],hidden:!A,inert:!j||"both"===k||D});return(0,S.jsx)(T.Provider,{value:U,children:z})});var A=e.i(814060),k=e.i(223715),D=e.i(418847),M=e.i(761896);let $={...u.E,...A.T},B=r.forwardRef(function(e,t){let{className:n,render:r,style:i,...o}=e,a=(0,l.Z)(),{side:s,align:u}=P(),d=a.useState("open"),p=a.useState("instantType"),f=a.useState("transitionStatus"),g=a.useState("popupProps"),h=a.useState("floatingRootContext");(0,k.f)({open:d,ref:a.context.popupRef,onComplete(){d&&a.context.onOpenChangeComplete?.(!0)}});let m=a.useState("disabled"),v=a.useState("closeDelay");return(0,M.f)(h,{enabled:!m,closeDelay:v}),(0,c.f)("div",e,{state:{open:d,side:s,align:u,instant:p,transitionStatus:f},ref:[t,a.context.popupRef,a.useStateSetter("popupElement")],props:[g,(0,D.f)(f),o],stateAttributesMapping:$})}),_=r.forwardRef(function(e,t){let{className:n,render:r,style:i,...o}=e,a=(0,l.Z)(),s=a.useState("open"),d=a.useState("instantType"),{arrowRef:p,side:f,align:g,arrowUncentered:h,arrowStyles:m}=P();return(0,c.f)("div",e,{state:{open:s,side:f,align:g,uncentered:h,instant:d},ref:[t,p],props:[{style:m,"aria-hidden":!0},o],stateAttributesMapping:u.E})});e.s(["Arrow",0,_,"Popup",0,B,"Portal",0,R,"Positioner",0,j,"Provider",0,function(e){let{delay:t,closeDelay:n,timeout:i=400}=e,o=r.useMemo(()=>({delay:t,closeDelay:n}),[t,n]),a=r.useMemo(()=>({open:t,close:n}),[t,n]);return(0,S.jsx)(f.d.Provider,{value:o,children:(0,S.jsx)(h.Z,{delay:a,timeoutMs:i,children:e.children})})},"Root",()=>o.f,"Trigger",0,b],527486);var U=e.i(527486),U=U,V=U,z=U,F=U,H=U,L=U,Z=U,G=e.i(332419),K=e.i(825951),N=e.i(342944);let W=(0,i.m)("all:unset;box-sizing:border-box;display:inline-flex;border:none;background:none;padding:0;margin:0;"),X=r.default.memo(function({title:e,children:t,placement:o="bottom",enterDelay:a,leaveDelay:s,asChild:l=!1,...u}){let c=(0,G.f)(),d=r.default.useMemo(()=>({trigger:W,popup:i.m`
+        background-color: ${(0,N._)(c.palette.grey[700],.9)};
+        border-radius: ${(0,K.p)(c,"compact")}px;
+        color: ${c.palette.common.white};
+        font-family: ${c.typography.fontFamily};
+        padding: 4px 8px;
+        font-size: ${c.typography.pxToRem(10)};
+        line-height: 1.5;
+        max-width: 300px;
+        z-index: 1500;
+        box-shadow: ${c.shadows[1]};
+        pointer-events: none;
+      `,arrow:i.m`
+         fill: ${(0,N._)(c.palette.grey[700],.9)};
+      `}),[c]);if(!e)return t;let p=l&&r.default.isValidElement(t);return(0,n.j)(U.Root,{children:[p?(0,n.s)(V.Trigger,{render:t,delay:a,closeDelay:s}):(0,n.s)(V.Trigger,{render:(0,n.s)("span",{}),css:d.trigger,delay:a,closeDelay:s,children:t}),(0,n.s)(z.Portal,{children:(0,n.s)(F.Positioner,{side:o,sideOffset:8,children:(0,n.j)(H.Popup,{css:d.popup,...u,children:[(0,n.s)(L.Arrow,{css:d.arrow}),e]})})})]})});e.s(["$",0,function({children:e,enterDelay:t,resetAfter:r=400}){return(0,n.s)(Z.Provider,{delay:t,timeout:r,children:e})},"U",0,X],913914)}]);

@@ -1,4 +1,4 @@
-/* Japan Sports Subtitler — GUI logic (vanilla JS, no build step) */
+/* Chinese/Japanese Sports English Subtitler — GUI logic (vanilla JS, no build step) */
 'use strict';
 
 const state = {

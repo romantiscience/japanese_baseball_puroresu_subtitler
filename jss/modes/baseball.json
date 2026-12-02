@@ -5,7 +5,8 @@
   "blurb": "NPB / high-school / MLB-in-Japanese broadcasts. Play-by-play plus colour commentary, heavy on pitch types, counts and Rosters.",
   "glossary": [
     "dictionaries/shared_glossary.csv",
-    "dictionaries/baseball_glossary.csv"
+    "dictionaries/baseball_glossary.csv",
+    "dictionaries/baseball_ja_en_full.csv"
   ],
   "timing": {
     "max_chars_line": 42,
